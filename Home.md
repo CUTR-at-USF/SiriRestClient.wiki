@@ -1,6 +1,8 @@
-#SIRI REST Client
+#  SIRI REST Client
 
-This project is an open-source reference implementation for interaction with the SIRI
+This project is an open-source reference implementation Android app for interacting with the RESTful SIRI (Service Interface for Real Time Information) interface, such as that currently being used by the [MTA Bus Time API] (
+http://bustime.mta.info/wiki/Developers/SIRIIntro)
 
+SIRI is a public transportation standard developed by the European standards organization CEN.  More information about SIRI can be found at the main [SIRI website.] (http://www.kizoom.com/standards/siri/)
 
 For more information about this project, please see the [project homepage.](http://www.nctr.usf.edu/2012/03/moving-america-on-transit-innovation-in-real-time-transit-information/)
