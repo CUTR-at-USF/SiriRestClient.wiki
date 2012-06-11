@@ -9,7 +9,7 @@ For more information about this project, please see the [project homepage.](http
 
 ## To import project
 
-This project was created in Eclipse using the Android SDK and Android Plugin for Eclipse.  Libraries and dependencies are managed using [Maven.] (http://maven.apache.org/).
+This project was created in Eclipse using the Android SDK and Android Plugin for Eclipse.  Libraries and dependencies are managed using [Maven.] (http://maven.apache.org/)
 
 To get started with this project, use a Git client to clone this repository to your local computer.  Then, in Eclipse browse to the working directory and select "Import Maven projects".  When you first build the project, Maven should download all the dependencies.
 
