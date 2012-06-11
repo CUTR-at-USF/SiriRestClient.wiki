@@ -6,3 +6,11 @@ http://bustime.mta.info/wiki/Developers/SIRIIntro)
 SIRI is a public transportation standard developed by the European standards organization CEN.  More information about SIRI can be found at the main [SIRI website.] (http://www.kizoom.com/standards/siri/)
 
 For more information about this project, please see the [project homepage.](http://www.nctr.usf.edu/2012/03/moving-america-on-transit-innovation-in-real-time-transit-information/)
+
+## To import project
+
+This project was created in Eclipse using the Android SDK and Android Plugin for Eclipse.  Libraries and dependencies are managed using [Maven.] (http://maven.apache.org/).
+
+To get started with this project, use a Git client to clone this repository to your local computer.  Then, in Eclipse browse to the working directory and select "Import Maven projects".  When you first build the project, Maven should download all the dependencies.
+
+Since the MTA BusTime API requires a [developer key] (http://bustime.mta.info/wiki/Developers/Index) to submit requests, you can add your key to the file /res/raw/devkey.txt.  When you compile and execute the app, your key will automatically be pulled from this file and populated in the key field.
