@@ -1,4 +1,4 @@
-#  SIRI REST Client
+# SIRI REST Client
 
 This project is an open-source reference implementation Android app for interacting with the RESTful SIRI (Service Interface for Real Time Information) interface, such as that currently being used by the [MTA Bus Time API] (
 http://bustime.mta.info/wiki/Developers/SIRIIntro)
