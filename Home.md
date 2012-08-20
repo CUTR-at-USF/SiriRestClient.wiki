@@ -7,7 +7,7 @@ SIRI is a public transportation standard developed by the European standards org
 
 For more information about this project, please see the [project homepage.](http://www.nctr.usf.edu/2012/03/moving-america-on-transit-innovation-in-real-time-transit-information/)
 
-## To import project
+### To import project
 
 This project was created in Eclipse using the Android SDK and Android Plugin for Eclipse.  Libraries and dependencies are managed using [Maven.] (http://maven.apache.org/)
 
@@ -17,6 +17,6 @@ The [ActionBarSherlock (ABS)](http://actionbarsherlock.com/) integration, which 
 
 Since the MTA BusTime API requires a [developer key] (http://bustime.mta.info/wiki/Developers/Index) to submit requests, you can add your key to the file /res/raw/devkey.txt.  When you compile and execute the app, your key will automatically be pulled from this file and populated in the key field.
 
-## To regenerate the client SIRI API code
+### To regenerate the client SIRI API code
 
 We anticipate that the SIRI specification will change over time and new client code will need to be regenerated.  We are currently using the [JSON Gen](http://jsongen.byingtondesign.com/index.jsp) tool to regenerate the client code based on a server JSON response.
