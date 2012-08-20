@@ -17,7 +17,11 @@ The [ActionBarSherlock (ABS)](http://actionbarsherlock.com/) integration, which 
 
 ### Adding your own developer key for SIRI REST API servers
 
-Since the MTA BusTime API requires a [developer key] (http://bustime.mta.info/wiki/Developers/Index) to submit requests, you can add your key to the file /res/raw/devkey.txt.  When you compile and execute the app, your key will automatically be pulled from this file and populated in the key field.
+Since the MTA BusTime API requires a [developer key] (http://bustime.mta.info/wiki/Developers/Index) to submit requests, you need to add your own developer key.  When you compile and execute the app, your key will automatically be pulled from this file and populated in the key field.
+
+First, create a folder `raw` in your project under the `res` directory, and then create a plain text file in the `raw` folder named `devkey.txt`.  Then, add ONLY your developer key to this file WITHOUT any whitespace or other characters.  
+
+As a result of the above steps, you should have a plain text file containing your developer key at `/res/raw/devkey.txt`.
 
 ### To regenerate the client SIRI API code
 
