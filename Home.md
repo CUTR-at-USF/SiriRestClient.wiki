@@ -15,6 +15,10 @@ To get started with this project, use a Git client to clone this repository to y
 
 The [ActionBarSherlock (ABS)](http://actionbarsherlock.com/) integration, which adds support for the Android ActionBar to pre-3.0 devices, is not managed through Maven due to compatibility issues with Maven, Eclipse, and Android.  We include the source for ABS in a subdirectory of this project (SiriRestClient\ActionBarSherlock), so you just need to import this project into Eclipse as an existing Android project (File->Import->Android->Existing Android Code Into Workspace).  Then, clean and build both projects.  If you have any problems, try cleaning both projects, and restarting Eclipse, then building the ABS project, then the SiriRestClient project.
 
+## Dependencies
+
+SiriRestClient has dependencies on the Jackson project for parsing JSON and XML.  Please see the [Dependencies page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Dependencies) for a full description of the use of Jackson with Android.
+
 ### Adding your own developer key for SIRI REST API servers
 
 Since the MTA BusTime API requires a [developer key] (http://bustime.mta.info/wiki/Developers/Index) to submit requests, you need to add your own developer key.  When you compile and execute the app, your key will automatically be pulled from this file and populated in the key field.
