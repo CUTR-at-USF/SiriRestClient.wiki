@@ -1,0 +1,1 @@
+TODO - list dependencies here, including XML limitations with Android, instructions for modifying necessary JARs for XML to work with Jackson on Android.
