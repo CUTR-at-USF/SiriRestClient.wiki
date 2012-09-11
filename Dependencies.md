@@ -1,1 +1,14 @@
 TODO - list dependencies here, including XML limitations with Android, instructions for modifying necessary JARs for XML to work with Jackson on Android.
+
+
+
+### References
+
+* JarJar (used to convert XML parsing-related JARs to Android-compatible JARs) - http://code.google.com/p/jarjar/
+* Aalto (StAX and StAX2-based parser used for XML parsing) - https://github.com/FasterXML/aalto-xml
+* Woodstox (StAX implementation) - http://woodstox.codehaus.org/
+* Jackson Dataformat XML (Jackson extension for XML parsing) - https://github.com/FasterXML/jackson-dataformat-xml
+* @JsonAutoDetect (Jackson setting used to disable isGetters in POJOs so XML parsing will work) - see http://www.cowtowncoder.com/blog/archives/2011/02/entry_443.html for more info
+* Android HttpURLConnection object - http://developer.android.com/reference/java/net/HttpURLConnection.html
+
+* Comparison of Android's HTTP clients - http://android-developers.blogspot.com/2011/09/androids-http-clients.html
