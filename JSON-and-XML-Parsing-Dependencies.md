@@ -1,8 +1,15 @@
-TODO - list dependencies here, including XML limitations with Android, instructions for modifying necessary JARs for XML to work with Jackson on Android.
+The Android platform was developed specifically for mobile phone, and therefore while it uses Java as a programming language it has a variety of differences when compared to the JDK/JRE libraries for Java on desktop machines.  As a result, Java libraries such as the [Jackson Processor](http://wiki.fasterxml.com/JacksonHome) that were developed for desktops don't always work cleanly on Android without some customization.
 
-## JSON
+The following two section discuss JSON and XML parsing on Android using Jackson.  If you want to see a simple example of parsing SIRI JSON or XML responses using desktop Java, check out our [SiriParserJacksonExample project](https://github.com/CUTR-at-USF/SiriParserJacksonExample).
+
+## JavaScript Object Notation (JSON)
+JSON is a compact format for representing data that has become popular on mobile devices due to its relative simplicity and compactness when compared to XML.
+
+JSON 
+
 
 ## XML
+
 
 Several libraries related to [the Jackson project XML parser](https://github.com/FasterXML/jackson-dataformat-xml) are included in the "libs" directory  instead of being managed through Maven due to [issues with XML parsing on Android](http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/).
 
