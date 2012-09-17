@@ -20,7 +20,7 @@ However, for Jackson data binding to work, you need a complete set of SIRI POJOs
 
 Well, getting a set of SIRI POJOs that are compatible with Android is the hard part.  
 
-In desktop/web Java, we would take the [SIRI schema .XSD file](http://www.kizoom.com/standards/siri/schema/schemas.htm) and use [Java Architecture for XML Binding (JAXB)](http://www.oracle.com/technetwork/articles/javase/index-140168.html) tools to convert the schema text document into Java objects that are annotated for JAXB.  In fact, a [SIRI JAXB project already exists](https://github.com/OneBusAway/onebusaway-siri-api-v13/wiki).  However, JAXB classes are not compatible with Android due to [lack of support for XML annotations and certain XML library classes](http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/).
+In desktop/web Java, we would take the [SIRI schema .XSD file](http://www.kizoom.com/standards/siri/schema/schemas.htm) and use [Java Architecture for XML Binding (JAXB)](http://www.oracle.com/technetwork/articles/javase/index-140168.html) tools to convert the schema text document into Java objects that are annotated for JAXB.  In fact, a [SIRI JAXB project already exists](https://github.com/OneBusAway/onebusaway-siri-api-v13/wiki).  However, JAXB classes are not compatible with Android due to [lack of support for XML annotations and certain XML library classes, as well as several other issues](http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/).
 
 The simplest path forward seems to be either:
 
