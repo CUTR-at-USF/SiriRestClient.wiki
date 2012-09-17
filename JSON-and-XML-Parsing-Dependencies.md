@@ -4,9 +4,22 @@ The following sections discuss parsing JSON and XML [SIRI responses]() on Androi
 
 ## Getting Started - POJOs
 
+We have several choices when deciding how to use Jackson to process JSON or XML (discussed [here](http://wiki.fasterxml.com/JacksonInFiveMinutes) in greater detail).  For this project we choose [Jackson data binding] (http://wiki.fasterxml.com/JacksonDataBinding), which means that we will use Jackson to process SIRI JSON or XML data into corresponding Siri Plain Old Java Objects (POJOs) (POJOs are simple Java container objects without any advanced code functionality).  
+
+Here's an example of a simple data binding to a Siri POJO using Jackson:
+
+~~~
+ObjectMapper mapper = new ObjectMapper();
+...(a few lines of config here)
+Siri siri = mapper.readValue(url, Siri.class);
+~~~
+
+Data binding has some advantages over other more manual parsing in that it requires only a few lines of code to execute in an application, and therefore when the SIRI API changes, few code changes are required in the main client application code.
+
 
 
 ## JavaScript Object Notation (JSON)
+
 [JSON](http://www.json.org/) is a compact format for representing data that has become popular on mobile devices due to its relative simplicity and compactness when compared to XML.
 
 Using Jackson for parsing JSON SIRI responses on Android is fairly straightforward, although it does require a little configuration.  If you're using Maven, including these dependencies in your pom.xml to add Jackson JSON libraries:
