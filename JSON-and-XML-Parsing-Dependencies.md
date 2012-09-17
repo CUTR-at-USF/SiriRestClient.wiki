@@ -1,12 +1,12 @@
-The Android platform was developed specifically for mobile phone, and therefore while it uses Java as a programming language it has a variety of differences when compared to the JDK/JRE libraries for Java on desktop machines.  As a result, Java libraries such as the [Jackson Processor](http://wiki.fasterxml.com/JacksonHome) that were developed for desktops don't always work cleanly on Android without some customization or configuration.
+The [Android platform](http://www.android.com/) was developed specifically for mobile phones, and therefore, while it uses Java as a programming language, Android has a variety of differences when compared to the JDK/JRE libraries for Java on desktop machines.  As a result, certain Java libraries such as the [Jackson Processor](http://wiki.fasterxml.com/JacksonHome) that were developed for desktops don't always work cleanly on Android without some customization or configuration.
 
 The following sections discuss parsing JSON and XML [Service Interface for Real-time Information (SIRI) responses](http://siri.org.uk) on Android using Jackson.  If you want to see a simple example of parsing SIRI JSON or XML responses using desktop Java, check out our open-source [SiriParserJacksonExample project](https://github.com/CUTR-at-USF/SiriParserJacksonExample).
 
-## Getting Started - POJOs
+## Getting Started - We need SIRI POJOs
 
-We have several choices when deciding how to use Jackson to process JSON or XML (discussed [here](http://wiki.fasterxml.com/JacksonInFiveMinutes) in greater detail).  For this project we chose [Jackson data binding] (http://wiki.fasterxml.com/JacksonDataBinding).  "Data binding" means that we will use Jackson to process SIRI JSON or XML data and turn it into corresponding Siri Plain Old Java Objects (POJOs) (POJOs are simple Java container objects without any advanced code functionality).  
+We have several choices when deciding how to use Jackson to process JSON or XML (discussed [here](http://wiki.fasterxml.com/JacksonInFiveMinutes) in greater detail).  For this project we chose [Jackson data binding] (http://wiki.fasterxml.com/JacksonDataBinding).  "Data binding" means that we will use Jackson to process SIRI JSON or XML data and turn it into corresponding Siri Plain Old Java Objects (POJOs) in our Android app's memory. POJOs are simple Java container objects (without any advanced code functionality) that let us easily access data in our app via getter methods such as `siri.getServiceDelivery().getResponseTimestamp()`.
 
-Here's an example of a simple data binding to a Siri POJO using Jackson:
+Here's an example of a simple data binding to a Siri POJO (that contains many children POJOs for each element) using Jackson:
 
 ~~~
 ObjectMapper mapper = new ObjectMapper();
@@ -14,11 +14,13 @@ ObjectMapper mapper = new ObjectMapper();
 Siri siri = mapper.readValue(url, Siri.class);
 ~~~
 
-These few lines of code fetch SIRI JSON or XML data from a URL and translate it into a Siri Java object in your Android app.  As you can see, data binding has some advantages over other more manual parsing in that it requires only a few lines of code to execute in an application, and therefore when the SIRI API changes, few changes are required in the main client application code.
+These few lines of code fetch SIRI JSON or XML data from a URL and translate it into a Siri Java object in your Android app.  As you can see, data binding has some advantages over other more manual parsing in that it requires only a few lines of code to execute in an application, and therefore when the SIRI API changes, few changes are required in the main client application code.  Instead, Jackson does all the heavy lifting in a very optimized way.
 
-However, for this method to work, you need a complete set of SIRI POJOs that work on Android.  So, where do we get these?
+However, for Jackson data binding to work, you need a complete set of SIRI POJOs, representing all the SIRI data types that may occur in a SIRI data response, that work on Android.  So, where do we get these?
 
-Well, getting the SIRI POJOs are the hard part.
+Well, getting a set of SIRI POJOs that are compatible with Android is the hard part.  
+
+In desktop Java, we would take the SIRI schema .XSD file and use [Java Architecture for XML Binding (JAXB)](http://www.oracle.com/technetwork/articles/javase/index-140168.html) tools to convert 
 
 
 
@@ -65,5 +67,8 @@ Several libraries related to [the Jackson project XML parser](https://github.com
 ## HTTP connection
 * Android HttpURLConnection object - http://developer.android.com/reference/java/net/HttpURLConnection.html
 * Comparison of Android's HTTP clients - http://android-developers.blogspot.com/2011/09/androids-http-clients.html
+
+## Other references
+* JAXB problems on Android - http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/
 
 or use Jackson's internal HTTP connection
