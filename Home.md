@@ -9,13 +9,11 @@ For more information about this project, please see the [project homepage.](http
 
 ### To import project
 
-This project was created in Eclipse using the Android SDK and Android Plugin for Eclipse.  Libraries and dependencies are managed using [Maven] (http://maven.apache.org/).
+This project was created in Eclipse using the Android SDK and Android Plugin for Eclipse.  Libraries and dependencies are managed using [Maven] (http://maven.apache.org/) (with a few exceptions for ActionBarSherlock and Jackson, as discussed below).
 
 To get started with this project, use a Git client to clone this repository to your local computer.  Then, in Eclipse browse to the working directory and select "Import Maven projects".  When you first build the project, Maven should download the remote dependencies. 
 
 The [ActionBarSherlock (ABS)](http://actionbarsherlock.com/) integration, which adds support for the Android ActionBar to pre-3.0 devices, is not managed through Maven due to compatibility issues with Maven, Eclipse, and Android.  We include the source for ABS in a subdirectory of this project (SiriRestClient\ActionBarSherlock), so you just need to import this project into Eclipse as an existing Android project (File->Import->Android->Existing Android Code Into Workspace).  Then, clean and build both projects.  If you have any problems, try cleaning both projects, and restarting Eclipse, then building the ABS project, then the SiriRestClient project.
-
-Several libraries related to [the Jackson project XML parser](https://github.com/FasterXML/jackson-dataformat-xml) are included in the "libs" directory  instead of being managed through Maven due to issues with XML parsing on Android (see the [Dependencies page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/JSON-and-XML-Parsing-Dependencies) for details).
 
 ### Dependencies
 
