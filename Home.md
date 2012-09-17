@@ -17,7 +17,7 @@ The [ActionBarSherlock (ABS)](http://actionbarsherlock.com/) integration, which 
 
 ### Dependencies
 
-SiriRestClient has dependencies on [the Jackson project](http://wiki.fasterxml.com/JacksonHome) for parsing JSON and XML.  Please see the [Dependencies page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/JSON-and-XML-Parsing-Dependencies) for a full description of the use of Jackson with Android.
+SiriRestClient has dependencies on [the Jackson Processor project](http://wiki.fasterxml.com/JacksonHome) for parsing JSON and XML.  Please see the [Dependencies page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/JSON-and-XML-Parsing-Dependencies) for a full description of the use of Jackson with Android.
 
 ### Adding your own developer key for SIRI REST API servers
 
