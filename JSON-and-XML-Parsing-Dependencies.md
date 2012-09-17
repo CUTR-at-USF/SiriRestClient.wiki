@@ -2,7 +2,7 @@ The [Android platform](http://www.android.com/) was developed specifically for m
 
 The following sections discuss parsing JSON and XML [Service Interface for Real-time Information (SIRI) responses](http://siri.org.uk) on Android using Jackson.  If you want to see a simple example of parsing SIRI JSON or XML responses using desktop Java, check out our open-source [SiriParserJacksonExample project](https://github.com/CUTR-at-USF/SiriParserJacksonExample).
 
-## Getting Started - We need SIRI POJOs
+## Getting Started - SIRI POJOs
 
 We have several choices when deciding how to use Jackson to process JSON or XML (discussed [here](http://wiki.fasterxml.com/JacksonInFiveMinutes) in greater detail).  For this project we chose [Jackson data binding] (http://wiki.fasterxml.com/JacksonDataBinding).  "Data binding" means that we will use Jackson to process SIRI JSON or XML data and turn it into corresponding Siri Plain Old Java Objects (POJOs) in our Android app's memory. POJOs are simple Java container objects (without any advanced code functionality) that let us easily access data in our app via getter methods such as `siri.getServiceDelivery().getResponseTimestamp()`.
 
@@ -20,9 +20,17 @@ However, for Jackson data binding to work, you need a complete set of SIRI POJOs
 
 Well, getting a set of SIRI POJOs that are compatible with Android is the hard part.  
 
-In desktop Java, we would take the SIRI schema .XSD file and use [Java Architecture for XML Binding (JAXB)](http://www.oracle.com/technetwork/articles/javase/index-140168.html) tools to convert 
+In desktop/web Java, we would take the [SIRI schema .XSD file](http://www.kizoom.com/standards/siri/schema/schemas.htm) and use [Java Architecture for XML Binding (JAXB)](http://www.oracle.com/technetwork/articles/javase/index-140168.html) tools to convert the schema text document into Java objects that are annotated for JAXB.  In fact, a [SIRI JAXB project already exists](https://github.com/OneBusAway/onebusaway-siri-api-v13/wiki).  However, JAXB classes are not compatible with Android due to [lack of support for XML annotations and certain XML library classes](http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/).
 
+The simplest path forward seems to be either:
 
+1.  Using tools such as [json gen] (http://jsongen.byingtondesign.com/) to generate POJOs based on SIRI JSON data
+
+2.  Stripping the XML annotations and other characteristics that are incompatible with Android from [the SIRI JAXB classes](https://github.com/OneBusAway/onebusaway-siri-api-v13/) to create true POJOs that work on Android
+
+For this project, we initially tried using Option 1 [json gen] (http://jsongen.byingtondesign.com/), but the tool did not seem to generate correct objects.  We feel this tool is definitely worth further examination in the future, as it could save significant time over #2.
+
+Therefore, for this project, we ended up using Option #2 and manually stripping out the XML annotations to create a set of [SIRI POJOs](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/).  A more detailed description of this process is available on the [onebusaway-siri-api-v13-pojos wiki page](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/wiki).
 
 ## JavaScript Object Notation (JSON)
 
