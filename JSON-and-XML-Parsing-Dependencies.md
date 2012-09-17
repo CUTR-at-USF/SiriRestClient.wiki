@@ -4,7 +4,7 @@ The following sections discuss parsing JSON and XML [Service Interface for Real-
 
 ## Getting Started - POJOs
 
-We have several choices when deciding how to use Jackson to process JSON or XML (discussed [here](http://wiki.fasterxml.com/JacksonInFiveMinutes) in greater detail).  For this project we choose [Jackson data binding] (http://wiki.fasterxml.com/JacksonDataBinding), which means that we will use Jackson to process SIRI JSON or XML data into corresponding Siri Plain Old Java Objects (POJOs) (POJOs are simple Java container objects without any advanced code functionality).  
+We have several choices when deciding how to use Jackson to process JSON or XML (discussed [here](http://wiki.fasterxml.com/JacksonInFiveMinutes) in greater detail).  For this project we chose [Jackson data binding] (http://wiki.fasterxml.com/JacksonDataBinding), which means that we will use Jackson to process SIRI JSON or XML data into corresponding Siri Plain Old Java Objects (POJOs) (POJOs are simple Java container objects without any advanced code functionality).  
 
 Here's an example of a simple data binding to a Siri POJO using Jackson:
 
