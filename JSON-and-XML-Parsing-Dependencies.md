@@ -4,6 +4,8 @@ TODO - list dependencies here, including XML limitations with Android, instructi
 
 ## XML
 
+Several libraries related to [the Jackson project XML parser](https://github.com/FasterXML/jackson-dataformat-xml) are included in the "libs" directory  instead of being managed through Maven due to issues with XML parsing on Android (see the [Dependencies page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/JSON-and-XML-Parsing-Dependencies) for details).
+
 ### Libraries Required for XML parsing
 * Aalto (StAX and StAX2-based parser used for XML parsing) - https://github.com/FasterXML/aalto-xml
 * Woodstox (StAX implementation) - http://woodstox.codehaus.org/
