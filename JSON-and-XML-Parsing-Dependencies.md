@@ -1,6 +1,6 @@
 The Android platform was developed specifically for mobile phone, and therefore while it uses Java as a programming language it has a variety of differences when compared to the JDK/JRE libraries for Java on desktop machines.  As a result, Java libraries such as the [Jackson Processor](http://wiki.fasterxml.com/JacksonHome) that were developed for desktops don't always work cleanly on Android without some customization.
 
-The following sections discuss parsing JSON and XML [SIRI responses]() on Android using Jackson.  If you want to see a simple example of parsing SIRI JSON or XML responses using desktop Java, check out our [SiriParserJacksonExample project](https://github.com/CUTR-at-USF/SiriParserJacksonExample).
+The following sections discuss parsing JSON and XML [SIRI responses](http://siri.org.uk) on Android using Jackson.  If you want to see a simple example of parsing SIRI JSON or XML responses using desktop Java, check out our [SiriParserJacksonExample project](https://github.com/CUTR-at-USF/SiriParserJacksonExample).
 
 ## Getting Started - POJOs
 
@@ -10,11 +10,13 @@ Here's an example of a simple data binding to a Siri POJO using Jackson:
 
 ~~~
 ObjectMapper mapper = new ObjectMapper();
-...(a few lines of config here)
+...(a few lines of config here)...
 Siri siri = mapper.readValue(url, Siri.class);
 ~~~
 
-Data binding has some advantages over other more manual parsing in that it requires only a few lines of code to execute in an application, and therefore when the SIRI API changes, few code changes are required in the main client application code.
+These few lines of code fetch SIRI JSON or XML data from a URL and translate it into a Siri Java object in your Android app.  As you can see, data binding has some advantages over other more manual parsing in that it requires only a few lines of code to execute in an application, and therefore when the SIRI API changes, few changes are required in the main client application code.
+
+However, for this method to work, you need a complete set of SIRI
 
 
 
