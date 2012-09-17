@@ -1,11 +1,34 @@
 The Android platform was developed specifically for mobile phone, and therefore while it uses Java as a programming language it has a variety of differences when compared to the JDK/JRE libraries for Java on desktop machines.  As a result, Java libraries such as the [Jackson Processor](http://wiki.fasterxml.com/JacksonHome) that were developed for desktops don't always work cleanly on Android without some customization.
 
-The following two section discuss JSON and XML parsing on Android using Jackson.  If you want to see a simple example of parsing SIRI JSON or XML responses using desktop Java, check out our [SiriParserJacksonExample project](https://github.com/CUTR-at-USF/SiriParserJacksonExample).
+The following sections discuss parsing JSON and XML [SIRI responses]() on Android using Jackson.  If you want to see a simple example of parsing SIRI JSON or XML responses using desktop Java, check out our [SiriParserJacksonExample project](https://github.com/CUTR-at-USF/SiriParserJacksonExample).
+
+## Getting Started - POJOs
+
+
 
 ## JavaScript Object Notation (JSON)
-JSON is a compact format for representing data that has become popular on mobile devices due to its relative simplicity and compactness when compared to XML.
+[JSON](http://www.json.org/) is a compact format for representing data that has become popular on mobile devices due to its relative simplicity and compactness when compared to XML.
 
-JSON 
+Using Jackson for parsing JSON SIRI responses on Android is fairly straightforward, although it does require a little configuration.  If you're using Maven, including these dependencies in your pom.xml to add Jackson JSON libraries:
+~~~
+<dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+            <version>2.1.0-SNAPSHOT</version>
+        </dependency>
+     
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.1.0-SNAPSHOT</version>
+        </dependency>
+        
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+            <version>2.1.0-SNAPSHOT</version>
+        </dependency>	
+~~~
 
 
 ## XML
