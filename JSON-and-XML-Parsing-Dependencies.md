@@ -6,7 +6,7 @@ The following sections discuss parsing JSON and XML [Service Interface for Real-
 
 We have several choices when deciding how to use Jackson to process JSON or XML (discussed [here](http://wiki.fasterxml.com/JacksonInFiveMinutes) in greater detail).  For this project we chose [Jackson data binding] (http://wiki.fasterxml.com/JacksonDataBinding).  "Data binding" means that we will use Jackson to process SIRI JSON or XML data and turn it into corresponding Siri Plain Old Java Objects (POJOs) in our Android app's memory. POJOs are simple Java container objects (without any advanced code functionality) that let us easily access data in our app via getter methods such as `siri.getServiceDelivery().getResponseTimestamp()`.
 
-Here's an example of a simple data binding to a Siri POJO (that contains many children POJOs for each element) using Jackson:
+Here's an example of a simple data binding to a Siri POJO, which contains references to many children POJOs, using Jackson:
 
 ~~~
 ObjectMapper mapper = new ObjectMapper();
@@ -30,7 +30,7 @@ The simplest path forward seems to be either:
 
 For this project, we initially tried using Option 1 [json gen] (http://jsongen.byingtondesign.com/), but the tool did not seem to generate correct objects.  We feel this tool is definitely worth further examination in the future, as it could save significant time over #2.
 
-Therefore, for this project, we ended up using Option #2 and manually stripping out the XML annotations to create a set of [SIRI POJOs](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/).  A more detailed description of this process is available on the [onebusaway-siri-api-v13-pojos wiki page](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/wiki).
+Therefore, for this project, we ended up using Option #2 and manually stripping out the XML annotations to create a set of [SIRI POJOs](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/).  The [root Siri .java POJO](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/blob/master/src/uk/org/siri/siri/Siri.java) contains all information from a SIRI JSON or XML response via internal objects accessible via getter methods. A more detailed description of the process to remove the Android incompatibilities is available on the [onebusaway-siri-api-v13-pojos wiki page](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/wiki).
 
 ## JavaScript Object Notation (JSON)
 
