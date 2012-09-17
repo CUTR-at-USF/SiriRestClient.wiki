@@ -4,7 +4,7 @@ The following sections discuss parsing JSON and XML [Service Interface for Real-
 
 ## Getting Started - POJOs
 
-We have several choices when deciding how to use Jackson to process JSON or XML (discussed [here](http://wiki.fasterxml.com/JacksonInFiveMinutes) in greater detail).  For this project we chose [Jackson data binding] (http://wiki.fasterxml.com/JacksonDataBinding), which means that we will use Jackson to process SIRI JSON or XML data into corresponding Siri Plain Old Java Objects (POJOs) (POJOs are simple Java container objects without any advanced code functionality).  
+We have several choices when deciding how to use Jackson to process JSON or XML (discussed [here](http://wiki.fasterxml.com/JacksonInFiveMinutes) in greater detail).  For this project we chose [Jackson data binding] (http://wiki.fasterxml.com/JacksonDataBinding).  "Data binding" means that we will use Jackson to process SIRI JSON or XML data and turn it into corresponding Siri Plain Old Java Objects (POJOs) (POJOs are simple Java container objects without any advanced code functionality).  
 
 Here's an example of a simple data binding to a Siri POJO using Jackson:
 
@@ -16,7 +16,9 @@ Siri siri = mapper.readValue(url, Siri.class);
 
 These few lines of code fetch SIRI JSON or XML data from a URL and translate it into a Siri Java object in your Android app.  As you can see, data binding has some advantages over other more manual parsing in that it requires only a few lines of code to execute in an application, and therefore when the SIRI API changes, few changes are required in the main client application code.
 
-However, for this method to work, you need a complete set of SIRI
+However, for this method to work, you need a complete set of SIRI POJOs that work on Android.  So, where do we get these?
+
+Well, getting the SIRI POJOs are the hard part.
 
 
 
