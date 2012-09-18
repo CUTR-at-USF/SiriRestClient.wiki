@@ -38,7 +38,7 @@ Therefore, for this project, we ended up using Option #2 and manually stripping 
 
 ## JavaScript Object Notation (JSON)
 
-[JSON](http://www.json.org/) is a compact format for representing data that has become popular on mobile devices due to its relative simplicity and compactness when compared to XML.
+[JSON](http://www.json.org/) is a compact format for representing data that has become popular on mobile devices due to its relative simplicity and compactness when compared to XML.  As a result, we recommend that you use the JSON API when working with SIRI, instead of XML.
 
 Using Jackson for parsing JSON SIRI responses on Android is fairly straightforward, although it does require a little configuration.  If you're using Maven, including these dependencies in your pom.xml to add Jackson JSON libraries:
 ~~~
@@ -63,26 +63,34 @@ Using Jackson for parsing JSON SIRI responses on Android is fairly straightforwa
 
 Then, assuming you've referenced the [SIRI POJOs](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos) in your build, you can retrieve and parse SIRI JSON with the below code:
 ~~~
+Siri siri = null;
+URL url = null;
 ObjectMapper mapper = new ObjectMapper();
 	           
-//Jackson 2.X configuration settings
-mapper.configure(DeserializationFeature.UNWRAP_ROOT_VALUE, true);            
-mapper.configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
-mapper.configure(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT, true);
-mapper.configure(DeserializationFeature.USE_JAVA_ARRAY_FOR_JSON_ARRAY, true);
-mapper.configure(DeserializationFeature.READ_ENUMS_USING_TO_STRING, true);
-	           
-//Tell Jackson to expect the JSON in PascalCase, instead of camelCase
-mapper.setPropertyNamingStrategy(new PascalCaseStrategy());
+try {
+    String urlString = "http://bustime.mta.info/api/siri/vehicle-monitoring.json?" + 
+                       "OperatorRef=MT%20A%20NYCT&DirectionRef=0&LineRef=MTA%20NYCT_S40";
 
-//NOTE: in Jackson 2.1, PascalCaseStrategy is included in Jackson, so the line can read:
-//mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy());
-	                       
-//Deserialize the JSON from the file into the Siri object
-siri = mapper.readValue(file, Siri.class);
+    url = new URL(urlString);
+
+    //Jackson 2.X configuration settings
+    mapper.configure(DeserializationFeature.UNWRAP_ROOT_VALUE, true);            
+    mapper.configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
+    mapper.configure(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT, true);
+    mapper.configure(DeserializationFeature.USE_JAVA_ARRAY_FOR_JSON_ARRAY, true);
+    mapper.configure(DeserializationFeature.READ_ENUMS_USING_TO_STRING, true);
+	           
+    //Tell Jackson to expect the JSON in PascalCase, instead of camelCase
+    mapper.setPropertyNamingStrategy(new PascalCaseStrategy());
+                       
+    //Deserialize the JSON from the file into the Siri object
+    siri = mapper.readValue(file, Siri.class);
+} catch(Exception e){
+    Log.e(TAG, "Error fetching JSON: " + e);
+}
 ~~~
 
-In Jackson v2.0.6, you need to add your own PascalCaseStrategy (in v2.1, as stated above, Jackson includes PascalCaseStrategy so you won't need this):
+In Jackson v2.0.6, you need to add your own PascalCaseStrategy :
 ~~~
 public class PascalCaseStrategy extends PropertyNamingStrategyBase  {
 
@@ -106,10 +114,81 @@ public class PascalCaseStrategy extends PropertyNamingStrategyBase  {
 }
 ~~~
 
+In v2.1, Jackson includes PascalCaseStrategy, so you won't need to include your own, and the line to set the PascalCaseStrategy can look like this:
+~~~
+mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy());
+~~~
+
 ## XML
 
+XML is an industry-standard representation of data using a set of <tags>.  While XML works well in web and desktop applications, it is incredibly verbose when compared to a more compact representation such as JSON.  As a result, we recommend that you use the JSON API when working with SIRI, instead of XML.
 
-Several libraries related to [the Jackson project XML parser](https://github.com/FasterXML/jackson-dataformat-xml) are included in the "libs" directory  instead of being managed through Maven due to [issues with XML parsing on Android](http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/).
+XML handling on Android is significantly more difficult than JSON, since Android does not include support for some key XML features, as stated above.
+
+TODO - add more detail here
+
+Several libraries processed with JarJar required for [the Jackson project XML parser](https://github.com/FasterXML/jackson-dataformat-xml) are included in the "libs" directory  instead of being managed through Maven due to [issues with XML support on Android](http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/).
+
+Since SIRI uses an "unwrapped" style for lists in the XML, you need to set this configuration variable in Jackson.  This requires Jackson 2.1, which is still in pre-release as of Sept. 2012.
+
+However, you can include the SNAPSHOTS of 2.1 in your project via Maven by adding the below info to your pom.xml:
+~~~
+<dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-core</artifactId>
+    <version>2.1.0-SNAPSHOT</version>
+</dependency>
+     
+<dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-databind</artifactId>
+    <version>2.1.0-SNAPSHOT</version>
+</dependency>
+        
+<dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-annotations</artifactId>
+    <version>2.1.0-SNAPSHOT</version>
+</dependency>
+
+~~~
+
+Once you've performed all the required steps, you can parse SIRI XML using Jackson with the following code:
+~~~
+//Use Aalto StAX implementation explicitly				
+XmlFactory f = new XmlFactory(new InputFactoryImpl(), new OutputFactoryImpl());
+				
+JacksonXmlModule module = new JacksonXmlModule();
+
+/*
+ * Tell Jackson that Lists are using "unwrapped" style (i.e., 
+ * there is no wrapper element for list). This fixes the error
+ * "com.fasterxml.jackson.databind.JsonMappingException: Can not
+ * >> instantiate value of type [simple type, class >>
+ * uk.org.siri.siri.VehicleMonitoringDelivery] from JSON String;
+ * no >> single-String constructor/factory method (through
+ * reference chain: >>
+ * uk.org.siri.siri.Siri["ServiceDelivery"]->
+ * uk.org.siri.siri.ServiceDel >>
+ * ivery["VehicleMonitoringDelivery"])"
+ * 
+ * NOTE - This requires Jackson 2.1, which is still pre-release
+ * as of 9/12/2012
+ */
+module.setDefaultUseWrapper(false);
+
+XmlMapper xmlMapper = new XmlMapper(f, module);
+				
+xmlMapper.configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
+xmlMapper.configure(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT,true);
+xmlMapper.configure(DeserializationFeature.USE_JAVA_ARRAY_FOR_JSON_ARRAY, true);
+xmlMapper.configure(DeserializationFeature.READ_ENUMS_USING_TO_STRING,true);
+
+//Tell Jackson to expect the XML in PascalCase, instead of camelCase
+xmlMapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy());
+				
+//Parse the SIRI XML response				
+siri = xmlMapper.readValue(file,  Siri.class);	
 
 ### Libraries Required for XML parsing
 * Aalto (StAX and StAX2-based parser used for XML parsing) - https://github.com/FasterXML/aalto-xml
