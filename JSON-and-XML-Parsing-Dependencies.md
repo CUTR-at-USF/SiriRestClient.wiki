@@ -125,7 +125,7 @@ XML is an industry-standard representation of data using a set of <tags>.  While
 
 XML handling on Android is significantly more difficult than JSON, since Android does not include support for some key XML features, as stated above.
 
-TODO - add more detail here
+TODO - add more detail here, use of JarJar to convert JAR files, etc.
 
 Several libraries processed with JarJar required for [the Jackson project XML parser](https://github.com/FasterXML/jackson-dataformat-xml) are included in the "libs" directory  instead of being managed through Maven due to [issues with XML support on Android](http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/).
 
@@ -155,40 +155,47 @@ However, you can include the SNAPSHOTS of 2.1 in your project via Maven by addin
 
 Once you've performed all the required steps, you can parse SIRI XML using Jackson with the following code:
 ~~~
-//Use Aalto StAX implementation explicitly				
-XmlFactory f = new XmlFactory(new InputFactoryImpl(), new OutputFactoryImpl());
-				
-JacksonXmlModule module = new JacksonXmlModule();
+~~~
+Siri siri = null;
+URL url = null;
+	           
+try {
+    String urlString = "http://bustime.mta.info/api/siri/vehicle-monitoring.xml?" + 
+                       "OperatorRef=MT%20A%20NYCT&DirectionRef=0&LineRef=MTA%20NYCT_S40";
 
-/*
- * Tell Jackson that Lists are using "unwrapped" style (i.e., 
- * there is no wrapper element for list). This fixes the error
- * "com.fasterxml.jackson.databind.JsonMappingException: Can not
- * >> instantiate value of type [simple type, class >>
- * uk.org.siri.siri.VehicleMonitoringDelivery] from JSON String;
- * no >> single-String constructor/factory method (through
- * reference chain: >>
- * uk.org.siri.siri.Siri["ServiceDelivery"]->
- * uk.org.siri.siri.ServiceDel >>
- * ivery["VehicleMonitoringDelivery"])"
- * 
- * NOTE - This requires Jackson 2.1, which is still pre-release
- * as of 9/12/2012
- */
-module.setDefaultUseWrapper(false);
+    url = new URL(urlString);
 
-XmlMapper xmlMapper = new XmlMapper(f, module);
+    //Use Aalto StAX implementation explicitly				
+    XmlFactory f = new XmlFactory(new InputFactoryImpl(), new OutputFactoryImpl());
 				
-xmlMapper.configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
-xmlMapper.configure(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT,true);
-xmlMapper.configure(DeserializationFeature.USE_JAVA_ARRAY_FOR_JSON_ARRAY, true);
-xmlMapper.configure(DeserializationFeature.READ_ENUMS_USING_TO_STRING,true);
+    JacksonXmlModule module = new JacksonXmlModule();
 
-//Tell Jackson to expect the XML in PascalCase, instead of camelCase
-xmlMapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy());
+    /*
+     * Tell Jackson that Lists are using "unwrapped" style (i.e., 
+     * there is no wrapper element for list).  
+     * NOTE - This requires Jackson 2.1, which is still pre-release
+     * as of 9/12/2012
+     */
+    module.setDefaultUseWrapper(false);
+
+    XmlMapper xmlMapper = new XmlMapper(f, module);
 				
-//Parse the SIRI XML response				
-siri = xmlMapper.readValue(file,  Siri.class);	
+    xmlMapper.configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
+    xmlMapper.configure(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT,true);
+    xmlMapper.configure(DeserializationFeature.USE_JAVA_ARRAY_FOR_JSON_ARRAY, true);
+    xmlMapper.configure(DeserializationFeature.READ_ENUMS_USING_TO_STRING,true);
+
+    //Tell Jackson to expect the XML in PascalCase, instead of camelCase
+    xmlMapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy());
+				
+    //Parse the SIRI XML response				
+    siri = xmlMapper.readValue(file,  Siri.class);
+} catch(Exception e){
+    Log.e(TAG, "Error fetching XML: " + e);
+}
+~~~
+
+Note that since we need Jackson v2.1 for the `module.setDefaultUseWrapper()` method, we can go ahead and use the included `PascalCaseStrategy` as well, and don't need to include our own.
 
 ### Libraries Required for XML parsing
 * Aalto (StAX and StAX2-based parser used for XML parsing) - https://github.com/FasterXML/aalto-xml
