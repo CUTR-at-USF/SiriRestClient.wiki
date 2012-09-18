@@ -154,8 +154,8 @@ Once you've installed the most recent core Jackson libraries in your local Maven
 </dependency>
 
 ~~~
-Once you've performed all the required steps, you can parse SIRI XML using Jackson with the following code:
-~~~
+
+Once you've performed all the required steps to get Jackson and the required dependencies in your Android project, you can parse SIRI XML using Jackson with the following code:
 ~~~
 Siri siri = null;
 URL url = null;
