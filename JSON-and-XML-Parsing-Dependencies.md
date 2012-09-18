@@ -127,11 +127,13 @@ XML handling on Android is significantly more difficult than JSON, since Android
 
 TODO - add more detail here, use of JarJar to convert JAR files, etc.
 
-Several libraries processed with JarJar required for [the Jackson project XML parser](https://github.com/FasterXML/jackson-dataformat-xml) are included in the "libs" directory  instead of being managed through Maven due to [issues with XML support on Android](http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/).
+Several libraries processed with JarJar required for [the Jackson project XML parser](https://github.com/FasterXML/jackson-dataformat-xml) are included in the "libs" directory of the SiriRestClient project instead of being managed through Maven due to [issues with XML support on Android](http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/).
 
-Since SIRI uses an "unwrapped" style for lists in the XML, you need to set this configuration variable in Jackson.  This requires Jackson 2.1, which is still in pre-release as of Sept. 2012.
+Since SIRI uses an "unwrapped" style for lists in the XML, you need Jackson v2.1, which is still in pre-release as of Sept. 2012.  
 
-However, you can include the SNAPSHOTS of 2.1 in your project via Maven by adding the below info to your pom.xml:
+TODO - add explanation of either compiling and installing JARs to local repo, or point to ready-compiled JARs.
+
+Once you've installed the most recent core Jackson libraries in your local Maven repository, you can include the SNAPSHOTS of 2.1 in your project via Maven by adding the below info to your pom.xml:
 ~~~
 <dependency>
     <groupId>com.fasterxml.jackson.core</groupId>
@@ -152,7 +154,6 @@ However, you can include the SNAPSHOTS of 2.1 in your project via Maven by addin
 </dependency>
 
 ~~~
-
 Once you've performed all the required steps, you can parse SIRI XML using Jackson with the following code:
 ~~~
 ~~~
