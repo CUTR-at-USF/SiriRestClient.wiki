@@ -201,6 +201,8 @@ Note that since we need Jackson v2.1 for the `module.setDefaultUseWrapper()` met
 ## Optimizations
 TODO - Cover Android HTTPURLConnection, ObjectMapper vs. ObjectReader, (maybe XML vs. JSON) etc.
 
+TODO - Android - cover disableConnectionReuseIfNecessary()
+
 TODO - include test results here
 
 ### Libraries Required for XML parsing
