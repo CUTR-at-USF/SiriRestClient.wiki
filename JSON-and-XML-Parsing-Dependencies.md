@@ -45,19 +45,19 @@ Using Jackson for parsing JSON SIRI responses on Android is fairly straightforwa
 <dependency>
     <groupId>com.fasterxml.jackson.core</groupId>
     <artifactId>jackson-core</artifactId>
-    <version>2.1.0-SNAPSHOT</version>
+    <version>2.0.6</version>
 </dependency>
      
 <dependency>
     <groupId>com.fasterxml.jackson.core</groupId>
     <artifactId>jackson-databind</artifactId>
-    <version>2.1.0-SNAPSHOT</version>
+    <version>2.0.6</version>
 </dependency>
         
 <dependency>
     <groupId>com.fasterxml.jackson.core</groupId>
     <artifactId>jackson-annotations</artifactId>
-    <version>2.1.0-SNAPSHOT</version>
+    <version>2.0.6</version>
 </dependency>	
 ~~~
 
