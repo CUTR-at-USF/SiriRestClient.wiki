@@ -40,25 +40,24 @@ Therefore, for this project, we ended up using Option #2 and manually stripping 
 
 Using Jackson for parsing JSON SIRI responses on Android is fairly straightforward, although it does require a little configuration.  If you're using Maven, including these dependencies in your pom.xml to add Jackson JSON libraries:
 ~~~
-        <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-core</artifactId>
-            <version>2.1.0-SNAPSHOT</version>
-        </dependency>
+<dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-core</artifactId>
+    <version>2.1.0-SNAPSHOT</version>
+</dependency>
      
-        <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-databind</artifactId>
-            <version>2.1.0-SNAPSHOT</version>
-        </dependency>
+<dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-databind</artifactId>
+    <version>2.1.0-SNAPSHOT</version>
+</dependency>
         
-        <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-annotations</artifactId>
-            <version>2.1.0-SNAPSHOT</version>
-        </dependency>	
+<dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-annotations</artifactId>
+    <version>2.1.0-SNAPSHOT</version>
+</dependency>	
 ~~~
-
 
 ## XML
 
