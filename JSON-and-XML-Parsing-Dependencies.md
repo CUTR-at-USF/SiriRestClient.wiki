@@ -1,6 +1,6 @@
 The [Android platform](http://www.android.com/) was developed specifically for mobile phones, and therefore, while it uses Java as a programming language, Android has a variety of differences when compared to the JDK/JRE libraries for Java on desktop machines.  As a result, certain Java libraries such as the [Jackson Processor](http://wiki.fasterxml.com/JacksonHome) that were developed for desktops don't always work cleanly on Android without some customization or configuration.
 
-The following sections discuss how we parse JSON and XML [Service Interface for Real-time Information (SIRI) responses](http://siri.org.uk) on Android using Jackson in the SirRestClient app (this Github project).  If you want to see a simple example of parsing SIRI JSON or XML responses using desktop Java, check out our open-source [SiriParserJacksonExample project](https://github.com/CUTR-at-USF/SiriParserJacksonExample).
+The following sections discuss how we parse JSON and XML [Service Interface for Real-time Information (SIRI) responses](http://siri.org.uk) on Android using Jackson in the SirRestClient mobile app (this Github project).  If you want to see a simple example of parsing SIRI JSON or XML responses using desktop Java, check out our open-source [SiriParserJacksonExample project](https://github.com/CUTR-at-USF/SiriParserJacksonExample).
 
 ## Getting Started - SIRI POJOs
 
