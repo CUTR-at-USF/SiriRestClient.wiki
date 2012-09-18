@@ -198,6 +198,11 @@ try {
 
 Note that since we need Jackson v2.1 for the `module.setDefaultUseWrapper()` method, we can go ahead and use the included `PascalCaseStrategy` as well, and don't need to include our own.
 
+## Optimizations
+TODO - Cover Android HTTPURLConnection, ObjectMapper vs. ObjectReader, (maybe XML vs. JSON) etc.
+
+TODO - include test results here
+
 ### Libraries Required for XML parsing
 * Aalto (StAX and StAX2-based parser used for XML parsing) - https://github.com/FasterXML/aalto-xml
 * Woodstox (StAX implementation) - http://woodstox.codehaus.org/
