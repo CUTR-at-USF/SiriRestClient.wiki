@@ -35,4 +35,10 @@ As a result of the above steps, you should have a plain text file containing you
 
 ### To regenerate the client SIRI API code
 
-We anticipate that the SIRI specification will change over time and new client code will need to be regenerated.  We are currently using the [JSON Gen](http://jsongen.byingtondesign.com/index.jsp) tool to regenerate the client code based on a server JSON response.
+We anticipate that the SIRI specification will change over time and new client code will need to be regenerated.  The SiriRestClient mobile app currently supports SIRI v1.3.
+
+There are two strategies for creating new [SIRI Plain Old Java Objects (POJOs)](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos) needed for data binding:
+
+1.  Use tools such as [json gen] (http://jsongen.byingtondesign.com/) to generate POJOs based on SIRI JSON data
+
+2.  Strip the XML annotations and other characteristics that are incompatible with Android from [the SIRI JAXB classes](https://github.com/OneBusAway/onebusaway-siri-api-v13/) to create true POJOs that work on Android.  See the [current SIRI POJO project wiki](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/wiki) for details on how to perform this manual process.
