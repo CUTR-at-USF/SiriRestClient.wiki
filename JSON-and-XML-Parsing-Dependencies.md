@@ -9,9 +9,9 @@ We have several choices when deciding how to use Jackson to process JSON or XML 
 Here's an example of a simple data binding to a Siri POJO, which contains references to many children POJOs, using Jackson:
 
 ~~~
-//Declare the Jackson ObjectMapper that will be doing the JSON retrieval and parsing
+//Declare the Jackson ObjectMapper
 ObjectMapper mapper = new ObjectMapper();
-//...(a few lines of config here)...
+...(a few lines of config here)...
 //Make the call to the server to retrieve the JSON from the URL and deserialize it into a Siri object
 Siri siri = mapper.readValue(url, Siri.class);
 ~~~
