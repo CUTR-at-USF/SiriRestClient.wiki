@@ -121,7 +121,7 @@ mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy()
 
 ## XML
 
-XML is an industry-standard representation of data using a set of <tags>.  While XML works well in web and desktop applications, it is incredibly verbose when compared to a more compact representation such as JSON.  As a result, we recommend that you use the JSON API when working with SIRI, instead of XML.
+XML is an industry-standard representation of data using a set of <tags>.  While XML works well in web and desktop applications, it is incredibly verbose when compared to a more compact representation such as JSON.  Mobile devices have limited resources, including battery life and cellular data transfer limitations, that can be negatively affected by large amounts of data transmissions.  As a result, we recommend that you use the JSON API when working with SIRI mobile devices, instead of XML.
 
 XML handling on Android is significantly more difficult than JSON, since Android does not include support for some key XML features, as stated above.
 
