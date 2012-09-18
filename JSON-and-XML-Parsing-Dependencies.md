@@ -61,6 +61,51 @@ Using Jackson for parsing JSON SIRI responses on Android is fairly straightforwa
 </dependency>	
 ~~~
 
+Then, assuming you've referenced the [SIRI POJOs](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos) in your build, you can retrieve and parse SIRI JSON with the below code:
+~~~
+ObjectMapper mapper = new ObjectMapper();
+	           
+//Jackson 2.X configuration settings
+mapper.configure(DeserializationFeature.UNWRAP_ROOT_VALUE, true);            
+mapper.configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
+mapper.configure(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT, true);
+mapper.configure(DeserializationFeature.USE_JAVA_ARRAY_FOR_JSON_ARRAY, true);
+mapper.configure(DeserializationFeature.READ_ENUMS_USING_TO_STRING, true);
+	           
+//Tell Jackson to expect the JSON in PascalCase, instead of camelCase
+mapper.setPropertyNamingStrategy(new PascalCaseStrategy());
+
+//NOTE: in Jackson 2.1, PascalCaseStrategy is included in Jackson, so the line can read:
+//mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy());
+	                       
+//Deserialize the JSON from the file into the Siri object
+siri = mapper.readValue(file, Siri.class);
+~~~
+
+In Jackson v2.0.6, you need to add your own PascalCaseStrategy (in v2.1, as stated above, Jackson includes PascalCaseStrategy so you won't need this):
+~~~
+public class PascalCaseStrategy extends PropertyNamingStrategyBase  {
+
+    /**
+     * Converts camelCase to PascalCase
+     * 
+     * For example, "responseTimestamp" would be converted to
+     * "ResponseTimestamp".
+     * 
+     * This allows Jackson to expect the PascalCase version of the class
+     * field and method names instead of the camelCase version.
+     * 
+     * @param input formatted as camelCase string
+     * @return input converted to PascalCase format
+     */
+    @Override
+    public String translate(String input) {
+        // Replace first lower-case letter with upper-case equivalent
+        return input.substring(0, 1).toUpperCase() + input.substring(1);
+    }    
+}
+~~~
+
 ## XML
 
 
