@@ -90,7 +90,7 @@ try {
 }
 ~~~
 
-In Jackson v2.0.6, you need to add your own PascalCaseStrategy :
+In Jackson v2.0.6, you need to add your own PascalCaseStrategy class:
 ~~~
 public class PascalCaseStrategy extends PropertyNamingStrategyBase  {
 
