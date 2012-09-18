@@ -83,7 +83,7 @@ try {
     //Tell Jackson to expect the JSON in PascalCase, instead of camelCase
     mapper.setPropertyNamingStrategy(new PascalCaseStrategy());
                        
-    //Deserialize the JSON from the file into the Siri object
+    //Deserialize the JSON from the URL into the Siri object
     siri = mapper.readValue(url, Siri.class);
 } catch(Exception e){
     Log.e(TAG, "Error fetching or parsing JSON: " + e);
@@ -189,7 +189,7 @@ try {
     //Tell Jackson to expect the XML in PascalCase, instead of camelCase
     xmlMapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy());
 				
-    //Parse the SIRI XML response				
+    //Parse the SIRI XML response from the URL				
     siri = xmlMapper.readValue(url,  Siri.class);
 } catch(Exception e){
     Log.e(TAG, "Error fetching or parsing XML: " + e);
