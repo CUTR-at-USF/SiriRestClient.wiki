@@ -198,13 +198,6 @@ try {
 
 Note that since we need Jackson v2.1 for the `module.setDefaultUseWrapper()` method, we can go ahead and use the included `PascalCaseStrategy` as well, and don't need to include our own.
 
-## Optimizations
-TODO - Cover Android HTTPURLConnection, ObjectMapper vs. ObjectReader, (maybe XML vs. JSON) etc.
-
-TODO - Android - cover disableConnectionReuseIfNecessary()
-
-TODO - include test results here
-
 ### Libraries Required for XML parsing
 * Aalto (StAX and StAX2-based parser used for XML parsing) - https://github.com/FasterXML/aalto-xml
 * Woodstox (StAX implementation) - http://woodstox.codehaus.org/
@@ -213,9 +206,16 @@ TODO - include test results here
 ### Tools required
 * JarJar (used to convert XML parsing-related JARs to Android-compatible JARs) - http://code.google.com/p/jarjar/
 
-## HTTP connection
+
+## Optimizations
+TODO - Cover Android HTTPURLConnection, ObjectMapper vs. ObjectReader, (maybe XML vs. JSON) etc.
+
 * Android HttpURLConnection object - http://developer.android.com/reference/java/net/HttpURLConnection.html
 * Comparison of Android's HTTP clients - http://android-developers.blogspot.com/2011/09/androids-http-clients.html
+
+TODO - Android - cover disableConnectionReuseIfNecessary()
+
+TODO - include test results here
 
 ## Other references
 * JAXB problems on Android - http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/
