@@ -84,9 +84,9 @@ try {
     mapper.setPropertyNamingStrategy(new PascalCaseStrategy());
                        
     //Deserialize the JSON from the file into the Siri object
-    siri = mapper.readValue(file, Siri.class);
+    siri = mapper.readValue(url, Siri.class);
 } catch(Exception e){
-    Log.e(TAG, "Error fetching JSON: " + e);
+    Log.e(TAG, "Error fetching or parsing JSON: " + e);
 }
 ~~~
 
@@ -166,7 +166,7 @@ try {
 
     url = new URL(urlString);
 
-    //Use Aalto StAX implementation explicitly				
+    //Use Aalto StAX implementation explicitly for XML parsing			
     XmlFactory f = new XmlFactory(new InputFactoryImpl(), new OutputFactoryImpl());
 				
     JacksonXmlModule module = new JacksonXmlModule();
@@ -190,9 +190,9 @@ try {
     xmlMapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy());
 				
     //Parse the SIRI XML response				
-    siri = xmlMapper.readValue(file,  Siri.class);
+    siri = xmlMapper.readValue(url,  Siri.class);
 } catch(Exception e){
-    Log.e(TAG, "Error fetching XML: " + e);
+    Log.e(TAG, "Error fetching or parsing XML: " + e);
 }
 ~~~
 
@@ -202,7 +202,6 @@ Note that since we need Jackson v2.1 for the `module.setDefaultUseWrapper()` met
 * Aalto (StAX and StAX2-based parser used for XML parsing) - https://github.com/FasterXML/aalto-xml
 * Woodstox (StAX implementation) - http://woodstox.codehaus.org/
 * Jackson Dataformat XML (Jackson extension for XML parsing) - https://github.com/FasterXML/jackson-dataformat-xml
-* @JsonAutoDetect (Jackson setting used to disable isGetters in POJOs so XML parsing will work) - see http://www.cowtowncoder.com/blog/archives/2011/02/entry_443.html for more info
 
 ### Tools required
 * JarJar (used to convert XML parsing-related JARs to Android-compatible JARs) - http://code.google.com/p/jarjar/
