@@ -64,7 +64,14 @@ First, make sure you have an `output` folder in the same directory as the `gener
 Then, to run the batch file, simply type at the command prompt:
 `generate_android_jarsv21.bat`
 
-This will generate a set of JARs in the `output` folder that are compatible with Android.
+This will generate a set of JARs in the `output` folder that are compatible with Android, and you'll see this output on your screen:
+~~~
+D:\JarJar\Jacksonv21>generate_android_jarsv21.bat
+Generating Android-compatible XML library JARs
+Done!  Check the /output directory for your Android-compatible XML library JARs.
+
+Press any key to continue . . .
+~~~
 
 ### How did you set up JarJar to do the XML-library conversion?
 JarJar uses a series of rules to change the namespaces in the JAR files.
