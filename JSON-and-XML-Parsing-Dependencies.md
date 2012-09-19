@@ -150,6 +150,9 @@ Since SIRI uses an "unwrapped" style for lists in the XML, you need Jackson v2.1
 Fortunately, we can access the Jackson v2.1 core pre-release `2.1.0-SNAPSHOT` version from the Sonatype repository.  Include `2.1.0-SNAPSHOT` in your project via Maven by adding the below info to your pom.xml:
 ~~~
 <dependencies> 
+    <!-- SIRI XML uses unwrapped lists, so we need Jackson v2.1, which is pre-release and only available
+         from the Sonatype repo as of 9/19/2012 (see <repository> entry below).  After Jackson v2.1 is
+         released and is available from the central Maven repository, we should use that repo -->
     <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-core</artifactId>
@@ -169,6 +172,7 @@ Fortunately, we can access the Jackson v2.1 core pre-release `2.1.0-SNAPSHOT` ve
     </dependency>
 </dependencies>
 
+<!-- For the Jackson SNAPSHOTS -->
 <repositories>
     <repository>
       <id>sonatype-nexus-snapshots</id>
