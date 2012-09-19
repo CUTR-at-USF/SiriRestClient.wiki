@@ -145,14 +145,14 @@ As a result, we recommend that you use the JSON API when working with SIRI mobil
 
 XML handling on Android is significantly more difficult than JSON, since Android does not include support for some key XML features, as stated above in the POJOs section.  This makes Jackson configuration for XML different from JSON, as we'll see shortly.
 
-We need two types of Jackson libraries to parse XML:
+We need two main types of Jackson libraries to parse XML:
 
 1. Core Jackson libraries - Handle some of the core parsing activities (same libraries used in JSON parsing)
-2. Jackson XML extensions - Add XML parsing capabilities to Jackson, and are based on the core Jackson libraries
+2. Jackson XML extensions and XML parser implementation - Add XML parsing capabilities to Jackson, and depend on the core Jackson libraries
 
-However, since SIRI uses an "unwrapped" style for lists in the XML, you'll need Jackson v2.1 core libraries, which are still in pre-release as of Sept. 2012 (For JSON parsing, you can just use the v2.0.6 release).  
+However, since SIRI uses an "unwrapped" style for lists in the XML, you'll need Jackson v2.1 core libraries to support unwrapped lists, which are still in pre-release as of Sept. 2012 (For JSON parsing, you can just use the v2.0.6 release - no special support required).  Fortunately, we can access the Jackson v2.1 core libraries pre-release `2.1.0-SNAPSHOT` version from the Sonatype repository.  
 
-Fortunately, we can access the Jackson v2.1 core pre-release `2.1.0-SNAPSHOT` version from the Sonatype repository.  Include `2.1.0-SNAPSHOT` in your project via Maven by adding the below info to your pom.xml:
+Include the Jackson core libraries `2.1.0-SNAPSHOT` in your project via Maven by adding the below info to your pom.xml:
 ~~~
 <dependencies> 
     <!-- SIRI XML uses unwrapped lists, so we need Jackson v2.1, which is pre-release and only available
@@ -185,6 +185,16 @@ Fortunately, we can access the Jackson v2.1 core pre-release `2.1.0-SNAPSHOT` ve
     </repository>
 </repositories>
 ~~~
+
+The above instructions will give you Dependency #1 core Jackson libraries in your project.  
+
+Now, we need Dependency #2 - Jackson XML extensions and XML parser implementation.  
+
+Here's where things get tricky for Android.  Most Java XML parsers are based on the [Java Specification Request (JSR) 173 - Streaming API for XML (StAX](http://jcp.org/en/jsr/detail?id=173) Java standard.  However, the StAX is not supported on Android.  
+
+We can try to include a library in our Android app for a pure StAX implementation that doesn't relay on the desktop JDK, but then we run into another problem: Android doesn't allow you to include libraries that are in the protected Java namespace, including the javax.xml.* namespace.  This creates a problem, since by definition of JSR 173 and StAX, StAX implementations include classes in the javax.xml.* namespace.
+
+A solution to this is to use...
 
 TODO - add more detail here, use of JarJar to convert JAR files, etc.
 
