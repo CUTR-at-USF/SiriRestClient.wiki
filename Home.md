@@ -5,19 +5,19 @@ http://bustime.mta.info/wiki/Developers/SIRIIntro)
 
 SIRI is a public transportation standard developed by the European standards organization CEN.  More information about SIRI can be found at the main [SIRI website.] (http://www.kizoom.com/standards/siri/)
 
-For more information about this project, please see the [project homepage.](http://www.nctr.usf.edu/2012/03/moving-america-on-transit-innovation-in-real-time-transit-information/)
-
 ## Getting Started
 
 ### To import project
 
-This project was created in Eclipse using the Android SDK and Android Plugin for Eclipse.  Libraries and dependencies are managed using [Maven] (http://maven.apache.org/) (with a few exceptions for ActionBarSherlock and Jackson, as discussed below).
+This project was created in Eclipse using the Android SDK and Android Plugin for Eclipse.  Libraries and dependencies are managed using [Maven] (http://maven.apache.org/) (with a few exceptions for ActionBarSherlock, Jackson, and the OneBusAway SIRI POJOs, as discussed below).
 
-To get started with this project, use a Git client to clone this repository to your local computer.  Then, in Eclipse browse to the working directory and select "Import Maven projects".  When you first build the project, Maven should download the remote dependencies.
+To get started with this project, use a Git client to clone this repository to your local computer.  Then, in Eclipse do "File->Import->Maven->Existing Maven Projects", and point to the directory where you clone the repo.
 
-Note that for the project to build successfully, you'll need to provide a developer API key in a text file.  Please see the below section "Adding your own developer key for SIRI REST API servers" for instructions to do this.
+You'll also need the [SIRI POJOs project](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos) for Jackson data binding.  Clone this project using Git as well, and then add this as a dependency in your SiriRestClient app via "Properties->Java Build Path->Projects->Add..".
 
 The [ActionBarSherlock (ABS)](http://actionbarsherlock.com/) integration, which adds support for the Android ActionBar to pre-3.0 devices, is not managed through Maven due to compatibility issues with Maven, Eclipse, and Android.  We include the source for ABS in a subdirectory of this project (SiriRestClient\ActionBarSherlock), so you just need to import this project into Eclipse as an existing Android project (File->Import->Android->Existing Android Code Into Workspace).  Then, clean and build both projects.  If you have any problems, try cleaning both projects, and restarting Eclipse, then building the ABS project, then the SiriRestClient project.
+
+Finally, note that for the project to build successfully, you'll need to provide a developer API key in a text file.  Please see the below section "Adding your own developer key for SIRI REST API servers" for instructions to do this.
 
 ### Dependencies
 
