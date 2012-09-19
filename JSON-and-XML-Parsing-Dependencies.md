@@ -50,6 +50,8 @@ Therefore, for this project, we ended up using Option #2 and manually stripping 
 
 [JSON](http://www.json.org/) is a compact format for representing data that has become popular on mobile devices due to its relative simplicity and compactness when compared to XML.  As a result, we recommend that you use the JSON API when working with a SIRI API, instead of XML.
 
+Here's [an example of of SIRI data formatting via JSON](https://raw.github.com/CUTR-at-USF/SiriParserJacksonExample/master/vehicle-monitoring.json).
+
 ### Jackson JSON Dependencies
 
 Using Jackson for parsing JSON SIRI responses on Android is fairly straightforward, although it does require a little configuration.  If you're using Maven, including these dependencies in your pom.xml to add Jackson JSON libraries:
@@ -140,6 +142,8 @@ mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy()
 XML is an industry-standard representation of data using a set of `<tags>`.  While XML works well in web and desktop applications, it is incredibly verbose when compared to a more compact representation such as JSON.  Mobile devices have limited resources, including battery life and cellular data transfer limitations, that can be negatively affected by large amounts of data transmissions.  
 
 As a result, we recommend that you use the JSON API when working with SIRI mobile devices, instead of XML.
+
+Here's [an example of of SIRI data formatting via XML](https://raw.github.com/CUTR-at-USF/SiriParserJacksonExample/master/vehicle-monitoring.xml).
 
 ### Jackson XML dependencies
 
