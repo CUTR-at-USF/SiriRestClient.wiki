@@ -63,7 +63,9 @@ Using Jackson for parsing JSON SIRI responses on Android is fairly straightforwa
 </dependency>	
 ~~~
 
-Then, assuming you've referenced the [SIRI POJOs](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos) in your build, you can retrieve and parse SIRI JSON with the below code:
+### Code to Parse JSON
+
+Assuming you've referenced the [SIRI POJOs project](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos) in your build, you can retrieve and parse SIRI JSON with the below code:
 ~~~
 Siri siri = null;
 URL url = null;
@@ -116,7 +118,7 @@ public class PascalCaseStrategy extends PropertyNamingStrategyBase  {
 }
 ~~~
 
-In v2.1, Jackson includes PascalCaseStrategy, so you won't need to include your own, and the line to set the PascalCaseStrategy can look like this:
+In Jackson v2.1, Jackson includes PascalCaseStrategy, so you won't need to include your own, and the line to set the PascalCaseStrategy can look like this:
 ~~~
 mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy());
 ~~~
@@ -125,11 +127,7 @@ mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy()
 
 XML is an industry-standard representation of data using a set of `<tags>`.  While XML works well in web and desktop applications, it is incredibly verbose when compared to a more compact representation such as JSON.  Mobile devices have limited resources, including battery life and cellular data transfer limitations, that can be negatively affected by large amounts of data transmissions.  As a result, we recommend that you use the JSON API when working with SIRI mobile devices, instead of XML.
 
-XML handling on Android is significantly more difficult than JSON, since Android does not include support for some key XML features, as stated above.
-
-TODO - add more detail here, use of JarJar to convert JAR files, etc.
-
-Several libraries processed with JarJar required for [the Jackson project XML parser](https://github.com/FasterXML/jackson-dataformat-xml) are included in the "libs" directory of the SiriRestClient project instead of being managed through Maven due to [issues with XML support on Android](http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/).
+If you choose to use XML, XML handling on Android is significantly more difficult than JSON, since Android does not include support for some key XML features, as stated above in the POJOs section.
 
 Since SIRI uses an "unwrapped" style for lists in the XML, you need Jackson v2.1, which is still in pre-release as of Sept. 2012.  
 
@@ -157,7 +155,14 @@ Once you've installed the most recent core Jackson libraries in your local Maven
 
 ~~~
 
+TODO - add more detail here, use of JarJar to convert JAR files, etc.
+
+Several libraries processed with JarJar required for [the Jackson project XML parser](https://github.com/FasterXML/jackson-dataformat-xml) are included in the "libs" directory of the SiriRestClient project instead of being managed through Maven due to [issues with XML support on Android](http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/).
+
+### Code to Parse XML
+
 Once you've performed all the required steps to get Jackson and the required dependencies in your Android project, you can parse SIRI XML using Jackson with the following code:
+
 ~~~
 Siri siri = null;
 URL url = null;
