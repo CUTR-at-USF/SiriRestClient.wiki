@@ -6,7 +6,7 @@ We can try to include a library in our Android app for a pure StAX implementatio
 
 This effectively prevents you from using a project such as Jackson JSON and XML Processor on Android with the default JARs that are build for use on the Java desktop JDK/JRE platform.
 
-## The Solution - [JarJar](http://code.google.com/p/jarjar/)
+## The Solution - JarJar
 We use the open-source project [JarJar](http://code.google.com/p/jarjar/) to modify our XML libraries that will be bundled with our app so that they will run on Android.
 
 TODO - example files, commands to run JarJar to create modified JARs that can be included in Android projects.
