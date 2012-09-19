@@ -6,6 +6,8 @@ If you want to see a simple example of parsing SIRI JSON or XML responses using 
 
 ## Getting Started - SIRI POJOs
 
+### Advantages of data binding
+
 We have several choices when deciding how to use Jackson to process JSON or XML (discussed [here](http://wiki.fasterxml.com/JacksonInFiveMinutes) in greater detail).  For this project we chose [Jackson data binding] (http://wiki.fasterxml.com/JacksonDataBinding).  "Data binding" means that we will use Jackson to process SIRI JSON or XML data and turn it into corresponding Siri Plain Old Java Objects (POJOs) in our Android app's memory. POJOs are simple Java container objects (without any advanced code functionality) that let us easily access data in our app via getter methods such as `siri.getServiceDelivery().getResponseTimestamp()`.
 
 Here's an example of a simple data binding to a Siri POJO, which contains references to many children POJOs, using Jackson:
@@ -22,13 +24,17 @@ These few lines of code fetch SIRI JSON or XML data from a URL and translate it 
 
 As you can see, data binding has some advantages over other more manual parsing in that it requires only a few lines of code to execute in an application, and therefore when the SIRI API changes, few changes are required in the main client application code.  Instead, Jackson does all the heavy lifting in a very optimized way.
 
-However, for Jackson data binding to work, you need a complete set of SIRI POJOs, representing all the SIRI data types that may occur in a SIRI data response, that work on Android.  So, where do we get these?
+### Data Binding on Android - The Problem
+
+However, for Jackson data binding to work on Android, you need a complete set of SIRI POJOs, representing all the SIRI data types that may occur in a SIRI data response, that compile on Android.  So, where do we get these?
 
 Well, getting a set of SIRI POJOs that are compatible with Android is the hard part.  
 
 In desktop/web Java, we would take the [SIRI schema .XSD file](http://www.kizoom.com/standards/siri/schema/schemas.htm) and use [Java Architecture for XML Binding (JAXB)](http://www.oracle.com/technetwork/articles/javase/index-140168.html) tools to convert the schema text document into Java objects that are annotated for JAXB.  In fact, a [SIRI JAXB project already exists](https://github.com/OneBusAway/onebusaway-siri-api-v13/wiki).  However, JAXB classes are not compatible with Android due to [lack of support for XML annotations and certain XML library classes, as well as several other issues](http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/).
 
-The simplest path forward seems to be either:
+### Data Binding on Android - The Solution
+
+The simplest path forward to get SIRI POJOs that work on Android seems to be either:
 
 1.  Using tools such as [json gen] (http://jsongen.byingtondesign.com/) to generate POJOs based on SIRI JSON data
 
