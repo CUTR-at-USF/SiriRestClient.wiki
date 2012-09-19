@@ -46,7 +46,11 @@ Therefore, for this project, we ended up using Option #2 and manually stripping 
 
 ## JavaScript Object Notation (JSON)
 
-[JSON](http://www.json.org/) is a compact format for representing data that has become popular on mobile devices due to its relative simplicity and compactness when compared to XML.  As a result, we recommend that you use the JSON API when working with SIRI, instead of XML.
+### JSON Overview
+
+[JSON](http://www.json.org/) is a compact format for representing data that has become popular on mobile devices due to its relative simplicity and compactness when compared to XML.  As a result, we recommend that you use the JSON API when working with a SIRI API, instead of XML.
+
+### Jackson JSON Dependencies
 
 Using Jackson for parsing JSON SIRI responses on Android is fairly straightforward, although it does require a little configuration.  If you're using Maven, including these dependencies in your pom.xml to add Jackson JSON libraries:
 ~~~
@@ -69,7 +73,7 @@ Using Jackson for parsing JSON SIRI responses on Android is fairly straightforwa
 </dependency>	
 ~~~
 
-### Code to Parse JSON
+### Code to Parse JSON using Jackson
 
 Assuming you've referenced the [SIRI POJOs project](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos) in your build, you can retrieve and parse SIRI JSON with the below code:
 ~~~
@@ -131,34 +135,46 @@ mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy()
 
 ## XML
 
-XML is an industry-standard representation of data using a set of `<tags>`.  While XML works well in web and desktop applications, it is incredibly verbose when compared to a more compact representation such as JSON.  Mobile devices have limited resources, including battery life and cellular data transfer limitations, that can be negatively affected by large amounts of data transmissions.  As a result, we recommend that you use the JSON API when working with SIRI mobile devices, instead of XML.
+### XML Overview
 
-If you choose to use XML, XML handling on Android is significantly more difficult than JSON, since Android does not include support for some key XML features, as stated above in the POJOs section.
+XML is an industry-standard representation of data using a set of `<tags>`.  While XML works well in web and desktop applications, it is incredibly verbose when compared to a more compact representation such as JSON.  Mobile devices have limited resources, including battery life and cellular data transfer limitations, that can be negatively affected by large amounts of data transmissions.  
 
-Since SIRI uses an "unwrapped" style for lists in the XML, you need Jackson v2.1, which is still in pre-release as of Sept. 2012.  
+As a result, we recommend that you use the JSON API when working with SIRI mobile devices, instead of XML.
 
-TODO - add explanation of either compiling and installing JARs to local repo, or point to ready-compiled JARs.
+### Jackson XML dependencies
 
-Once you've installed the most recent core Jackson libraries in your local Maven repository, you can include the SNAPSHOTS of 2.1 in your project via Maven by adding the below info to your pom.xml:
+XML handling on Android is significantly more difficult than JSON, since Android does not include support for some key XML features, as stated above in the POJOs section.
+
+Since SIRI uses an "unwrapped" style for lists in the XML, you need Jackson v2.1 core libraries, which are still in pre-release as of Sept. 2012.  
+
+Fortunately, we can access the Jackson v2.1 core pre-release `2.1.0-SNAPSHOT` version from the Sonatype repository.  Include `2.1.0-SNAPSHOT` in your project via Maven by adding the below info to your pom.xml:
 ~~~
-<dependency>
-    <groupId>com.fasterxml.jackson.core</groupId>
-    <artifactId>jackson-core</artifactId>
-    <version>2.1.0-SNAPSHOT</version>
-</dependency>
+<dependencies> 
+    <dependency>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-core</artifactId>
+        <version>2.1.0-SNAPSHOT</version>
+    </dependency>
      
-<dependency>
-    <groupId>com.fasterxml.jackson.core</groupId>
-    <artifactId>jackson-databind</artifactId>
-    <version>2.1.0-SNAPSHOT</version>
-</dependency>
+    <dependency>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-databind</artifactId>
+        <version>2.1.0-SNAPSHOT</version>
+    </dependency>
         
-<dependency>
-    <groupId>com.fasterxml.jackson.core</groupId>
-    <artifactId>jackson-annotations</artifactId>
-    <version>2.1.0-SNAPSHOT</version>
-</dependency>
+    <dependency>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-annotations</artifactId>
+        <version>2.1.0-SNAPSHOT</version>
+    </dependency>
+</dependencies>
 
+<repositories>
+    <repository>
+      <id>sonatype-nexus-snapshots</id>
+      <url>http://oss.sonatype.org/content/repositories/snapshots</url>
+    </repository>
+</repositories>
 ~~~
 
 TODO - add more detail here, use of JarJar to convert JAR files, etc.
