@@ -8,7 +8,7 @@ However, if you no choice but to use XML, or if you want to benchmark how long X
 
 Including XML libraries in your Android app is tricky.  Most Java XML parsers are based on the [Java Specification Request (JSR) 173 - Streaming API for XML (StAX](http://jcp.org/en/jsr/detail?id=173) Java standard.  However, the StAX is not supported on Android.  
 
-We can try to include a library in our Android app for a pure StAX implementation that doesn't relay on the desktop JDK, but then we run into another problem: Android doesn't allow you to include libraries that are in the protected Java namespace, including the javax.xml.* namespace.  If you try to include these restricted namespaces in your app, you'll get a message like:
+We can try to include a library in our Android app for a pure StAX implementation that doesn't rely on the desktop JDK libraries, but then we run into another problem: Android doesn't allow you to include libraries that are in the protected Java namespace, including the javax.xml.* namespace.  If you try to include these restricted namespaces in your app, you'll get a message like:
 
 ~~~
 [2012-09-10 17:51:02 - SiriRestClient] Dx warning: Ignoring InnerClasses attribute for an anonymous inner class
@@ -32,22 +32,45 @@ If you are legitimately using some code that happens to be in a core package, th
 [2012-09-10 17:51:04 - SiriRestClient] Conversion to Dalvik format failed with error 1
 ~~~
 
+So far, there doesn't seem to be an easy way of executing the Dx "--core-library" parameter when using Eclipse.
+
 This creates a problem, since by definition of JSR 173 StAX, StAX implementations include classes in the javax.xml.* namespace.
 
 This effectively prevents you from using an XML parser such as Jackson JSON and XML Processor on Android with the default JARs that are build for use on the Java desktop JDK/JRE platform.
 
 ## The Solution - JarJar
-We use the open-source project [JarJar](http://code.google.com/p/jarjar/) to modify our XML libraries that will be bundled with our app so that they will run on Android.  We can tell JarJar to find the namespaces in the XML library JAR files that we provide that conflict with Android (i.e., `javax.xml.stream.*`), and have JarJar rename them to something that doesn't conflict (i.e., `edu.usf.cutr.javax.xml.stream.*`).  Android will then accept the library
+
+We use the open-source project [JarJar](http://code.google.com/p/jarjar/) to modify our XML libraries that will be bundled with our app so that they will run on Android.  We can tell JarJar to find the namespaces in the XML library JAR files that we provide that conflict with Android (i.e., `javax.xml.stream.*`), and have JarJar rename them to something that doesn't conflict (i.e., `edu.usf.cutr.javax.xml.stream.*`).  Android will then accept the library that doesn't conflict.
+
+### How do I use JarJar to get Android-compatible XML files?
 
 Here's a [zip file](https://docs.google.com/open?id=0B8oU647elPShamJYTUt3UjdMMFk) that includes everything you'll need to convert the included XML library JAR files to their Android-compatible versions, including:
 * *JarJar 1.3 JAR file* - main executable for JarJar that does the renaming magic.
 * *rules.txt* - file that includes our renaming rules (see below)
-* XML parsing libraries
+* XML parsing libraries required by Jackson:
+  * StAX API - JSR 173 API interface definitions
+  * [StAX2 API](http://docs.codehaus.org/display/WSTX/StAX2) - Experimental expansion of the original StAX API used by Aalto
+  * [Aalto](http://wiki.fasterxml.com/AaltoHome) - StAX 1 and 2+ XML parser implementation
+  * jackson-dataformat-xml - integrates the above XML parser APIs and implementations with the core Jackson project
+
+A batch file `generate_android_jarsv21.bat` is included to automate the conversion process using JarJar for multiple XML library JARs at once.
+
+First, make sure you have an `output` folder in the same directory as the `generate_android_jarsv21.bat` script.
+
+Then, to run the batch file, simply type at the command prompt:
+`generate_android_jarsv21.bat`
+
+This will generate a set of JARs in the `output` folder that are compatible with Android.
+
+### How did you set up JarJar to do the XML-library conversion?
+JarJar uses a series of rules to change the namespaces in the JAR files.
 
 Here's the contents of our `rules.txt` file that renames all occurences of `javax.xml.stream.*` to `edu.usf.cutr.javax.xml.stream.*`:
 ~~~
 rule javax.xml.stream.** edu.usf.cutr.javax.xml.stream.@1
 ~~~
+
+The batch file 
 
 TODO - example files, commands to run JarJar to create modified JARs that can be included in Android projects.
 
