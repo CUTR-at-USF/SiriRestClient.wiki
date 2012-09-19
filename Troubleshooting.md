@@ -4,7 +4,7 @@ Having problems?  See if we have a solution.
 
 ### Problem parsing XML
 
-This usually comes from the fact that we're using a hack to get around Android's dislike of including javax.xml.* classes in our app.  This is especially tricky with Jackson v2.1 is in pre-release, since we depend on the SNAPSHOTs from the Sonatype repository (we need Jackson v2.1 since SIRI XML uses an "unwrapped" list format, which isn't supported in Jackson before v2.1.
+This usually comes from the fact that we're using a hack to get around Android's dislike of including javax.xml.* classes in our app.  This is especially tricky with Jackson v2.1 is in pre-release, since we depend on the SNAPSHOTs from the Sonatype repository (we need Jackson v2.1 since SIRI XML uses an "unwrapped" list format, which isn't supported in Jackson before v2.1).
 
 If you have problems with XML parsing, make sure you have the most recent snapshots from ALL the below projects.
 
