@@ -143,9 +143,14 @@ As a result, we recommend that you use the JSON API when working with SIRI mobil
 
 ### Jackson XML dependencies
 
-XML handling on Android is significantly more difficult than JSON, since Android does not include support for some key XML features, as stated above in the POJOs section.
+XML handling on Android is significantly more difficult than JSON, since Android does not include support for some key XML features, as stated above in the POJOs section.  This makes Jackson configuration for XML different from JSON, as we'll see shortly.
 
-Since SIRI uses an "unwrapped" style for lists in the XML, you need Jackson v2.1 core libraries, which are still in pre-release as of Sept. 2012.  
+We need two types of Jackson libraries to parse XML:
+
+1. Core Jackson libraries - Handle some of the core parsing activities (same libraries used in JSON parsing)
+2. Jackson XML extensions - Add XML parsing capabilities to Jackson, and are based on the core Jackson libraries
+
+However, since SIRI uses an "unwrapped" style for lists in the XML, you'll need Jackson v2.1 core libraries, which are still in pre-release as of Sept. 2012 (For JSON parsing, you can just use the v2.0.6 release).  
 
 Fortunately, we can access the Jackson v2.1 core pre-release `2.1.0-SNAPSHOT` version from the Sonatype repository.  Include `2.1.0-SNAPSHOT` in your project via Maven by adding the below info to your pom.xml:
 ~~~
@@ -185,7 +190,7 @@ TODO - add more detail here, use of JarJar to convert JAR files, etc.
 
 Several libraries processed with JarJar required for [the Jackson project XML parser](https://github.com/FasterXML/jackson-dataformat-xml) are included in the "libs" directory of the SiriRestClient project instead of being managed through Maven due to [issues with XML support on Android](http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/).
 
-### Code to Parse XML
+### Code to Parse XML using Jackson
 
 Once you've performed all the required steps to get Jackson and the required dependencies in your Android project, you can parse SIRI XML using Jackson with the following code:
 
