@@ -5,7 +5,7 @@ Including XML libraries in your Android app is tricky.  Most Java XML parsers ar
 We can try to include a library in our Android app for a pure StAX implementation that doesn't relay on the desktop JDK, but then we run into another problem: Android doesn't allow you to include libraries that are in the protected Java namespace, including the javax.xml.* namespace.  If you try to include these restricted namespaces in your app, you'll get a message like:
 
 ~~~
-"[2012-09-10 17:51:02 - SiriRestClient] Dx warning: Ignoring InnerClasses attribute for an anonymous inner class
+[2012-09-10 17:51:02 - SiriRestClient] Dx warning: Ignoring InnerClasses attribute for an anonymous inner class
 (org.codehaus.stax2.XMLStreamLocation2$1) that doesn't come with an associated EnclosingMethod attribute. This class was probably produced by a compiler that did not target the modern .class file format. The recommended solution is to recompile the class from source, using an up-to-date compiler and without specifying any "-target" type options. The consequence of ignoring this warning is that reflective operations on this class will incorrectly indicate that it is *not* an inner class.
 [2012-09-10 17:51:04 - SiriRestClient] Dx trouble processing "javax/xml/stream/EventFilter.class":
 
@@ -23,7 +23,7 @@ If you go ahead and use "--core-library" but are in fact building an application
 If you are legitimately using some code that happens to be in a core package, then the easiest safe alternative you have is to repackage that code. That is, move the classes in question into your own package namespace. This means that they will never be in conflict with core system classes. JarJar is a tool that may help you in this endeavor. If you find that you cannot do this, then that is an indication that the path you are on will ultimately lead to pain, suffering, grief, and lamentation.
 
 [2012-09-10 17:51:04 - SiriRestClient] Dx 1 error; aborting
-[2012-09-10 17:51:04 - SiriRestClient] Conversion to Dalvik format failed with error 1"
+[2012-09-10 17:51:04 - SiriRestClient] Conversion to Dalvik format failed with error 1
 ~~~
 
 This creates a problem, since by definition of JSR 173 StAX, StAX implementations include classes in the javax.xml.* namespace.
