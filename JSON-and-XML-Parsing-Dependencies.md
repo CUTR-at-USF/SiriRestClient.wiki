@@ -8,7 +8,9 @@ If you want to see a simple example of parsing SIRI [JSON](https://raw.github.co
 
 ### Advantages of data binding
 
-We have several choices when deciding how to use Jackson to process JSON or XML (discussed [here](http://wiki.fasterxml.com/JacksonInFiveMinutes) in greater detail).  For this project we chose [Jackson data binding] (http://wiki.fasterxml.com/JacksonDataBinding).  "Data binding" means that we will use Jackson to process SIRI JSON or XML data and turn it into corresponding Siri Plain Old Java Objects (POJOs) in our Android app's memory. POJOs are simple Java container objects (without any advanced code functionality) that let us easily access data in our app via getter methods such as `siri.getServiceDelivery().getResponseTimestamp()`.
+We have several choices when deciding how to use Jackson to process JSON or XML (discussed [here](http://wiki.fasterxml.com/JacksonInFiveMinutes) in greater detail).  
+
+For this project we chose [Jackson data binding] (http://wiki.fasterxml.com/JacksonDataBinding).  "Data binding" means that we will use Jackson to process SIRI JSON or XML data and turn it into corresponding Siri Plain Old Java Objects (POJOs) in our Android app's memory. POJOs are simple Java container objects (without any advanced code functionality) that let us easily access data in our app via getter methods such as `siri.getServiceDelivery().getResponseTimestamp()`.
 
 Here's an example of a simple data binding to a Siri POJO, which contains references to many children POJOs, using Jackson:
 
