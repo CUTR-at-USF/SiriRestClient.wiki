@@ -1,3 +1,5 @@
+To be clear - we don't really recommend use an XML feed in an Android app if there is a JSON alternative available.  JSON is far less verbose than XML, and therefore can save a significant amount of processing, data transmission, and battery life when compared to the resources required to process the same information represented in XML.  However, if you no choice but to use XML, or if you want to benchmark how long XML processing takes to process vs. JSON or other formats, then the below instructions should help you convert XML libraries required to get the [Jackson JSON and XML Processor](http://wiki.fasterxml.com/JacksonHome) up and running on Android to parse XML.
+
 ## The Problem - XML parser implementation on Android.  
 
 Including XML libraries in your Android app is tricky.  Most Java XML parsers are based on the [Java Specification Request (JSR) 173 - Streaming API for XML (StAX](http://jcp.org/en/jsr/detail?id=173) Java standard.  However, the StAX is not supported on Android.  
@@ -44,3 +46,7 @@ rule javax.xml.stream.** edu.usf.cutr.javax.xml.stream.@1
 ~~~
 
 TODO - example files, commands to run JarJar to create modified JARs that can be included in Android projects.
+
+## What's next?
+
+After you convert your libraries using the above instructions, we suggest you check out the ["JSON and XML Parsing Dependencies" wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/JSON-and-XML-Parsing-Dependencies) for precise instructions on parsing JSON and XML using Jackson on Android, including sample code and full dependency descriptions.
