@@ -14,8 +14,8 @@ Managed via Maven pom.xml:
 * jackson-annotations - should come directly from Sonatype repository via pom.xml configuration
 
 Require manual configuration, JARs are put in Android app "libs" directory:
-* jackson-dataformat-xml - grab the [JAR from Sonatype repository](https://oss.sonatype.org/content/repositories/snapshots/com/fasterxml/jackson/dataformat/), but you need to modify it using JarJar.  See this page for instructions.  Then, put the JAR in your project "libs" directory.
-* aalto-xml - should come from aalto project, but you need to modify it using JarJar.  See this page for instructions.  Then, put the JAR in your project "libs" directory.
-* stax-api - should come from stax API project, but you need to modify it using JarJar.  See this page for instructions.  Then, put the JAR in your project "libs" directory.
-* stax2-api - should come from stax2 API project, but you need to modify it using JarJar.  See this page for instructions.  Then, put the JAR in your project "libs" directory.
-* woodstox-core-asl - should come from woodstox project, but you need to modify it using JarJar.  See this page for instructions.  Then, put the JAR in your project "libs" directory.
+* jackson-dataformat-xml - grab the [JAR from Sonatype repository](https://oss.sonatype.org/content/repositories/snapshots/com/fasterxml/jackson/dataformat/), but you need to modify it using JarJar.  See [this page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) for instructions.  Then, put the JAR in your project "libs" directory.
+* aalto-xml - should come from aalto project, but you need to modify it using JarJar.  See [this page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) for instructions.  Then, put the JAR in your project "libs" directory.
+* stax-api - should come from stax API project, but you need to modify it using JarJar.  See [this page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) for instructions.  Then, put the JAR in your project "libs" directory.
+* stax2-api - should come from stax2 API project, but you need to modify it using JarJar.  See [this page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) for instructions.  Then, put the JAR in your project "libs" directory.
+* woodstox-core-asl - should come from woodstox project, but you need to modify it using JarJar.  See [this page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) for instructions.  Then, put the JAR in your project "libs" directory.
