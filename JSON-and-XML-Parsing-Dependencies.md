@@ -200,7 +200,7 @@ TODO - add more detail here, use of JarJar to convert JAR files, etc.
 
 Several libraries processed with JarJar required for [the Jackson project XML parser](https://github.com/FasterXML/jackson-dataformat-xml) are included in the "libs" directory of the SiriRestClient project instead of being managed through Maven due to [issues with XML support on Android](http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/).
 
-See the [Using JarJar to Modify XML Libraries for Android wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Using-JarJar-to-Modify-XML-Libraries-for-Android) for example files, scripts, and detailed instructions for generated Android-compatible XML libraries.
+See the [Modifying XML Libraries for Android wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) for example files, scripts, and detailed instructions for generated Android-compatible XML libraries.
 
 ### Code to Parse XML using Jackson
 
