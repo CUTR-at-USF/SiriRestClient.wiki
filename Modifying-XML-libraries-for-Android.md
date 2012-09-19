@@ -64,7 +64,7 @@ First, make sure you have an `output` folder in the same directory as the `gener
 Then, to run the batch file, simply type at the command prompt:
 `generate_android_jarsv21.bat`
 
-This will generate a set of JARs in the `output` folder that are compatible with Android, and you'll see this output on your screen:
+You'll see this output on your screen:
 ~~~
 D:\JarJar\Jacksonv21>generate_android_jarsv21.bat
 Generating Android-compatible XML library JARs
@@ -72,6 +72,8 @@ Done!  Check the /output directory for your Android-compatible XML library JARs.
 
 Press any key to continue . . .
 ~~~
+
+You should now have a set of JARs in the `output` folder that are compatible with Android.
 
 ### How did you set up JarJar to do the XML-library conversion?
 JarJar uses a series of rules to change the namespaces in the JAR files.
@@ -81,9 +83,25 @@ Here's the contents of our `rules.txt` file that renames all occurences of `java
 rule javax.xml.stream.** edu.usf.cutr.javax.xml.stream.@1
 ~~~
 
-The batch file 
+The batch file automates multiple JAR conversions with JarJar at once:
+~~~
+@echo off
+REM This batch file uses JarJar (http://code.google.com/p/jarjar/) to convert StAX and other XML libraries
+REM so they are compatible with Android.
 
-TODO - example files, commands to run JarJar to create modified JARs that can be included in Android projects.
+REM Delete existing files
+del output\*-android.jar
+
+REM Generate Android-compatible XML library JARs
+echo Generating Android-compatible XML library JARs
+java -jar jarjar-1.3.jar process rules.txt jackson-dataformat-xml-2.1.0-SNAPSHOT.jar output\jackson-dataformat-xml-2.1.0-SNAPSHOT-android.jar
+java -jar jarjar-1.3.jar process rules.txt stax2-api-3.1.1.jar output\stax2-api-3.1.1-android.jar
+java -jar jarjar-1.3.jar process rules.txt stax-api-1.0-2.jar output\stax-api-1.0-2-android.jar
+java -jar jarjar-1.3.jar process rules.txt aalto-xml-0.9.8.jar output\aalto-xml-0.9.8-android.jar
+
+echo Done!  Check the /output directory for your Android-compatible XML library JARs.
+pause
+~~~
 
 ## What's next?
 
