@@ -4,11 +4,13 @@ JSON is far less verbose than XML, and therefore can save a significant amount o
 
 However, if you no choice but to use XML, or if you want to benchmark how long XML processing takes to process vs. JSON or other formats, then the below instructions should help you convert XML libraries required to get the [Jackson JSON and XML Processor](http://wiki.fasterxml.com/JacksonHome) up and running on Android to parse XML.
 
-## The Problem - XML parser implementation on Android.  
+## The Problem - XML parser implementation on Android
 
-Including XML libraries in your Android app is tricky.  Most Java XML parsers are based on the [Java Specification Request (JSR) 173 - Streaming API for XML (StAX)](http://jcp.org/en/jsr/detail?id=173) Java standard.  However, the StAX is not supported on Android.  
+Including XML parsing libraries in your Android app is tricky.  Most Java XML parsers are based on the [Java Specification Request (JSR) 173 - Streaming API for XML (StAX)](http://jcp.org/en/jsr/detail?id=173) Java standard.  However, the StAX is not supported on Android.  
 
-We can try to include a library in our Android app for a pure StAX implementation that doesn't rely on the desktop JDK libraries, but then we run into another problem: Android doesn't allow you to include libraries that are in the protected Java namespace, including the javax.xml.* namespace.  If you try to include these restricted namespaces in your app, you'll get a message like:
+We can try to include a library in our Android app for a pure StAX implementation that doesn't rely on the desktop JDK libraries, but then we run into another problem: Android doesn't allow you to include libraries that are in the protected Java namespace, including the `javax.xml.*` namespace.  
+
+If you try to include these restricted `javax.xml.*` namespaces in your app, you'll get a message like:
 
 ~~~
 [2012-09-10 17:51:02 - SiriRestClient] Dx warning: Ignoring InnerClasses attribute for an anonymous inner class
@@ -34,13 +36,15 @@ If you are legitimately using some code that happens to be in a core package, th
 
 So far, there doesn't seem to be an easy way of executing the Dx "--core-library" parameter when using Eclipse.
 
-This creates a problem, since by definition of JSR 173 StAX, StAX implementations include classes in the javax.xml.* namespace.
+This creates a problem, since by definition of JSR 173 StAX, StAX implementations include classes in the `javax.xml.*` namespace.
 
-This effectively prevents you from using an XML parser such as Jackson JSON and XML Processor on Android with the default JARs that are build for use on the Java desktop JDK/JRE platform.
+This issue effectively prevents you from using an XML parser such as Jackson JSON and XML Processor on Android with the default JARs that are build for use on the Java desktop JDK/JRE platform.
 
-## The Solution - JarJar
+## The Solution - Jar Jar Links
 
-We use the open-source project [JarJar](http://code.google.com/p/jarjar/) to modify our XML libraries that will be bundled with our app so that they will run on Android.  We can tell JarJar to find the namespaces in the XML library JAR files that we provide that conflict with Android (i.e., `javax.xml.stream.*`), and have JarJar rename them to something that doesn't conflict (i.e., `edu.usf.cutr.javax.xml.stream.*`).  Android will then accept the library that doesn't conflict.
+We use the open-source project [Jar Jar Links](http://code.google.com/p/jarjar/), or JarJar for short, to modify our XML libraries that will be bundled with our app so that they will run on Android.  
+
+We can tell JarJar to find the namespaces in the XML library JAR files that we provide that conflict with Android (i.e., `javax.xml.stream.*`), and have JarJar rename them to something that doesn't conflict (i.e., `edu.usf.cutr.javax.xml.stream.*`).  Android will then accept the libraries that doesn't conflict.
 
 ### How do I use JarJar to get Android-compatible XML files?
 
