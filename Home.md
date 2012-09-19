@@ -7,25 +7,23 @@ SIRI is a public transportation standard developed by the European standards org
 
 ## Getting Started
 
-### To import project
+### Setting up your environment
 
-This project was created in Eclipse using the Android SDK and Android Plugin for Eclipse.  Libraries and dependencies are managed using [Maven] (http://maven.apache.org/) (with a few exceptions for ActionBarSherlock, Jackson XML libraries, and the OneBusAway SIRI POJOs, as discussed below).
+This project was created in [Eclipse](http://www.eclipse.org/downloads/) using the [Android SDK](http://developer.android.com/sdk/index.html) and [Android Plugin for Eclipse](http://developer.android.com/sdk/installing/installing-adt.html).  Libraries and dependencies are managed using [Maven] (http://maven.apache.org/) (with a few exceptions for ActionBarSherlock, Jackson XML libraries, and the OneBusAway SIRI POJOs, as discussed below).
 
+### Getting the code
 To get started with this project, use a Git client to clone this repository to your local computer.  Then, in Eclipse do "File->Import->Maven->Existing Maven Projects", and point to the directory where you cloned the repo.
 
 You'll also need the [SIRI POJOs project](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos) for Jackson data binding.  Clone this project using Git as well, and then add this as a dependency in your SiriRestClient app via "Properties->Java Build Path->Projects->Add..".
 
+Note that for the project to build successfully, you'll need to provide a developer API key in a text file.  Please see the below section "Adding your own developer key for SIRI REST API servers" for instructions to do this.
+
+### Dependencies
 The [ActionBarSherlock (ABS)](http://actionbarsherlock.com/) integration, which adds support for the Android ActionBar to pre-3.0 devices, is not managed through Maven due to compatibility issues with Maven, Eclipse, and Android.  We include the source for ABS in a subdirectory of this project (SiriRestClient\ActionBarSherlock), so you just need to import this project into Eclipse as an existing Android project (File->Import->Android->Existing Android Code Into Workspace).
 
-Jackson is used for XML and JSON parsing.  Some dependencies for this are included in the "libs" folder of the project, and some are managed via Maven.  No configuration should be required for these dependencies to work.  See the "JSON and XML Parsing Dependencies" section below for more info.
-
-Finally, note that for the project to build successfully, you'll need to provide a developer API key in a text file.  Please see the below section "Adding your own developer key for SIRI REST API servers" for instructions to do this.
+SiriRestClient has dependencies on [the Jackson JSON and XML Processor project](http://wiki.fasterxml.com/JacksonHome) for parsing JSON and XML. Some dependencies for this are included in the "libs" folder of the project, and some are managed via Maven.  No configuration should be required for these dependencies to build for the SiriRestClient.   Please see the [JSON and XML Parsing Dependencies](https://github.com/CUTR-at-USF/SiriRestClient/wiki/JSON-and-XML-Parsing-Dependencies) for a full description of the use of Jackson with Android.
 
 After you've completed the above steps, clean and build both projects (ActionBarSherlock and SiriRestClient, in that order).  If you have any problems, try cleaning both projects, and restarting Eclipse, then building the ABS project, then the SiriRestClient project.
-
-### JSON and XML Parsing Dependencies
-
-SiriRestClient has dependencies on [the Jackson Processor project](http://wiki.fasterxml.com/JacksonHome) for parsing JSON and XML.  Please see the [Dependencies page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/JSON-and-XML-Parsing-Dependencies) for a full description of the use of Jackson with Android.
 
 ## Modifying the project
 
