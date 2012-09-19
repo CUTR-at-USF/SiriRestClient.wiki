@@ -1,4 +1,8 @@
-To be clear - we don't really recommend use an XML feed in an Android app if there is a JSON alternative available.  JSON is far less verbose than XML, and therefore can save a significant amount of processing, data transmission, and battery life when compared to the resources required to process the same information represented in XML.  However, if you no choice but to use XML, or if you want to benchmark how long XML processing takes to process vs. JSON or other formats, then the below instructions should help you convert XML libraries required to get the [Jackson JSON and XML Processor](http://wiki.fasterxml.com/JacksonHome) up and running on Android to parse XML.
+To be clear - we don't really recommend use an XML feed in an Android app if there is a JSON alternative available.  
+
+JSON is far less verbose than XML, and therefore can save a significant amount of processing, data transmission, and battery life when compared to the resources required to process the same information represented in XML.  
+
+However, if you no choice but to use XML, or if you want to benchmark how long XML processing takes to process vs. JSON or other formats, then the below instructions should help you convert XML libraries required to get the [Jackson JSON and XML Processor](http://wiki.fasterxml.com/JacksonHome) up and running on Android to parse XML.
 
 ## The Problem - XML parser implementation on Android.  
 
