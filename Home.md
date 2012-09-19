@@ -18,8 +18,14 @@ You'll also need the [SIRI POJOs project](https://github.com/CUTR-at-USF/onebusa
 
 Note that for the project to build successfully, you'll need to provide a developer API key in a text file.  Please see the below section "Adding your own developer key for SIRI REST API servers" for instructions to do this.
 
+Next, you'll need to resolve a few dependencies on other projects, which is discussed in the next section below.
+
 ### Dependencies
-The [ActionBarSherlock (ABS)](http://actionbarsherlock.com/) integration, which adds support for the Android ActionBar to pre-3.0 devices, is not managed through Maven due to compatibility issues with Maven, Eclipse, and Android.  We include the source for ABS in a subdirectory of this project (SiriRestClient\ActionBarSherlock), so you just need to import this project into Eclipse as an existing Android project (File->Import->Android->Existing Android Code Into Workspace).
+* [ActionBarSherlock (ABS)](http://actionbarsherlock.com/)
+
+We use [ActionBarSherlock (ABS)](http://actionbarsherlock.com/) to add support for the Android ActionBar to pre-Android 3.0 devices.  ABS dependencies are not managed through Maven due to compatibility issues with Maven, Eclipse, and Android.  We include the source for ABS in a subdirectory of this project ([SiriRestClient\ActionBarSherlock](https://github.com/CUTR-at-USF/SiriRestClient/tree/master/ActionBarSherlock)), so if you cloned the main SiriRestClient you already have this code as well.  You just need to import the ActionBarSherlock project into Eclipse as an existing Android project (File->Import->Android->Existing Android Code Into Workspace) for SiriRestClient to see it.
+
+* [Jackson JSON and XML Processor project](http://wiki.fasterxml.com/JacksonHome)
 
 SiriRestClient has dependencies on [the Jackson JSON and XML Processor project](http://wiki.fasterxml.com/JacksonHome) for parsing JSON and XML. Some dependencies for this are included in the "libs" folder of the project, and some are managed via Maven.  No configuration should be required for these dependencies to build for the SiriRestClient.   Please see the [JSON and XML Parsing Dependencies](https://github.com/CUTR-at-USF/SiriRestClient/wiki/JSON-and-XML-Parsing-Dependencies) for a full description of the use of Jackson with Android.
 
@@ -37,9 +43,9 @@ As a result of the above steps, you should have a plain text file containing you
 
 ### To regenerate the client SIRI API code
 
-We anticipate that the SIRI specification will change over time and new client code will need to be regenerated.  The SiriRestClient mobile app currently supports SIRI v1.3.
+We anticipate that the SIRI specification will change over time and the SIRI Plain Old Java Objects (POJOs) code will need to be regenerated.  The SiriRestClient mobile app currently supports SIRI v1.3 via the [OBA SIRI v1.3 POJOs project](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos).
 
-There are two strategies for creating new [SIRI Plain Old Java Objects (POJOs)](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos) needed for data binding:
+There are two strategies for creating new SIRI POJOs needed for data binding with a new version of SIRI:
 
 1.  Use tools such as [json gen] (http://jsongen.byingtondesign.com/) to generate POJOs based on SIRI JSON data
 
