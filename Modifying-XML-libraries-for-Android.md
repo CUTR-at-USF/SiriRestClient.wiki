@@ -2,11 +2,45 @@
 
 Including XML libraries in your Android app is tricky.  Most Java XML parsers are based on the [Java Specification Request (JSR) 173 - Streaming API for XML (StAX](http://jcp.org/en/jsr/detail?id=173) Java standard.  However, the StAX is not supported on Android.  
 
-We can try to include a library in our Android app for a pure StAX implementation that doesn't relay on the desktop JDK, but then we run into another problem: Android doesn't allow you to include libraries that are in the protected Java namespace, including the javax.xml.* namespace.  This creates a problem, since by definition of JSR 173 and StAX, StAX implementations include classes in the javax.xml.* namespace.
+We can try to include a library in our Android app for a pure StAX implementation that doesn't relay on the desktop JDK, but then we run into another problem: Android doesn't allow you to include libraries that are in the protected Java namespace, including the javax.xml.* namespace.  If you try to include these restricted namespaces in your app, you'll get a message like:
+
+~~~
+"[2012-09-10 17:51:02 - SiriRestClient] Dx warning: Ignoring InnerClasses attribute for an anonymous inner class
+(org.codehaus.stax2.XMLStreamLocation2$1) that doesn't come with an associated EnclosingMethod attribute. This class was probably produced by a compiler that did not target the modern .class file format. The recommended solution is to recompile the class from source, using an up-to-date compiler and without specifying any "-target" type options. The consequence of ignoring this warning is that reflective operations on this class will incorrectly indicate that it is *not* an inner class.
+[2012-09-10 17:51:04 - SiriRestClient] Dx trouble processing "javax/xml/stream/EventFilter.class":
+
+Ill-advised or mistaken usage of a core class (java.* or javax.*) when not building a core library.
+
+This is often due to inadvertently including a core library file in your application's project, when using an IDE (such as Eclipse). If you are sure you're not intentionally defining a core class, then this is the most likely explanation of what's going on.
+
+However, you might actually be trying to define a class in a core namespace, the source of which you may have taken, for example, from a non-Android virtual machine project. This will most assuredly not work. At a minimum, it jeopardizes the compatibility of your app with future versions of the platform.
+It is also often of questionable legality.
+
+If you really intend to build a core library -- which is only appropriate as part of creating a full virtual machine distribution, as opposed to compiling an application -- then use the "--core-library" option to suppress this error message.
+
+If you go ahead and use "--core-library" but are in fact building an application, then be forewarned that your application will still fail to build or run, at some point. Please be prepared for angry customers who find, for example, that your application ceases to function once they upgrade their operating system. You will be to blame for this problem.
+
+If you are legitimately using some code that happens to be in a core package, then the easiest safe alternative you have is to repackage that code. That is, move the classes in question into your own package namespace. This means that they will never be in conflict with core system classes. JarJar is a tool that may help you in this endeavor. If you find that you cannot do this, then that is an indication that the path you are on will ultimately lead to pain, suffering, grief, and lamentation.
+
+[2012-09-10 17:51:04 - SiriRestClient] Dx 1 error; aborting
+[2012-09-10 17:51:04 - SiriRestClient] Conversion to Dalvik format failed with error 1"
+~~~
+
+This creates a problem, since by definition of JSR 173 StAX, StAX implementations include classes in the javax.xml.* namespace.
 
 This effectively prevents you from using an XML parser such as Jackson JSON and XML Processor on Android with the default JARs that are build for use on the Java desktop JDK/JRE platform.
 
 ## The Solution - JarJar
-We use the open-source project [JarJar](http://code.google.com/p/jarjar/) to modify our XML libraries that will be bundled with our app so that they will run on Android.
+We use the open-source project [JarJar](http://code.google.com/p/jarjar/) to modify our XML libraries that will be bundled with our app so that they will run on Android.  We can tell JarJar to find the namespaces in the XML library JAR files that we provide that conflict with Android (i.e., `javax.xml.stream.*`), and have JarJar rename them to something that doesn't conflict (i.e., `edu.usf.cutr.javax.xml.stream.*`).  Android will then accept the library
+
+Here's a [zip file](https://docs.google.com/open?id=0B8oU647elPShamJYTUt3UjdMMFk) that includes everything you'll need to convert the included XML library JAR files to their Android-compatible versions, including:
+* *JarJar 1.3 JAR file* - main executable for JarJar that does the renaming magic.
+* *rules.txt* - file that includes our renaming rules (see below)
+* XML parsing libraries
+
+Here's the contents of our `rules.txt` file that renames all occurences of `javax.xml.stream.*` to `edu.usf.cutr.javax.xml.stream.*`:
+~~~
+rule javax.xml.stream.** edu.usf.cutr.javax.xml.stream.@1
+~~~
 
 TODO - example files, commands to run JarJar to create modified JARs that can be included in Android projects.
