@@ -27,7 +27,7 @@ We use [ActionBarSherlock (ABS)](http://actionbarsherlock.com/) to add support f
 
 #### *[Jackson JSON and XML Processor project](http://wiki.fasterxml.com/JacksonHome)*
 
-SiriRestClient has dependencies on [the Jackson JSON and XML Processor project](http://wiki.fasterxml.com/JacksonHome) for parsing JSON and XML. Some dependencies for this are included in the "libs" folder of the project, and some are managed via Maven.  No configuration should be required for these dependencies to build for the SiriRestClient.   
+SiriRestClient has dependencies on [the Jackson JSON and XML Processor project](http://wiki.fasterxml.com/JacksonHome) for parsing JSON and XML. Some dependencies for this are included in the "libs" folder of the project, and some are managed via Maven.  No configuration should be required for these dependencies to build with the SiriRestClient.   
 
 Please see the [Parsing JSON and XML on Android wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Parsing-JSON-and-XML-on-Android) for a full description of the use of Jackson with Android.
 
