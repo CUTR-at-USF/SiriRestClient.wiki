@@ -264,7 +264,7 @@ Our solution is to use the open-source project [Jar Jar Links](http://code.googl
 
 The libraries modified with JarJar, which are required for the [Jackson XML parser jackson-dataformat-xml project](https://github.com/FasterXML/jackson-dataformat-xml), are included in the "libs" directory of the SiriRestClient project instead of being managed through Maven.
 
-Here's a full list of dependencies, in addition to the core Jackson libraries mentioned above, that need to be included in the "libs" directory:
+Here's a full list of dependencies, in addition to the core Jackson libraries mentioned above, that need to be included in the "libs" directory for parsing XML:
   * [*StAX API*] (http://jcp.org/en/jsr/detail?id=173) - JSR 173 API interface definitions.  Also see [Wikipedia StAX entry](http://en.wikipedia.org/wiki/StAX) for more info.
   * [*StAX2 API*](http://wiki.fasterxml.com/WoodstoxStax2) - Experimental expansion of the original StAX API used by Aalto
   * [*Aalto*](https://github.com/FasterXML/aalto-xml) - StAX 1 and 2 XML parser implementation
@@ -316,7 +316,7 @@ try {
 }
 ~~~
 
-Note that since we need Jackson v2.1 for the `module.setDefaultUseWrapper()` method, we can go ahead and use the included `PascalCaseStrategy` as well, and don't need to include our own.
+Note that since we need Jackson v2.1 for the `module.setDefaultUseWrapper(false)` method, we can go ahead and use the included `PascalCaseStrategy` as well, and don't need to include our own.
 
 ## Optimizations
 TODO - Cover Android HTTPURLConnection, ObjectMapper vs. ObjectReader, (maybe XML vs. JSON if we have data) etc.
