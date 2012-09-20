@@ -105,4 +105,4 @@ pause
 
 ## What's next?
 
-After you convert your libraries using the above instructions, we suggest you check out the ["JSON and XML Parsing Dependencies" wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/JSON-and-XML-Parsing-Dependencies) for precise instructions on parsing JSON and XML using Jackson on Android, including sample code and full dependency descriptions.
+After you convert your libraries using the above instructions, we suggest you check out the ["Parsing JSON and XML on Android" wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Parsing-JSON-and-XML-on-Android) for precise instructions on parsing JSON and XML using Jackson on Android, including sample code and full dependency descriptions.
