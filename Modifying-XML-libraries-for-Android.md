@@ -55,7 +55,7 @@ Here's a [zip file](https://docs.google.com/open?id=0B8oU647elPShamJYTUt3UjdMMFk
   * [*Aalto*](https://github.com/FasterXML/aalto-xml) - StAX 1 and 2+ XML parser implementation
   * [*jackson-dataformat-xml*](https://github.com/FasterXML/jackson-dataformat-xml) - integrates the above XML parser APIs and implementations with the core Jackson project
 
-The `generate_android_jarsv21.bat` is included to automate the conversion process using JarJar for multiple XML library JARs at once.
+The `generate_android_jarsv21.bat` batch file is included to automate the conversion process using JarJar for multiple XML library JARs at once.
 
 ### How do I use JarJar to get Android-compatible XML files?
 
