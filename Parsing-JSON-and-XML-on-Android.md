@@ -267,7 +267,7 @@ The libraries modified with JarJar, which are required for the [Jackson XML pars
 Here's a full list of dependencies, in addition to the core Jackson libraries mentioned above, that need to be included in the "libs" directory:
   * [*StAX API*] (http://jcp.org/en/jsr/detail?id=173) - JSR 173 API interface definitions.  Also see [Wikipedia StAX entry](http://en.wikipedia.org/wiki/StAX) for more info.
   * [*StAX2 API*](http://wiki.fasterxml.com/WoodstoxStax2) - Experimental expansion of the original StAX API used by Aalto
-  * [*Aalto*](https://github.com/FasterXML/aalto-xml) - StAX 1 and 2+ XML parser implementation
+  * [*Aalto*](https://github.com/FasterXML/aalto-xml) - StAX 1 and 2 XML parser implementation
   * [*jackson-dataformat-xml*](https://github.com/FasterXML/jackson-dataformat-xml) - integrates the above XML parser APIs and implementations with the core Jackson project
 
 See the [Modifying XML Libraries for Android wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) for example files, scripts, and detailed instructions for generating Android-compatible XML libraries.
