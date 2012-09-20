@@ -46,8 +46,6 @@ We use the open-source project [Jar Jar Links](http://code.google.com/p/jarjar/)
 
 We can tell JarJar to find the namespaces in the XML library JAR files that we provide that conflict with Android (i.e., `javax.xml.stream.*`), and have JarJar rename them to something that doesn't conflict (i.e., `edu.usf.cutr.javax.xml.stream.*`).  Android will then accept the libraries that doesn't conflict.
 
-### How do I use JarJar to get Android-compatible XML files?
-
 Here's a [zip file](https://docs.google.com/open?id=0B8oU647elPShamJYTUt3UjdMMFk) that includes everything you'll need to convert the included XML library JAR files to their Android-compatible versions, including:
 * *JarJar 1.3 JAR file* - main executable for JarJar that does the renaming magic.
 * *rules.txt* - file that includes our renaming rules (see below)
@@ -57,14 +55,13 @@ Here's a [zip file](https://docs.google.com/open?id=0B8oU647elPShamJYTUt3UjdMMFk
   * [*Aalto*](https://github.com/FasterXML/aalto-xml) - StAX 1 and 2+ XML parser implementation
   * [*jackson-dataformat-xml*](https://github.com/FasterXML/jackson-dataformat-xml) - integrates the above XML parser APIs and implementations with the core Jackson project
 
-A batch file `generate_android_jarsv21.bat` is included to automate the conversion process using JarJar for multiple XML library JARs at once.
+The `generate_android_jarsv21.bat` is included to automate the conversion process using JarJar for multiple XML library JARs at once.
 
-First, make sure you have an `output` folder in the same directory as the `generate_android_jarsv21.bat` script.
+### How do I use JarJar to get Android-compatible XML files?
 
-Then, to run the batch file, simply type at the command prompt:
-`generate_android_jarsv21.bat`
-
-You'll see this output on your screen:
+1.  Download the [zip file](https://docs.google.com/open?id=0B8oU647elPShamJYTUt3UjdMMFk) mentioned above, and unzip it.
+2.  Make sure you have an `output` folder in the same directory as the included `generate_android_jarsv21.bat` script.
+3.  Run the `generate_android_jarsv21.bat` at the command prompt.  You'll see this output on your screen:
 ~~~
 D:\JarJar\Jacksonv21>generate_android_jarsv21.bat
 Generating Android-compatible XML library JARs
@@ -73,7 +70,7 @@ Done!  Check the /output directory for your Android-compatible XML library JARs.
 Press any key to continue . . .
 ~~~
 
-You should now have a set of JARs in the `output` folder that are compatible with Android.
+You should now have a set of JARs in the `output` folder that are compatible with Android!
 
 ### How did you set up JarJar to do the XML-library conversion?
 JarJar uses a series of rules to change the namespaces in the JAR files.
