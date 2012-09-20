@@ -74,9 +74,10 @@ Siri: {
                      OperatorRef: "MTA NYCT",
                      OriginRef: "MTA NYCT_200001",
                   }
-               ]
+               }
+            ]
          }
-     ]
+      ]
    }
 }
 ~~~
