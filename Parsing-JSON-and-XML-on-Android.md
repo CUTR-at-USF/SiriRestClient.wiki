@@ -52,7 +52,36 @@ Therefore, for this project, we ended up using Option #2 and manually stripping 
 
 [JSON](http://www.json.org/) is a compact format for representing data that has become popular on mobile devices due to its relative simplicity and compactness when compared to XML.  As a result, we recommend that you use the JSON API when working with a SIRI API, instead of XML.
 
-Here's [an example of of SIRI data formatting via JSON](https://raw.github.com/CUTR-at-USF/SiriParserJacksonExample/master/vehicle-monitoring.json).
+Here's a snippet of SIRI data formatted in JSON:
+~~~
+{
+Siri: {
+   ServiceDelivery: {
+      ResponseTimestamp: "2012-08-21T12:06:21.485-04:00",
+      VehicleMonitoringDelivery: [
+         {
+            VehicleActivity: [
+               {
+                  MonitoredVehicleJourney: {
+                     LineRef: "MTA NYCT_S40",
+                     DirectionRef: "0",
+                     FramedVehicleJourneyRef: {
+                        DataFrameRef: "2012-08-21",
+                        DatedVehicleJourneyRef: "MTA NYCT_20120701CC_072000_S40_0031_S4090_302"
+                     },
+                     JourneyPatternRef: "MTA NYCT_S400031",
+                     PublishedLineName: "S40",
+                     OperatorRef: "MTA NYCT",
+                     OriginRef: "MTA NYCT_200001",
+                  }
+               ]
+         }
+     ]
+   }
+}
+~~~
+
+Click [here](https://raw.github.com/CUTR-at-USF/SiriParserJacksonExample/master/vehicle-monitoring.json) for a full JSON file.
 
 ### Jackson JSON Dependencies
 
@@ -141,11 +170,13 @@ mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy()
 
 ### XML Overview
 
-XML is an industry-standard representation of data using a set of `<tags>`.  While XML works well in web and desktop applications, it is incredibly verbose when compared to a more compact representation such as JSON.  Mobile devices have limited resources, including battery life and cellular data transfer limitations, that can be negatively affected by large amounts of data transmissions.  
+XML is an industry-standard representation of data using a set of `<tags>`.  
+
+Here's [an example of of SIRI data formatted in XML](https://raw.github.com/CUTR-at-USF/SiriParserJacksonExample/master/vehicle-monitoring.xml).
+
+While XML works well in web and desktop applications, it is incredibly verbose when compared to a more compact representation such as JSON.  Mobile devices have limited resources, including battery life and cellular data transfer limitations, that can be negatively affected by large amounts of data transmissions.  
 
 As a result, we recommend that you use the JSON API when working with SIRI mobile devices, instead of XML.
-
-Here's [an example of of SIRI data formatting via XML](https://raw.github.com/CUTR-at-USF/SiriParserJacksonExample/master/vehicle-monitoring.xml).
 
 ### Jackson XML dependencies
 
