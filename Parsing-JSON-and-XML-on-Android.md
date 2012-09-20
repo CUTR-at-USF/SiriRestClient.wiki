@@ -82,7 +82,7 @@ Siri: {
 }
 ~~~
 
-Click [here](https://raw.github.com/CUTR-at-USF/SiriParserJacksonExample/master/vehicle-monitoring.json) for a full JSON file.
+Click [here](https://raw.github.com/CUTR-at-USF/SiriParserJacksonExample/master/vehicle-monitoring.json) for a full SIRI JSON file.
 
 ### Jackson JSON Dependencies
 
@@ -173,7 +173,34 @@ mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy()
 
 XML is an industry-standard representation of data using a set of `<tags>`.  
 
-Here's [an example of of SIRI data formatted in XML](https://raw.github.com/CUTR-at-USF/SiriParserJacksonExample/master/vehicle-monitoring.xml).
+Here's a snippet of SIRI data formatted in XML:
+
+~~~
+
+<Siri xmlns:ns2="http://www.ifopt.org.uk/acsb" xmlns:ns4="http://datex2.eu/schema/1_0/1_0" xmlns:ns3="http://www.ifopt.org.uk/ifopt" xmlns="http://www.siri.org.uk/siri">
+   <ServiceDelivery>
+      <ResponseTimestamp>2012-09-12T09:28:17.213-04:00</ResponseTimestamp>
+      <VehicleMonitoringDelivery>
+         <VehicleActivity>
+            <MonitoredVehicleJourney>
+               <LineRef>MTA NYCT_S40</LineRef>
+               <DirectionRef>0</DirectionRef>
+               <FramedVehicleJourneyRef>
+                  <DataFrameRef>2012-09-12</DataFrameRef>
+                     <DatedVehicleJourneyRef>MTA NYCT_20120902EE_054000_S40_0031_MISC_437</DatedVehicleJourneyRef>
+               </FramedVehicleJourneyRef>
+               <JourneyPatternRef>MTA NYCT_S400031</JourneyPatternRef>    
+               <PublishedLineName>S40</PublishedLineName>
+               <OperatorRef>MTA NYCT</OperatorRef>
+               <OriginRef>MTA NYCT_200001</OriginRef>
+            </MonitoredVehicleJourney>
+         </VehicleActivity>
+      </VehicleMonitoringDelivery>
+   <ServiceDelivery>
+</Siri>
+~~~
+
+Click [here](https://raw.github.com/CUTR-at-USF/SiriParserJacksonExample/master/vehicle-monitoring.xml) for a full SIRI XML file.
 
 While XML works well in web and desktop applications, it is incredibly verbose when compared to a more compact representation such as JSON.  Mobile devices have limited resources, including battery life and cellular data transfer limitations, that can be negatively affected by large amounts of data transmissions.  
 
