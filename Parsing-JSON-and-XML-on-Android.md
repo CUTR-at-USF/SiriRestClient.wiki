@@ -178,7 +178,6 @@ XML is an industry-standard representation of data using a set of `<tags>`.
 Here's a snippet of SIRI data formatted in XML:
 
 ~~~
-
 <Siri xmlns:ns2="http://www.ifopt.org.uk/acsb" xmlns:ns4="http://datex2.eu/schema/1_0/1_0" xmlns:ns3="http://www.ifopt.org.uk/ifopt" xmlns="http://www.siri.org.uk/siri">
    <ServiceDelivery>
       <ResponseTimestamp>2012-09-12T09:28:17.213-04:00</ResponseTimestamp>
@@ -266,8 +265,8 @@ Our solution is to use the open-source project [Jar Jar Links](http://code.googl
 The libraries modified with JarJar, which are required for the [Jackson XML parser jackson-dataformat-xml project](https://github.com/FasterXML/jackson-dataformat-xml), are included in the "libs" directory of the SiriRestClient project instead of being managed through Maven.
 
 Here's a full list of dependencies, in addition to the core Jackson libraries mentioned above, that need to be included in the "libs" directory:
-  * [*StAX API*] (http://jcp.org/en/jsr/detail?id=173) - JSR 173 API interface definitions
-  * [*StAX2 API*](http://docs.codehaus.org/display/WSTX/StAX2) - Experimental expansion of the original StAX API used by Aalto
+  * [*StAX API*] (http://jcp.org/en/jsr/detail?id=173) - JSR 173 API interface definitions.  Also see [Wikipedia StAX entry](http://en.wikipedia.org/wiki/StAX) for more info.
+  * [*StAX2 API*](http://wiki.fasterxml.com/WoodstoxStax2) - Experimental expansion of the original StAX API used by Aalto
   * [*Aalto*](https://github.com/FasterXML/aalto-xml) - StAX 1 and 2+ XML parser implementation
   * [*jackson-dataformat-xml*](https://github.com/FasterXML/jackson-dataformat-xml) - integrates the above XML parser APIs and implementations with the core Jackson project
 
