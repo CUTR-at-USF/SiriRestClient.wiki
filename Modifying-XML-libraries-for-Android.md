@@ -61,7 +61,7 @@ The `generate_android_jarsv21.bat` batch file is included to automate the conver
 
 1.  Download the [zip file](https://docs.google.com/open?id=0B8oU647elPShamJYTUt3UjdMMFk) mentioned above, and unzip it.
 2.  Make sure you have an `output` folder in the same directory as the included `generate_android_jarsv21.bat` script.
-3.  Run the `generate_android_jarsv21.bat` at the command prompt.  You'll see this output on your screen:
+3.  Type `generate_android_jarsv21.bat` at the command prompt and hit enter to run the batch file to convert multiple JARs at once.  You'll see this output on your screen:
 
 ~~~
 D:\JarJar\Jacksonv21>generate_android_jarsv21.bat
