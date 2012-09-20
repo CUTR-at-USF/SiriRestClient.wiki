@@ -72,7 +72,7 @@ Siri: {
                      JourneyPatternRef: "MTA NYCT_S400031",
                      PublishedLineName: "S40",
                      OperatorRef: "MTA NYCT",
-                     OriginRef: "MTA NYCT_200001",
+                     OriginRef: "MTA NYCT_200001"
                   }
                }
             ]
