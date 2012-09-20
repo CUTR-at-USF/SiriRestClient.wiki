@@ -196,15 +196,19 @@ The above instructions will give you Dependency #1 core Jackson libraries in you
 
 Now, we need Dependency #2 - Jackson XML extensions and XML parser implementation.  
 
-Here's where things get tricky for Android.  Most Java XML parsers are based on the [Java Specification Request (JSR) 173 - Streaming API for XML (StAX)](http://jcp.org/en/jsr/detail?id=173) Java standard.  However, the StAX is not supported on Android.  
+Here's where things get tricky for Android.  Most Java XML parsers are based on the [Java Specification Request (JSR) 173 - Streaming API for XML (StAX)](http://jcp.org/en/jsr/detail?id=173) Java standard.  However, the StAX is not supported on Android.  Jackson's [jackson-dataformat-xml](https://github.com/FasterXML/jackson-dataformat-xml) depends on StAX.
 
 We can try to include a library in our Android app for a pure StAX implementation that doesn't relay on the desktop JDK, but then we run into another problem: Android doesn't allow you to include libraries that are in the protected Java namespace, including the javax.xml.* namespace.  This creates a problem, since by definition of JSR 173 and StAX, StAX implementations include classes in the javax.xml.* namespace.
 
-A solution to this is to use...
+Our solution is to use the open-source project [Jar Jar Links](http://code.google.com/p/jarjar/), or JarJar for short, to modify our XML libraries that will be bundled with our app so that they will run on Android. 
 
-TODO - add more detail here, use of JarJar to convert JAR files, etc.
+The libraries modified with JarJar, which are required for the [Jackson XML parser jackson-dataformat-xml project](https://github.com/FasterXML/jackson-dataformat-xml), are included in the "libs" directory of the SiriRestClient project instead of being managed through Maven.
 
-Several libraries processed with JarJar required for [the Jackson project XML parser](https://github.com/FasterXML/jackson-dataformat-xml) are included in the "libs" directory of the SiriRestClient project instead of being managed through Maven due to [issues with XML support on Android](http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/).
+Here's a full list of dependencies, in addition to the core Jackson libraries mentioned above, that need to be included in the "libs" directory:
+  * [*StAX API*] (http://jcp.org/en/jsr/detail?id=173) - JSR 173 API interface definitions
+  * [*StAX2 API*](http://docs.codehaus.org/display/WSTX/StAX2) - Experimental expansion of the original StAX API used by Aalto
+  * [*Aalto*](https://github.com/FasterXML/aalto-xml) - StAX 1 and 2+ XML parser implementation
+  * [*jackson-dataformat-xml*](https://github.com/FasterXML/jackson-dataformat-xml) - integrates the above XML parser APIs and implementations with the core Jackson project
 
 See the [Modifying XML Libraries for Android wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) for example files, scripts, and detailed instructions for generating Android-compatible XML libraries.
 
@@ -254,20 +258,12 @@ try {
 
 Note that since we need Jackson v2.1 for the `module.setDefaultUseWrapper()` method, we can go ahead and use the included `PascalCaseStrategy` as well, and don't need to include our own.
 
-### Libraries Required for XML parsing
-* Aalto (StAX and StAX2-based parser used for XML parsing) - https://github.com/FasterXML/aalto-xml
-* Woodstox (StAX implementation) - http://woodstox.codehaus.org/
-* Jackson Dataformat XML (Jackson extension for XML parsing) - https://github.com/FasterXML/jackson-dataformat-xml
-
-### Tools required
-* JarJar (used to convert XML parsing-related JARs to Android-compatible JARs) - http://code.google.com/p/jarjar/
-
-
 ## Optimizations
-TODO - Cover Android HTTPURLConnection, ObjectMapper vs. ObjectReader, (maybe XML vs. JSON) etc.
+TODO - Cover Android HTTPURLConnection, ObjectMapper vs. ObjectReader, (maybe XML vs. JSON if we have data) etc.
 
 * Android HttpURLConnection object - http://developer.android.com/reference/java/net/HttpURLConnection.html
 * Comparison of Android's HTTP clients - http://android-developers.blogspot.com/2011/09/androids-http-clients.html
+* or use Jackson's internal HTTP connection
 
 TODO - Android - cover disableConnectionReuseIfNecessary()
 
@@ -275,5 +271,3 @@ TODO - include test results here
 
 ## Other references
 * JAXB problems on Android - http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/
-
-or use Jackson's internal HTTP connection
