@@ -52,7 +52,7 @@ Here's a [zip file](https://docs.google.com/open?id=0B8oU647elPShamJYTUt3UjdMMFk
 * XML parsing libraries required by Jackson:
    * [*StAX API*] (http://jcp.org/en/jsr/detail?id=173) - JSR 173 API interface definitions.  Also see [Wikipedia StAX entry](http://en.wikipedia.org/wiki/StAX) for more info.
   * [*StAX2 API*](http://wiki.fasterxml.com/WoodstoxStax2) - Experimental expansion of the original StAX API used by Aalto
-  * [*Aalto*](https://github.com/FasterXML/aalto-xml) - StAX 1 and 2+ XML parser implementation
+  * [*Aalto*](https://github.com/FasterXML/aalto-xml) - StAX 1 and 2 XML parser implementation
   * [*jackson-dataformat-xml*](https://github.com/FasterXML/jackson-dataformat-xml) - integrates the above XML parser APIs and implementations with the core Jackson project
 
 The `generate_android_jarsv21.bat` batch file is included to automate the conversion process using JarJar for multiple XML library JARs at once.
