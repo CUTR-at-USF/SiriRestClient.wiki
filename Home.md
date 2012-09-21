@@ -2,9 +2,11 @@
 
 SiriRestClient is an open-source reference implementation Android mobile app for interacting with the RESTful SIRI (Service Interface for Real Time Information) interface, such as that currently being used by the [MTA Bus Time API] (http://bustime.mta.info/wiki/Developers/SIRIIntro).
 
-SIRI is a public transportation standard developed by the European standards organization CEN.  More information about SIRI can be found at the main [SIRI website.] (http://www.kizoom.com/standards/siri/)
+SIRI is a public transportation standard developed by the European standards organization CEN.  More information about SIRI can be found at the main [SIRI website](http://www.kizoom.com/standards/siri/).
 
 ## Getting Started
+
+<img src="https://github.com/CUTR-at-USF/SiriRestClient/wiki/SIRI_App_-_Veh_request_device.png" width="382" height="664" align=right title="SirRestClient Screenshot"/>
 
 ### Setting up your environment
 
