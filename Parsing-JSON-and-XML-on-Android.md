@@ -24,7 +24,7 @@ ObjectMapper mapper = new ObjectMapper();
 Siri siri = mapper.readValue(url, Siri.class);
 ~~~
 
-These few lines of code fetch SIRI JSON or XML data from a URL and translate it into a Siri Java object in your Android app.  
+These few lines of code fetch SIRI JSON or XML data from a URL and translate it into a Siri Java object in your Android app.  Since the developer doesn't have to implement the low-level parsing code, its easier to update to new SIRI versions when they become available - you just switch out the POJOs with a new version based on the updated SIRI spec, and then update your application code in a few places where you're pulling the new data out of the Siri object.
 
 As you can see, data binding has some advantages over other more manual parsing in that it requires only a few lines of code to execute in an application, and therefore when the SIRI API changes, few changes are required in the main client application code.  Instead, Jackson does all the heavy lifting in a very optimized way.
 
