@@ -73,7 +73,7 @@ Press any key to continue . . .
 
 You should now have a set of JARs in the `output` folder that are compatible with Android!
 
-### How did you set up JarJar to do the XML-library conversion?
+### How did you set up JarJar to do the XML library conversion?
 JarJar uses a series of rules to change the namespaces in the JAR files.
 
 Here's the contents of our `rules.txt` file that renames all occurences of `javax.xml.stream.*` to `edu.usf.cutr.javax.xml.stream.*`:
