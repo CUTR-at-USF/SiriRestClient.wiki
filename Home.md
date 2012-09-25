@@ -4,6 +4,8 @@ SiriRestClient is an open-source reference implementation Android mobile app for
 
 SIRI is a public transportation standard developed by the European standards organization CEN.  More information about SIRI can be found at the main [SIRI website](http://www.kizoom.com/standards/siri/).
 
+All SiriRestClient source code is licensed under [Apache 2.0](http://www.apache.org/licenses/LICENSE-2.0.html).
+
 ## Getting Started
 
 <img src="https://github.com/CUTR-at-USF/SiriRestClient/wiki/SIRI_App_-_Veh_request_device.png" width="382" height="664" align=right title="SirRestClient Screenshot"/>
