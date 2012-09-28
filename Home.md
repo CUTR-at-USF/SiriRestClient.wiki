@@ -8,28 +8,18 @@ All Siri REST Client source code is licensed under [Apache 2.0](http://www.apach
 
 ## Getting Started
 
-<img src="https://github.com/CUTR-at-USF/SiriRestClient/wiki/SIRI_App_-_Veh_request_device.png" width="382" height="664" align=right title="SirRestClient Screenshot"/>
-
 ### Setting up your environment
 
-This project was created in [Eclipse](http://www.eclipse.org/downloads/) using the [Android SDK](http://developer.android.com/sdk/index.html) and [Android Plugin for Eclipse](http://developer.android.com/sdk/installing/installing-adt.html).  Libraries and dependencies are managed using [Maven] (http://eclipse.org/m2e/) (with a few exceptions for ActionBarSherlock, Jackson XML libraries, and the OneBusAway SIRI POJOs, as discussed below).
+This project was created in [Eclipse](http://www.eclipse.org/downloads/) using the [Android SDK](http://developer.android.com/sdk/index.html) and [Android Plugin for Eclipse](http://developer.android.com/sdk/installing/installing-adt.html).  Libraries and dependencies are managed using [Maven] (http://eclipse.org/m2e/) (with a few exceptions for Jackson XML libraries and the OneBusAway SIRI POJOs, as discussed below).
 
 ### Getting the code
 To get started with this project, use a Git client to clone this repository to your local computer.  Then, in Eclipse do "File->Import->Maven->Existing Maven Projects", and point to the directory where you cloned the repo.
 
 You'll also need the [SIRI POJOs project](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos) for Jackson data binding.  Clone this project using Git as well, and then add this as a dependency in your SiriRestClient app via "Properties->Java Build Path->Projects->Add..".
 
-Note that for the project to build successfully, you'll need to provide a developer API key in a text file.  Please see the below section "Adding your own developer key for SIRI REST API servers" for instructions to do this.
-
 Next, you'll need to resolve a few dependencies on other projects, which is discussed in the next section below.
 
 ### Dependencies
-
-#### *[ActionBarSherlock (ABS)](http://actionbarsherlock.com/)*
-
-We use ABS to add support for the Android ActionBar to pre-Android 3.0 devices.  ABS dependencies are not managed through Maven due to compatibility issues with Maven, Eclipse, and Android.  We include the source for ABS in a subdirectory of this project ([SiriRestClient\ActionBarSherlock](https://github.com/CUTR-at-USF/SiriRestClient/tree/master/ActionBarSherlock)), so if you cloned the main SiriRestClient you already have this code as well.  
-
-You just need to import the ActionBarSherlock project into Eclipse as an existing Android project (File->Import->Android->Existing Android Code Into Workspace) for SiriRestClient to see it.
 
 #### *[Jackson JSON and XML Processor project](http://wiki.fasterxml.com/JacksonHome)*
 
@@ -39,17 +29,9 @@ Please see the [Parsing JSON and XML on Android wiki page](https://github.com/CU
 
 ### Build the project
 
-After you've completed the above steps, clean and build both projects (ActionBarSherlock and SiriRestClient, in that order).  If you have any problems, try cleaning both projects, and restarting Eclipse, then building the ABS project, then the SiriRestClient project.
+After you've completed the above steps, clean and build the project.  If you have any problems, try cleaning both projects, and restarting Eclipse, then building the SiriRestClient project.
 
 ## Modifying the project
-
-### Adding your own developer key for SIRI REST API servers
-
-Since the MTA BusTime API requires a [developer key] (http://bustime.mta.info/wiki/Developers/Index) to submit requests, you need to add your own developer key.  When you compile and execute the app, your key will automatically be pulled from this file and populated in the key field.
-
-First, create a folder `raw` in your project under the `res` directory, and then create a plain text file in the `raw` folder named `devkey.txt`.  Then, add ONLY your developer key to this file WITHOUT any whitespace or other characters.  
-
-As a result of the above steps, you should have a plain text file containing your developer key at `/res/raw/devkey.txt`.
 
 ### To regenerate the client SIRI API code
 
