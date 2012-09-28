@@ -35,11 +35,9 @@ After you've completed the above steps, clean and build the project.  If you hav
 
 See the [SiriRestClientUI project](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki) for an example of how to use this library in an Android app.
 
-## Modifying the project
+## Regenerating the client SIRI API code
 
-### To regenerate the client SIRI API code
-
-We anticipate that the SIRI specification will change over time and the SIRI Plain Old Java Objects (POJOs) code will need to be regenerated.  The SiriRestClient mobile app currently supports SIRI v1.3 via the [OBA SIRI v1.3 POJOs project](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos).
+We anticipate that the SIRI specification will change over time and the SIRI Plain Old Java Objects (POJOs) code will need to be regenerated.  The SIRI v1.3 POJOs are maintained in their own [OBA SIRI v1.3 POJOs project](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos).  If a new version of SIRI is released (e.g., v2.0), a new SIRI POJOs project will need to be created for this version of SIRI.
 
 There are two strategies for creating new SIRI POJOs needed for data binding with a new version of SIRI:
 
