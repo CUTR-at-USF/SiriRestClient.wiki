@@ -19,13 +19,9 @@ You'll also need the [SIRI POJOs project](https://github.com/CUTR-at-USF/onebusa
 
 Next, you'll need to resolve a few dependencies on other projects, which is discussed in the next section below.
 
-### Using this library in an Android app
-
-See the [SiriRestClientUI project](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki) for an example of how to use this library in an Android app.
-
 ### Dependencies
 
-#### *[Jackson JSON and XML Processor project](http://wiki.fasterxml.com/JacksonHome)*
+##### *[Jackson JSON and XML Processor project](http://wiki.fasterxml.com/JacksonHome)*
 
 SiriRestClient has dependencies on Jackson for parsing JSON and XML. Some dependencies for this are included in the "libs" folder of the project, and some are managed via Maven.  No configuration should be required for these dependencies to build with the SiriRestClient.   
 
@@ -34,6 +30,10 @@ Please see the [Parsing JSON and XML on Android wiki page](https://github.com/CU
 ### Build the project
 
 After you've completed the above steps, clean and build the project.  If you have any problems, try cleaning both projects, and restarting Eclipse, then building the SiriRestClient project.
+
+## Using this library in an Android app
+
+See the [SiriRestClientUI project](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki) for an example of how to use this library in an Android app.
 
 ## Modifying the project
 
