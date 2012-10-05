@@ -6,7 +6,7 @@ However, if you no choice but to use XML, or if you want to benchmark how long X
 
 ## The Problem - XML parser implementation on Android
 
-Including XML parsing libraries in your Android app is tricky.  Most streaming Java XML parsers are based on the [Java Specification Request (JSR) 173 - Streaming API for XML (StAX)](http://jcp.org/en/jsr/detail?id=173) Java standard.  However, StAX is not supported by Android.  
+Including XML parsing libraries in your Android app is tricky.  Most streaming Java XML parsers are based on the [Java Specification Request (JSR) 173 - Streaming API for XML (StAX)](http://jcp.org/en/jsr/detail?id=173) Java standard.  However, StAX is not natively supported by Android.  
 
 We can try to include a library in our Android app for a pure StAX implementation that doesn't rely on the desktop JDK libraries, but then we run into another problem: Android doesn't allow you to include libraries that are in the protected Java namespace, including the `javax.xml.*` namespace.  
 
