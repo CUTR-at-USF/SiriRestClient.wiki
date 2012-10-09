@@ -38,7 +38,7 @@ In desktop/web Java, we would take the [SIRI schema .XSD file](http://www.kizoom
 
 ### Data Binding on Android - Solutions
 
-The simplest path forward to get SIRI POJOs that work on Android seems to be either:
+The simplest path forward to get SIRI POJOs that work on Android is either:
 
 1.  Using tools such as [json gen] (http://jsongen.byingtondesign.com/) to generate POJOs based on SIRI JSON data
 
