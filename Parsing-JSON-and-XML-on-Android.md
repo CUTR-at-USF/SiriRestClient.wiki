@@ -14,7 +14,7 @@ We have several choices when deciding how to use Jackson to process JSON or XML 
 
 For this project we chose [Jackson data binding] (http://wiki.fasterxml.com/JacksonDataBinding).  "Data binding" means that we will use Jackson to process SIRI JSON or XML data and turn it into corresponding Siri Plain Old Java Objects (POJOs) in our Android app's memory. POJOs are simple Java container objects (without any advanced code functionality) that let us easily access data in our app via getter methods such as `siri.getServiceDelivery().getResponseTimestamp()`.
 
-Here's an example of a simple data binding to a Siri POJO, which contains references to many children POJOs, using Jackson:
+Here's an example of a simple data binding to a [Siri POJO](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/blob/master/src/uk/org/siri/siri/Siri.java), which contains references to many children POJOs, using Jackson:
 
 ~~~
 //Declare the Jackson ObjectMapper
@@ -24,7 +24,7 @@ ObjectMapper mapper = new ObjectMapper();
 Siri siri = mapper.readValue(url, Siri.class);
 ~~~
 
-These few lines of code fetch SIRI JSON or XML data from a URL and translate it into a Siri Java object in your Android app.  Since the developer doesn't have to implement the low-level parsing code, its easier to update to new SIRI versions when they become available - you just switch out the POJOs with a new version based on the updated SIRI spec, and then update your application code in a few places where you're pulling the new data out of the Siri object.
+These few lines of code fetch SIRI JSON or XML data from a URL and translate it into a [Siri Java object](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/blob/master/src/uk/org/siri/siri/Siri.java) in your Android app.  Since the developer doesn't have to implement the low-level parsing code, its easier to update to new SIRI versions when they become available - you just switch out the POJOs with a new version based on the updated SIRI spec, and then update your application code in a few places where you're pulling the new data out of the Siri object.
 
 As you can see, data binding has some advantages over other more manual parsing in that it requires only a few lines of code to execute in an application, and therefore when the SIRI API changes, few changes are required in the main client application code.  Instead, Jackson does all the heavy lifting in a very optimized way.
 
