@@ -48,6 +48,12 @@ For this project, we initially tried using Option #1 [json gen] (http://jsongen.
 
 Therefore, for this project, we ended up using Option #2 and manually stripping out the XML annotations to create a set of [SIRI POJOs](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/).  The [root Siri.java POJO](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/blob/master/src/uk/org/siri/siri/Siri.java) contains all information from a SIRI JSON or XML response via internal objects accessible via getter methods. A more detailed description of the process to remove the Android incompatibilities is available on the [onebusaway-siri-api-v13-pojos wiki page](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/wiki).
 
+### The Final Result
+
+After following the above process, we get a group of SIRI POJOs that are compatible with Android:
+
+* [*onebusaway-siri-api-v13-pojos*](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/wiki)
+
 ## JavaScript Object Notation (JSON)
 
 ### JSON Overview
