@@ -27,6 +27,8 @@ To add this library to your project using Maven, add the following to your pom.x
 </dependency>   
 ~~~
 
+## Compiling the code yourself
+
 ### Setting up your environment
 
 This project was created in [Eclipse](http://www.eclipse.org/downloads/) using the [Android SDK](http://developer.android.com/sdk/index.html) and [Android Plugin for Eclipse](http://developer.android.com/sdk/installing/installing-adt.html).  Libraries and dependencies are managed using [Maven] (http://eclipse.org/m2e/).  Note that you'll need to install the [m2e Android Maven plugin](http://rgladwell.github.com/m2e-android/) in Eclipse.
