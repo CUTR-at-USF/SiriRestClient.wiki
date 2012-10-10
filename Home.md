@@ -8,9 +8,28 @@ All SiriRestClient source code is licensed under [Apache 2.0](http://www.apache.
 
 ## Getting Started
 
+### Using this library in an Android app
+
+To add this library to your project using Maven, add the following to your pom.xml file:
+~~~
+<!-- SIRI POJOs -->
+<dependency>
+    <artifactId>onebusaway-siri-api-v13-pojos</artifactId>
+    <version>1.0.0</version>
+    <groupId>edu.usf.cutr.siri</groupId>
+</dependency>
+    
+<!-- SiriRestClient -->
+<dependency>
+    <groupId>edu.usf.cutr.siri</groupId>
+    <artifactId>sirirestclient</artifactId>
+    <version>1.0.0-SNAPSHOT</version>            
+</dependency>   
+~~~
+
 ### Setting up your environment
 
-This project was created in [Eclipse](http://www.eclipse.org/downloads/) using the [Android SDK](http://developer.android.com/sdk/index.html) and [Android Plugin for Eclipse](http://developer.android.com/sdk/installing/installing-adt.html).  Libraries and dependencies are managed using [Maven] (http://eclipse.org/m2e/) (with a few exceptions for Jackson XML libraries and the OneBusAway SIRI POJOs, as discussed below).  Note that you'll need to install the [m2e Android Maven plugin](http://rgladwell.github.com/m2e-android/) in Eclipse.
+This project was created in [Eclipse](http://www.eclipse.org/downloads/) using the [Android SDK](http://developer.android.com/sdk/index.html) and [Android Plugin for Eclipse](http://developer.android.com/sdk/installing/installing-adt.html).  Libraries and dependencies are managed using [Maven] (http://eclipse.org/m2e/).  Note that you'll need to install the [m2e Android Maven plugin](http://rgladwell.github.com/m2e-android/) in Eclipse.
 
 ### Getting the code
 To get started with this project, use a Git client to clone this repository to your local computer.  Then, in Eclipse do "File->Import->Maven->Existing Maven Projects", and point to the directory where you cloned the repo.
@@ -31,26 +50,9 @@ Please see the [Parsing JSON and XML on Android wiki page](https://github.com/CU
 
 After you've completed the above steps, clean and build the project.  If you have any problems, try cleaning both projects, and restarting Eclipse, then building the SiriRestClient project.
 
-## Using this library in an Android app
+### Deploying to your local Maven repository
 
-To add this library to your project using Maven, add the following to your pom.xml file:
-~~~
-<!-- SIRI POJOs -->
-<dependency>
-    <artifactId>onebusaway-siri-api-v13-pojos</artifactId>
-    <version>1.0.0</version>
-    <groupId>edu.usf.cutr.siri</groupId>
-</dependency>
-    
-<!-- SiriRestClient -->
-<dependency>
-    <groupId>edu.usf.cutr.siri</groupId>
-    <artifactId>sirirestclient</artifactId>
-    <version>1.0.0-SNAPSHOT</version>            
-</dependency>   
-~~~
-
-If you're compiling the source for this project and want to install the artifact in your local Maven respository, run the following at the command line:
+If you've modified this project and want to install the resulting artifact in your local Maven respository, run the following at the command line:
 ~~~
 mvn clean install
 ~~~
