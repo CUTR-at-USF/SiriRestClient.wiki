@@ -23,7 +23,7 @@ Next, you'll need to resolve a few dependencies on other projects, which is disc
 
 ##### *[Jackson JSON and XML Processor project](http://wiki.fasterxml.com/JacksonHome)*
 
-SiriRestClient has dependencies on Jackson for parsing JSON and XML. Some dependencies for this are included in the "libs" folder of the project, and some are managed via Maven.  No configuration should be required for these dependencies to build with the SiriRestClient.   
+SiriRestClient has dependencies on Jackson for parsing JSON and XML. XML parsing requires that you install additional modified XML library artifacts in your local Maven repository.  See the [Modifying XML libraries for Android](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) for details.
 
 Please see the [Parsing JSON and XML on Android wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Parsing-JSON-and-XML-on-Android) for a full description of the use of Jackson with Android.
 
@@ -32,6 +32,28 @@ Please see the [Parsing JSON and XML on Android wiki page](https://github.com/CU
 After you've completed the above steps, clean and build the project.  If you have any problems, try cleaning both projects, and restarting Eclipse, then building the SiriRestClient project.
 
 ## Using this library in an Android app
+
+To add this library to your project using Maven, add the following to your pom.xml file:
+~~~
+<!-- SIRI POJOs -->
+<dependency>
+    <artifactId>onebusaway-siri-api-v13-pojos</artifactId>
+    <version>1.0.0</version>
+    <groupId>edu.usf.cutr.siri</groupId>
+</dependency>
+    
+<!-- SiriRestClient -->
+<dependency>
+    <groupId>edu.usf.cutr.siri</groupId>
+    <artifactId>sirirestclient</artifactId>
+    <version>1.0.0-SNAPSHOT</version>            
+</dependency>   
+~~~
+
+If you're compiling the source for this project and want to install the artifact in your local Maven respository, run the following at the command line:
+~~~
+mvn clean install
+~~~
 
 See the [SiriRestClientUI project](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki) for an example of how to use this library in an Android app.
 
