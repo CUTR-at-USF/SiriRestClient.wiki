@@ -14,9 +14,9 @@ To add this library to your project using Maven, add the following to your pom.x
 ~~~
 <!-- SIRI POJOs -->
 <dependency>
-    <artifactId>onebusaway-siri-api-v13-pojos</artifactId>
+    <groupId>edu.usf.cutr.siri</groupId>    
+    <artifactId>onebusaway-siri-api-v13-pojos</artifactId>    
     <version>1.0.0</version>
-    <groupId>edu.usf.cutr.siri</groupId>
 </dependency>
     
 <!-- SiriRestClient -->
