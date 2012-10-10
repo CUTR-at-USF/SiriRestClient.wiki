@@ -10,7 +10,7 @@ All SiriRestClient source code is licensed under [Apache 2.0](http://www.apache.
 
 ### Setting up your environment
 
-This project was created in [Eclipse](http://www.eclipse.org/downloads/) using the [Android SDK](http://developer.android.com/sdk/index.html) and [Android Plugin for Eclipse](http://developer.android.com/sdk/installing/installing-adt.html).  Libraries and dependencies are managed using [Maven] (http://eclipse.org/m2e/) (with a few exceptions for Jackson XML libraries and the OneBusAway SIRI POJOs, as discussed below).
+This project was created in [Eclipse](http://www.eclipse.org/downloads/) using the [Android SDK](http://developer.android.com/sdk/index.html) and [Android Plugin for Eclipse](http://developer.android.com/sdk/installing/installing-adt.html).  Libraries and dependencies are managed using [Maven] (http://eclipse.org/m2e/) (with a few exceptions for Jackson XML libraries and the OneBusAway SIRI POJOs, as discussed below).  Note that you'll need to install the [maven-android-plugin](http://code.google.com/p/maven-android-plugin/wiki/EclipseIntegration) in Eclipse.
 
 ### Getting the code
 To get started with this project, use a Git client to clone this repository to your local computer.  Then, in Eclipse do "File->Import->Maven->Existing Maven Projects", and point to the directory where you cloned the repo.
