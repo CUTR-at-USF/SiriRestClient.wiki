@@ -36,8 +36,6 @@ This project was created in [Eclipse](http://www.eclipse.org/downloads/) using t
 ### Getting the code
 To get started with this project, use a Git client to clone this repository to your local computer.  Then, in Eclipse do "File->Import->Maven->Existing Maven Projects", and point to the directory where you cloned the repo.
 
-You'll also need the [SIRI POJOs project](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos) for Jackson data binding.  Clone this project using Git as well, and then add this as a dependency in your SiriRestClient app via "Properties->Java Build Path->Projects->Add..".
-
 Next, you'll need to resolve a few dependencies on other projects, which is discussed in the next section below.
 
 ### Dependencies
@@ -47,6 +45,10 @@ Next, you'll need to resolve a few dependencies on other projects, which is disc
 SiriRestClient has dependencies on Jackson for parsing JSON and XML. XML parsing requires that you install additional modified XML library artifacts in your local Maven repository.  See the [Modifying XML libraries for Android](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) for details.
 
 Please see the [Parsing JSON and XML on Android wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Parsing-JSON-and-XML-on-Android) for a full description of the use of Jackson with Android.
+
+##### SIRI POJOs
+
+This project also uses the [SIRI POJOs project](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos) for Jackson data binding.  This project is included in the Maven dependencies, so no action is required.
 
 ### Build the project
 
