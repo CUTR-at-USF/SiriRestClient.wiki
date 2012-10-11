@@ -27,6 +27,8 @@ To add this library to your project using Maven, add the following to your pom.x
 </dependency>   
 ~~~
 
+Next, see the [SiriRestClientUI project](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki) for an example of how to use this library in an Android app.
+
 ## Compiling the code yourself
 
 ### Setting up your environment
@@ -60,8 +62,6 @@ If you've modified this project and want to install the resulting artifact in yo
 ~~~
 mvn clean install
 ~~~
-
-See the [SiriRestClientUI project](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki) for an example of how to use this library in an Android app.
 
 ## Regenerating the client SIRI API code
 
