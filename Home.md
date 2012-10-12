@@ -67,10 +67,12 @@ mvn clean install
 
 We've set up a repository to hold the artifacts from this project as a Gihub project - [cutr-mvn-repo](https://github.com/CUTR-at-USF/cutr-mvn-repo).
 
-At CUTR, we should run the following at the command-line to publish a new artifact:
+At CUTR, we should run the following at the command-line to create a new artifact:
 ~~~
-TODO
+mvn -DaltDeploymentRepository=cutr-snapshots::default::file:"/Git Projects/cutr-mvn-repo/snapshots" clean deploy
 ~~~
+
+Then commit using Git and push new artifacts to Github.
 
 ## Regenerating the client SIRI API code
 
