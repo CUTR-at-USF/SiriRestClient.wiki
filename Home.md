@@ -67,7 +67,7 @@ mvn clean install
 
 We've set up a repository to hold the artifacts from this project as a Gihub project - [cutr-mvn-repo](https://github.com/CUTR-at-USF/cutr-mvn-repo).
 
-The following should be run at the command-line to publish a new artifact:
+At CUTR, we should run the following at the command-line to publish a new artifact:
 ~~~
 TODO
 ~~~
