@@ -12,19 +12,29 @@ All SiriRestClient source code is licensed under [Apache 2.0](http://www.apache.
 
 To add this library to your project using Maven, add the following to your pom.xml file:
 ~~~
-<!-- SIRI POJOs -->
-<dependency>
-    <groupId>edu.usf.cutr.siri</groupId>    
-    <artifactId>onebusaway-siri-api-v13-pojos</artifactId>    
-    <version>1.0.0</version>
-</dependency>
+<dependencies>
+  <!-- SIRI POJOs -->
+  <dependency>
+      <groupId>edu.usf.cutr.siri</groupId>    
+      <artifactId>onebusaway-siri-api-v13-pojos</artifactId>    
+      <version>1.0.0</version>
+  </dependency>
     
-<!-- SiriRestClient -->
-<dependency>
-    <groupId>edu.usf.cutr.siri</groupId>
-    <artifactId>sirirestclient</artifactId>
-    <version>1.0.0-SNAPSHOT</version>            
-</dependency>   
+  <!-- SiriRestClient library -->
+  <dependency>
+      <groupId>edu.usf.cutr.siri</groupId>
+      <artifactId>sirirestclient</artifactId>
+      <version>1.0.0-SNAPSHOT</version>            
+  </dependency>
+</dependencies>
+
+<!-- CUTR SiriRestClient SNAPSHOTs -->
+    <repositories>
+        <repository>
+            <id>cutr-snapshots</id>
+            <url>https://github.com/CUTR-at-USF/cutr-mvn-repo/raw/master/snapshots</url>
+          </repository>
+    </repositories>
 ~~~
 
 Next, see the [SiriRestClientUI project](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki) for an example of how to use this library in an Android app.
