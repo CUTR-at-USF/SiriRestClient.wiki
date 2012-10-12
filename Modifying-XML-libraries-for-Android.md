@@ -126,6 +126,89 @@ echo ----------------------------
 pause
 ~~~
 
+## Using XML Libraries for Android
+
+We make the modified XML libraries available via Maven if you want to use them in your own project.
+
+Put the following in your pom.xml to use them:
+
+~~~
+<dependencies>              
+    <!-- SIRI POJOs -->
+    <dependency>
+        <artifactId>onebusaway-siri-api-v13-pojos</artifactId>            
+        <groupId>edu.usf.cutr.siri</groupId>
+        <version>1.0.0</version>
+    </dependency>
+        
+    <!-- Using Jackson for JSON parsing -->
+    <dependency>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-core</artifactId>
+        <version>2.1.0-SNAPSHOT</version>
+    </dependency>
+    <dependency>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-databind</artifactId>
+        <version>2.1.0-SNAPSHOT</version>
+    </dependency>
+    
+    <dependency>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-annotations</artifactId>
+        <version>2.1.0-SNAPSHOT</version>
+    </dependency>	
+    <!-- Use Jackson for XML parsing  -->
+    <!-- So many problems with XML and Android...
+         Below XML libraries have been modified using JarJar
+         and are NOT the same as their J2SE counterparts,
+         hence the added "-android" to the artifactId
+         See:
+         https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android
+          -->        
+    <dependency>
+        <groupId>edu.usf.cutr.android.xml</groupId>
+        <artifactId>jackson-dataformat-xml-android</artifactId>
+        <version>2.1.0-SNAPSHOT</version>
+    </dependency>
+    <dependency>
+        <groupId>edu.usf.cutr.android.xml</groupId>
+        <artifactId>stax2-api-android</artifactId>
+        <version>3.1.1</version>
+    </dependency>
+    <dependency>
+        <groupId>edu.usf.cutr.android.xml</groupId>
+        <artifactId>stax-api-android</artifactId>
+        <version>1.0-2</version>
+    </dependency>
+    <dependency>
+        <groupId>edu.usf.cutr.android.xml</groupId>
+        <artifactId>aalto-xml-android</artifactId>
+        <version>0.9.8</version>
+    </dependency>        
+</dependencies>    
+    
+<repositories>
+  <!-- For Jackson SNAPSHOTs -->
+  <repository>
+    <id>sonatype-nexus-snapshots</id>
+    <url>http://oss.sonatype.org/content/repositories/snapshots</url>
+  </repository>
+      
+  <!-- CUTR Android XML libraries SNAPSHOTs -->
+  <repository>
+    <id>cutr-snapshots</id>
+    <url>https://github.com/CUTR-at-USF/cutr-mvn-repo/raw/master/snapshots</url>
+  </repository>
+
+  <!-- CUTR Android XML libraries Releases -->
+  <repository>
+    <id>cutr-releases</id>
+    <url>https://github.com/CUTR-at-USF/cutr-mvn-repo/raw/master/releases</url>
+  </repository>      
+</repositories>
+~~~
+
 ## What's next?
 
 * Check out our sample [SiriRestClient Android app](https://github.com/CUTR-at-USF/SiriRestClient/wiki) (this Github project) to see an implementation of Jackson JSON and XML parsing on Android.
