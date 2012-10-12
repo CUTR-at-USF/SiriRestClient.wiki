@@ -37,7 +37,7 @@ To add this library to your project using Maven, add the following to your pom.x
     </repositories>
 ~~~
 
-Next, see the [SiriRestClientUI project](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki) for an example of how to use this library in an Android app.
+See the [SiriRestClientUI project](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki) for an example of how to use this library in an Android app.
 
 ## Compiling the code yourself
 
