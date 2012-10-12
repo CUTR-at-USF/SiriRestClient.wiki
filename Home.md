@@ -63,6 +63,15 @@ If you've modified this project and want to install the resulting artifact in yo
 mvn clean install
 ~~~
 
+### Publishing artifacts to CUTR Maven Repository
+
+We've set up a repository to hold the artifacts from this project as a Gihub project - [cutr-mvn-repo](https://github.com/CUTR-at-USF/cutr-mvn-repo).
+
+The following should be run at the command-line to publish a new artifact:
+~~~
+TODO
+~~~
+
 ## Regenerating the client SIRI API code
 
 We anticipate that the SIRI specification will change over time and the SIRI Plain Old Java Objects (POJOs) code will need to be regenerated.  The SIRI v1.3 POJOs are maintained in their own [OBA SIRI v1.3 POJOs project](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos).  If a new version of SIRI is released (e.g., v2.0), a new SIRI POJOs project will need to be created for this version of SIRI.
