@@ -28,13 +28,17 @@ To add this library to your project using Maven, add the following to your pom.x
   </dependency>
 </dependencies>
 
-<!-- CUTR SiriRestClient SNAPSHOTs -->
-    <repositories>
-        <repository>
-            <id>cutr-snapshots</id>
-            <url>https://github.com/CUTR-at-USF/cutr-mvn-repo/raw/master/snapshots</url>
-          </repository>
-    </repositories>
+<!-- CUTR SNAPSHOTs/RELEASES -->
+<repositories>
+    <repository>
+        <id>cutr-snapshots</id>
+        <url>https://github.com/CUTR-at-USF/cutr-mvn-repo/raw/master/snapshots</url>
+    </repository>        
+    <repository>
+        <id>cutr-releases</id>
+        <url>https://github.com/CUTR-at-USF/cutr-mvn-repo/raw/master/releases</url>
+    </repository>  
+</repositories>
 ~~~
 
 See the [SiriRestClientUI project](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki) for an example of how to use this library in an Android app.
