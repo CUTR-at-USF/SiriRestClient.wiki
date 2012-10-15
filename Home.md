@@ -52,13 +52,11 @@ This project was created in [Eclipse](http://www.eclipse.org/downloads/) using t
 ### Getting the code
 To get started with this project, use a Git client to clone this repository to your local computer.  Then, in Eclipse do "File->Import->Maven->Existing Maven Projects", and point to the directory where you cloned the repo.
 
-Next, you'll need to resolve a few dependencies on other projects, which is discussed in the next section below.
-
 ### Dependencies
 
 ##### *[Jackson JSON and XML Processor project](http://wiki.fasterxml.com/JacksonHome)*
 
-SiriRestClient has dependencies on Jackson for parsing JSON and XML. XML parsing requires that you install additional modified XML library artifacts in your local Maven repository.  See the [Modifying XML libraries for Android](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) for details.
+SiriRestClient has dependencies on Jackson for parsing JSON and XML.  We also need some XML libraries that have been [modified so they work on Android](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android).  Both of these dependencies are managed via Maven, so no action is required on your part.
 
 Please see the [Parsing JSON and XML on Android wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Parsing-JSON-and-XML-on-Android) for a full description of the use of Jackson with Android.
 
@@ -68,14 +66,7 @@ This project also uses the [SIRI POJOs project](https://github.com/CUTR-at-USF/o
 
 ### Build the project
 
-After you've completed the above steps, clean and build the project.  If you have any problems, try cleaning both projects, and restarting Eclipse, then building the SiriRestClient project.
-
-### Deploying to your local Maven repository
-
-If you've modified this project and want to install the resulting artifact in your local Maven respository, run the following at the command line:
-~~~
-mvn clean install
-~~~
+Clean and build the project.  If you have any problems, try cleaning the project, restarting Eclipse, then building the SiriRestClient project.
 
 ### CUTR Release Process
 
