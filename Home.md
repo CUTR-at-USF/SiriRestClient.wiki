@@ -73,7 +73,7 @@ If you've modified this project and want to install the resulting artifact in yo
 mvn clean install
 ~~~
 
-### Publishing artifacts to CUTR Maven Repository
+### CUTR Release Process
 
 We've set up a repository to hold the artifacts from this project as a Gihub project - [cutr-mvn-repo](https://github.com/CUTR-at-USF/cutr-mvn-repo).
 
@@ -83,6 +83,8 @@ mvn -DaltDeploymentRepository=cutr-snapshots::default::file:"/Git Projects/cutr-
 ~~~
 
 Then commit using Git and push new artifacts to Github.
+
+Note that the "snapshots" in the command-line should be replaced with "releases" for release versions.
 
 ## Regenerating the client SIRI API code
 
