@@ -145,18 +145,18 @@ Put the following in your pom.xml to use them:
     <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-core</artifactId>
-        <version>2.1.0-SNAPSHOT</version>
+        <version>2.1.0</version>
     </dependency>
     <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-databind</artifactId>
-        <version>2.1.0-SNAPSHOT</version>
+        <version>2.1.0</version>
     </dependency>
     
     <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-annotations</artifactId>
-        <version>2.1.0-SNAPSHOT</version>
+        <version>2.1.0</version>
     </dependency>	
     <!-- Use Jackson for XML parsing  -->
     <!-- So many problems with XML and Android...
@@ -169,7 +169,7 @@ Put the following in your pom.xml to use them:
     <dependency>
         <groupId>edu.usf.cutr.android.xml</groupId>
         <artifactId>jackson-dataformat-xml-android</artifactId>
-        <version>2.1.0-SNAPSHOT</version>
+        <version>2.1.0</version>
     </dependency>
     <dependency>
         <groupId>edu.usf.cutr.android.xml</groupId>
@@ -194,13 +194,7 @@ Put the following in your pom.xml to use them:
     <id>sonatype-nexus-snapshots</id>
     <url>http://oss.sonatype.org/content/repositories/snapshots</url>
   </repository>
-      
-  <!-- CUTR Android XML libraries SNAPSHOTs -->
-  <repository>
-    <id>cutr-snapshots</id>
-    <url>https://github.com/CUTR-at-USF/cutr-mvn-repo/raw/master/snapshots</url>
-  </repository>
-
+ 
   <!-- CUTR Android XML libraries Releases -->
   <repository>
     <id>cutr-releases</id>
