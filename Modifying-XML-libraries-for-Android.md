@@ -91,7 +91,7 @@ REM This batch file uses JarJar (http://code.google.com/p/jarjar/) to convert St
 REM so they are compatible with Android.
 
 REM Change any updated library versions in below variables
-set jackson-ver=2.1.0-SNAPSHOT
+set jackson-ver=2.1.0
 set stax2-ver=3.1.1
 set stax-ver=1.0-2
 set aalto-ver=0.9.8
@@ -110,7 +110,7 @@ REM Install these artifacts in your local Maven repository - check for error aft
 REM NOTE - Depending on whether each version is a SNAPSHOT or RELEASE, 
 REM make sure its being deployed to the correct directory by changing the last path parameter in each line below!!!!
 echo Installing Android-compatible XML library JARs in Maven repo at 'Git Projects\cutr-mvn-repo'...
-call mvn install:install-file -DgroupId=edu.usf.cutr.android.xml -DartifactId=jackson-dataformat-xml-android -Dversion=%jackson-ver% -Dfile=output\jackson-dataformat-xml-android-%jackson-ver%.jar -Dpackaging=jar -DgeneratePom=true -DlocalRepositoryPath="/Git Projects/cutr-mvn-repo/snapshots"
+call mvn install:install-file -DgroupId=edu.usf.cutr.android.xml -DartifactId=jackson-dataformat-xml-android -Dversion=%jackson-ver% -Dfile=output\jackson-dataformat-xml-android-%jackson-ver%.jar -Dpackaging=jar -DgeneratePom=true -DlocalRepositoryPath="/Git Projects/cutr-mvn-repo/releases"
 if not "%ERRORLEVEL%" == "0" exit /b
 call mvn install:install-file -DgroupId=edu.usf.cutr.android.xml -DartifactId=stax2-api-android -Dversion=%stax2-ver% -Dfile=output\stax2-api-android-%stax2-ver%.jar -Dpackaging=jar -DgeneratePom=true -DlocalRepositoryPath="/Git Projects/cutr-mvn-repo/releases"
 if not "%ERRORLEVEL%" == "0" exit /b
