@@ -189,12 +189,6 @@ Put the following in your pom.xml to use them:
 </dependencies>    
     
 <repositories>
-  <!-- For Jackson SNAPSHOTs -->
-  <repository>
-    <id>sonatype-nexus-snapshots</id>
-    <url>http://oss.sonatype.org/content/repositories/snapshots</url>
-  </repository>
- 
   <!-- CUTR Android XML libraries Releases -->
   <repository>
     <id>cutr-releases</id>
