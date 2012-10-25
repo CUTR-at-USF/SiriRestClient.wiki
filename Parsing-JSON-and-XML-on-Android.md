@@ -42,7 +42,7 @@ The simplest path forward to get SIRI POJOs that work on Android is either:
 
 1.  Using tools such as [json gen] (http://jsongen.byingtondesign.com/) to generate POJOs based on SIRI JSON data
 
-2.  Stripping the XML annotations and other characteristics that are incompatible with Android from [the SIRI JAXB classes](https://github.com/OneBusAway/onebusaway-siri-api-v13/) to create true POJOs that work on Android (either manually, or via or [automating via ant scripts](http://stackoverflow.com/questions/12302902/use-jaxb-xjc-generated-classes-in-android))
+2.  Stripping the XML annotations and other characteristics that are incompatible with Android from [the SIRI JAXB classes](https://github.com/OneBusAway/onebusaway-siri-api-v13/) to create true POJOs that work on Android (either manually, or via [automating ant scripts](http://stackoverflow.com/questions/12302902/use-jaxb-xjc-generated-classes-in-android))
 
 For this project, we initially tried using Option #1 [json gen] (http://jsongen.byingtondesign.com/), but the tool did not seem to generate correct objects.  The [automated ant script](http://stackoverflow.com/questions/12302902/use-jaxb-xjc-generated-classes-in-android) from Option #2 wasn't available at the time we did the conversion.  We feel either of these automated processes are definitely worth further examination in the future, as it could save significant time over #2 Manual Process.
 
