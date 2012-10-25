@@ -40,13 +40,13 @@ In desktop/web Java, we would take the [SIRI schema .XSD file](http://www.kizoom
 
 The simplest path forward to get SIRI POJOs that work on Android is either:
 
-1.  Using tools such as [json gen] (http://jsongen.byingtondesign.com/) or [ant scripts](http://stackoverflow.com/questions/12302902/use-jaxb-xjc-generated-classes-in-android) to generate POJOs based on SIRI JSON data
+1.  Using tools such as [json gen] (http://jsongen.byingtondesign.com/) to generate POJOs based on SIRI JSON data
 
-2.  Stripping the XML annotations and other characteristics that are incompatible with Android from [the SIRI JAXB classes](https://github.com/OneBusAway/onebusaway-siri-api-v13/) to create true POJOs that work on Android
+2.  Stripping the XML annotations and other characteristics that are incompatible with Android from [the SIRI JAXB classes](https://github.com/OneBusAway/onebusaway-siri-api-v13/) to create true POJOs that work on Android (either manually, or via or [automating via ant scripts](http://stackoverflow.com/questions/12302902/use-jaxb-xjc-generated-classes-in-android))
 
-For this project, we initially tried using Option #1 [json gen] (http://jsongen.byingtondesign.com/), but the tool did not seem to generate correct objects.  The [ant script](http://stackoverflow.com/questions/12302902/use-jaxb-xjc-generated-classes-in-android) wasn't available at the time we did the conversion.  We feel this automated process is definitely worth further examination in the future, as it could save significant time over #2.
+For this project, we initially tried using Option #1 [json gen] (http://jsongen.byingtondesign.com/), but the tool did not seem to generate correct objects.  The [automated ant script](http://stackoverflow.com/questions/12302902/use-jaxb-xjc-generated-classes-in-android) from Option #2 wasn't available at the time we did the conversion.  We feel either of these automated processes are definitely worth further examination in the future, as it could save significant time over #2 Manual Process.
 
-Therefore, for this project, we ended up using Option #2 and manually stripping out the XML annotations to create a set of [SIRI POJOs](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/).  The [root Siri.java POJO](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/blob/master/src/uk/org/siri/siri/Siri.java) contains all information from a SIRI JSON or XML response via internal objects accessible via getter methods. A more detailed description of the process to remove the Android incompatibilities is available on the [onebusaway-siri-api-v13-pojos wiki page](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/wiki).
+Therefore, for this project, we ended up using Option #2 Manual Process and manually stripping out the XML annotations to create a set of [SIRI POJOs](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/).  The [root Siri.java POJO](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/blob/master/src/uk/org/siri/siri/Siri.java) contains all information from a SIRI JSON or XML response via internal objects accessible via getter methods. A more detailed description of the process to remove the Android incompatibilities is available on the [onebusaway-siri-api-v13-pojos wiki page](https://github.com/CUTR-at-USF/onebusaway-siri-api-v13-pojos/wiki).
 
 ### The Final Result
 
