@@ -55,8 +55,8 @@ The SIRI REST API has two primary interfaces that are currently supported in thi
 Here's some sample code for configuring the client, and making a call to the server for retrieving stop monitoring information:
 
 ~~~
-
-SiriRestClient client; //Client that will make the request to the server
+//Client object from this library that will make the request to the server
+SiriRestClient client; 
 
 // Setup server config
 SiriRestClientConfig config = new SiriRestClientConfig(SiriRestClientConfig.RESPONSE_TYPE_JSON);  //Request JSON response
