@@ -66,7 +66,7 @@ config.setJacksonObjectType(SiriRestClientConfig.JACKSON_OBJECT_TYPE_READER);  /
 // Instantiate client with URLs for server and config
 client = new SiriRestClient(
 	        "http://bustime.mta.info/api/siri/vehicle-monitoring",
-		"http://bustime.mta.info/api/siri/stop-monitoring", config);
+                "http://bustime.mta.info/api/siri/stop-monitoring", config);
 ~~~
 
 Once you've configure the client, you can request information for either a vehicle or specific stop.
