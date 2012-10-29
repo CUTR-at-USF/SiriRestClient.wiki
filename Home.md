@@ -52,7 +52,7 @@ The SIRI REST API has two primary interfaces that are currently supported in thi
 * **vehicle monitoring** - provides information for specific transit vehicles
 * **stop monitoring** - provides information for estimated arrival information at specific stops
 
-Here's some sample code for configuring the client, and making a call to the server for retrieving stop monitoring information:
+Here's some sample code for configuring the client:
 
 ~~~
 //Client object from this library that will make the request to the server
@@ -67,24 +67,51 @@ config.setJacksonObjectType(SiriRestClientConfig.JACKSON_OBJECT_TYPE_READER);  /
 client = new SiriRestClient(
 	        "http://bustime.mta.info/api/siri/vehicle-monitoring",
 		"http://bustime.mta.info/api/siri/stop-monitoring", config);
+~~~
 
+Once you've configure the client, you can request information for either a vehicle or specific stop.
+
+Here's an example of requesting stop info:
+
+~~~
 //Get the parameters that will be used to make the request - fill in these with your own info
 String key = getDeveloperKey(); //Get the developer API key to use, perhaps from a config file
 String operatorRef = getOperatorRef();  //Get the operator we're requesting info for
 String monitoringRef = getStopId();  //Get the stop ID we're requesting info for, perhaps from UI field
 String lineRef = getRouteId();  //Get the route ID filter, perhaps from UI field
 int directionRefInt = getDirectionInt(); //Route direction filter (0 or 1)
-String stopMonitoringDetailLevel = "normal";  //Normal detail level
+String stopMonitoringDetailLevel = "normal";  //Get arrivals up to the specified stop ID (not after)
 int maximumNumberOfCallsOnwardsInt = 3; //Get next 3 arrivals at this stop
 
 //Make request to the server, and get response data in a SIRI object
 Siri siri = client.makeStopMonRequest(key,
-                                operatorRef,
-                                monitoringRef,
-                                lineRef,
-                                directionRefInt,
-                                stopMonitoringDetailLevel,
-                                maximumNumberOfCallsOnwardsInt);
+                                      operatorRef,
+                                      monitoringRef,
+                                      lineRef,
+                                      directionRefInt,
+                                      stopMonitoringDetailLevel,
+                                      maximumNumberOfCallsOnwardsInt);
+~~~
+
+And here's an example of requesting vehicle info:
+
+~~~
+//Get the parameters that will be used to make the request - fill in these with your own info
+String key = getDeveloperKey(); //Get the developer API key to use, perhaps from a config file
+String operatorRef = getOperatorRef();  //Get the operator we're requesting info for
+String vehicleRef= getVehicleId();  //Get the vehicle ID filter, perhaps from UI field
+String lineRef= getRouteId();  //Get the route ID filter, perhaps from UI field
+int directionRefInt = getDirectionInt(); //Route direction filter (0 or 1)
+String vehicleMonitoringDetailLevel= "calls";  //Get arrival info for the vehicle, in addition to position information
+int maximumNumberOfCallsOnwardsInt = 3; //Get next 3 arrivals for this vehicle
+
+Siri siri = client.makeVehicleMonRequest(key,
+                                         operatorRef,
+                                         vehicleRef,
+                                         lineRef,
+                                         directionRefInt,
+                                         vehicleMonitoringDetailLevel,
+                                         maximumNumberOfCallsOnwardsInt);
 ~~~
 
 ### Demo App
