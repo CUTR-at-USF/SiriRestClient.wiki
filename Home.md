@@ -45,6 +45,50 @@ To add this library to your project using Maven, add the following to your pom.x
 </repositories>
 ~~~
 
+### Sample code
+
+The SIRI REST API has two primary interfaces that are currently supported in this library:
+
+* **vehicle monitoring** - provides information for specific transit vehicles
+* **stop monitoring** - provides information for estimated arrival information at specific stops
+
+Here's some sample code for configuring the client, and making a call to the server for retrieving stop monitoring information:
+
+~~~
+
+SiriRestClient client; //Client that will make the request to the server
+
+// Setup server config
+SiriRestClientConfig config = new SiriRestClientConfig(SiriRestClientConfig.RESPONSE_TYPE_JSON);  //Request JSON response
+config.setHttpConnectionType(SiriRestClientConfig.HTTP_CONNECTION_TYPE_ANDROID);  //Request using Android HTTP connection object
+config.setJacksonObjectType(SiriRestClientConfig.JACKSON_OBJECT_TYPE_READER );  //Request using the Jackson ObjectReader, which is more efficient than ObjectMapper
+
+// Instantiate client with URLs for server and config
+client = new SiriRestClient(
+	        "http://bustime.mta.info/api/siri/vehicle-monitoring",
+		"http://bustime.mta.info/api/siri/stop-monitoring", config);
+
+//Get the parameters that will be used to make the request - fill in these with your own info
+String key = getDeveloperKey(); //Get the developer API key to use, perhaps from a config file
+String operatorRef = getOperatorRef();  //Get the operator we're requesting info for
+String monitoringRef = getStopId();  //Get the stop ID we're requesting info for, perhaps from UI field
+String lineRef = getRouteId();  //Get the route ID filter, perhaps from UI field
+int directionRefInt = getDirectionInt(); //Route direction filter (0 or 1)
+String stopMonitoringDetailLevel = "normal";  //Normal detail level
+int maximumNumberOfCallsOnwardsInt = 3; //Get next 3 arrivals at this stop
+
+//Make request to the server, and get response data in a SIRI object
+Siri siri = client.makeStopMonRequest(key,
+				operatorRef,
+                                monitoringRef,
+                                lineRef,
+                                directionRefInt,
+                                stopMonitoringDetailLevel,
+                                maximumNumberOfCallsOnwardsInt);
+~~~
+
+### Demo App
+
 See the [SiriRestClientUI project](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki) for an example of how to use this library in an Android app.
 
 ## Compiling the code yourself
