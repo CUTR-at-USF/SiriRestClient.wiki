@@ -79,7 +79,7 @@ int maximumNumberOfCallsOnwardsInt = 3; //Get next 3 arrivals at this stop
 
 //Make request to the server, and get response data in a SIRI object
 Siri siri = client.makeStopMonRequest(key,
-				operatorRef,
+                                operatorRef,
                                 monitoringRef,
                                 lineRef,
                                 directionRefInt,
