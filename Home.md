@@ -61,7 +61,7 @@ SiriRestClient client;
 // Setup server config
 SiriRestClientConfig config = new SiriRestClientConfig(SiriRestClientConfig.RESPONSE_TYPE_JSON);  //Request JSON response
 config.setHttpConnectionType(SiriRestClientConfig.HTTP_CONNECTION_TYPE_ANDROID);  //Request using Android HTTP connection object
-config.setJacksonObjectType(SiriRestClientConfig.JACKSON_OBJECT_TYPE_READER );  //Request using the Jackson ObjectReader, which is more efficient than ObjectMapper
+config.setJacksonObjectType(SiriRestClientConfig.JACKSON_OBJECT_TYPE_READER);  //Request using the Jackson ObjectReader, which is more efficient than ObjectMapper
 
 // Instantiate client with URLs for server and config
 client = new SiriRestClient(
