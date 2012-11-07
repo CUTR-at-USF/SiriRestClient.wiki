@@ -126,7 +126,7 @@ echo ----------------------------
 pause
 ~~~
 
-## Using CUTR's XML Libraries for Android
+## Using XML Libraries for Android, modified by CUTR
 
 We make the modified XML libraries available via Maven if you want to use them in your own project.
 
