@@ -2,19 +2,10 @@ Having problems?  See if we have a solution.
 
 ## Known Issues
 
-### Problem parsing XML
+### StackOverflow when caching Jackson objects
 
-This usually comes from the fact that we're using a hack to get around Android's dislike of including javax.xml.* classes in our app.  This is especially tricky with Jackson v2.1 is in pre-release, since we depend on the SNAPSHOTs from the Sonatype repository (we need Jackson v2.1 since SIRI XML uses an "unwrapped" list format, which isn't supported in Jackson before v2.1).
+We support caching Jackson objects to reduce the amount of time required in "cold-starts," or the first API call to the server.
 
-If you have problems with XML parsing, make sure you have the most recent snapshots from ALL the below projects.
+Serializing Jackson objects to the cache file, as well as deserialization the Jackson object from the cache file, can take a significant amount of memory on the stack.  In fact, if we use the default Android stack size for the thread that is reading/writing the cache file, a [stack overflow exception will be thrown](https://github.com/CUTR-at-USF/SiriRestClient/issues/4) and the app will crash.
 
-Managed via Maven pom.xml:
-* jackson-core - should come directly from Sonatype repository via pom.xml configuration
-* jackson-databind - should come directly from Sonatype repository via pom.xml configuration
-* jackson-annotations - should come directly from Sonatype repository via pom.xml configuration
-
-Require manual configuration, JARs are put in Android app "libs" directory:
-* jackson-dataformat-xml - grab the [JAR from Sonatype repository](https://oss.sonatype.org/content/repositories/snapshots/com/fasterxml/jackson/dataformat/), but you need to modify it using JarJar.  See [this page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) for instructions.  Then, put the JAR in your project "libs" directory.
-* aalto-xml - should come from aalto project, but you need to modify it using JarJar.  See [this page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) for instructions.  Then, put the JAR in your project "libs" directory.
-* stax-api - should come from stax API project, but you need to modify it using JarJar.  See [this page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) for instructions.  Then, put the JAR in your project "libs" directory.
-* stax2-api - should come from stax2 API project, but you need to modify it using JarJar.  See [this page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) for instructions.  Then, put the JAR in your project "libs" directory.
+We currently provide a work-around for this issue by increasing the stack size in the threads that are reading/writing to the cached file, using a [specific constructor for Threads](http://developer.android.com/reference/java/lang/Thread.html#Thread(java.lang.ThreadGroup, java.lang.Runnable, java.lang.String, long)) that allow us to increase the stack size.  Stack size for XmlMapper, the Jackson object that parses XML, is larger than the ObjectMapper/ObjectReader Jackson objects used to parse JSON, because the size of the XmlMapper is much bigger.  We also provide setters and getters to allow apps to set the stack sizes themselves.
