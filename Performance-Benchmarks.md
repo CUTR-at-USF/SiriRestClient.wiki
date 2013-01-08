@@ -24,6 +24,4 @@ Note that many Android devices will keep the app as a cached background process 
 
 ### Benchmarking cold starts vs. cached Jackson objects
 
-This type of benchmark is used to 
-
-1.
+TODO - explain process of testing cold starts against cached Jackson objects
