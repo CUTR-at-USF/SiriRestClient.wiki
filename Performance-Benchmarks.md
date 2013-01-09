@@ -1,4 +1,4 @@
-This page contains the results of performance benchmarking for parsing JSON and XML on Android using Jackson.
+This page contains the results of performance benchmarking for parsing REST-ful SIRI responses encoded in JSON and XML on Android using Jackson.
 
 ## Normal Benchmarks
 
