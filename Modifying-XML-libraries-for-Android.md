@@ -146,18 +146,18 @@ Put the following in your pom.xml to use them:
     <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-core</artifactId>
-        <version>2.1.0</version>
+        <version>2.1.2</version>
     </dependency>
     <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-databind</artifactId>
-        <version>2.1.0</version>
+        <version>2.1.2</version>
     </dependency>
     
     <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-annotations</artifactId>
-        <version>2.1.0</version>
+        <version>2.1.2</version>
     </dependency>	
     <!-- Use Jackson for XML parsing  -->
     <!-- So many problems with XML and Android...
@@ -170,7 +170,7 @@ Put the following in your pom.xml to use them:
     <dependency>
         <groupId>edu.usf.cutr.android.xml</groupId>
         <artifactId>jackson-dataformat-xml-android</artifactId>
-        <version>2.1.0</version>
+        <version>2.1.2</version>
     </dependency>
     <dependency>
         <groupId>edu.usf.cutr.android.xml</groupId>
