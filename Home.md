@@ -145,7 +145,7 @@ Clean and build the project.  If you have any problems, try cleaning the project
 
 ### CUTR Release Process
 
-We've set up a repository to hold the artifacts from this project as a Gihub project - [cutr-mvn-repo](https://github.com/CUTR-at-USF/cutr-mvn-repo).
+We've set up a Maven repository to hold the artifacts from this project in a Github project - [cutr-mvn-repo](https://github.com/CUTR-at-USF/cutr-mvn-repo).
 
 At CUTR, we should run the following at the command-line to create a new artifact:
 ~~~
