@@ -46,3 +46,7 @@ TODO - explain process of testing cold starts against cached Jackson objects
 ### Results
 
 ### Discussion
+
+## Conclusions
+
+TODO  - JSON is much faster on colds starts than XML, also average performance with warm starts is better.  Caching Jackson objects results in faster cold-starts, even when including full cache read time.
