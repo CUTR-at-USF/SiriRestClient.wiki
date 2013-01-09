@@ -55,4 +55,4 @@ TODO  - JSON is much faster on colds starts than XML, also average performance w
 
 ## Acknowledgements
 
-A big thanks to Tatu Saloranta from [FasterXML, LLC](https://github.com/FasterXML) for his work working on various Jackson issues, as well as implementing the ability to (de)serialize Jackson objects, which made much of this work possible.  The research described in this paper was funded by the [National Center for Transit Research](http://www.nctr.usf.edu/).
+A big thanks to Tatu Saloranta from [FasterXML, LLC](https://github.com/FasterXML) for his work on various Jackson issues, as well as implementing the ability to (de)serialize Jackson objects, which made much of this work possible.  The research described in this paper was funded by the [National Center for Transit Research](http://www.nctr.usf.edu/).
