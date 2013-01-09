@@ -6,7 +6,7 @@ The below sections discuss the normal performance of the SiriRestClient (using J
 
 ### Methodology
 
-**IMPORTANT** - Before performing your own multiple benchmarks using different settings (e.g., JSON vs. XML responses), please see the "Results" and "Discussion" sections below to ensure you're not biasing against the first set of requests run after app startup due to the performance difference of warm vs. cold starts (explained below).  Step #9 below, which clears the existing process from memory to avoid back-to-back comparisons in the same app execution, is extremely important to ensure fair test results across different configurations.
+**IMPORTANT** - Before performing your own multiple benchmarks using different settings (e.g., JSON vs. XML responses), please see the "Results" and "Discussion" sections below to ensure you're not biasing against the first set of requests run after app startup due to the performance difference of warm vs. cold starts (explained below).  Step #9 below, which clears the existing process from memory to avoid back-to-back comparisons in the same app execution (i.e., warm starts), is extremely important to ensure fair test results across different configurations.
 
 1. Install the SiriRestClientUI from the APK (i.e., not installed via Eclipse deploy process).  No obfuscation is used in the current app version.
 2. Connect your device to computer with Android DDMS running so you can view Logcat output.
