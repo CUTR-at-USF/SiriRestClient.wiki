@@ -33,9 +33,11 @@ Note the first execution of a request to the server (i.e., a cold start) typical
 
 Therefore, when comparing different app configurations (e.g., XML parsing time vs. JSON), its important to note that the first execution of the app (i.e., when the app is truly starting up for the first time without being restored from a cached process) will also show significantly worse performance than subsequent warm starts.
 
-As a result, its **VERY** important to make sure when benchmarking is performed that you are comparing
+As a result, its **VERY** important to make sure when response time benchmarking is performed on different configurations of JSON or XML parsing that you are comparing cold starts to cold starts, or warm starts to warm starts.  Comparing cold start results to warm start results will give an artificial advantage to the warm start configuration.
 
-Android may kill the cached process if it runs low on memory or if the device is rebooted.  At this time, the app will revert to the cold start status and the first request that is executed once the app is started will again take much longer than subsequent warm starts.
+Note that Android may remove the cached process from memory if the operating system/framework is running low on memory or if the device is rebooted.  At this time, the app will revert to the cold start status and the first request that is executed once the app is started will again take much longer than subsequent warm starts.  As a result, when an app first starts up and the user requests the first set of transit data, there may be a significant delay in retrieving transit data.
+
+Based on these results, warm starts have a significant performance advantage over cold starts.  However, the application does not have full control over when these warm starts occur.  These observations lead us to pursue a caching mechanism of Android, lead us to pursue other optimizations to reduce cold start penalties based on caching that is under our control.  The follow section discusses experiments of these Jackson object caching optimizations.
 
 ## Benchmarks - Optimization using cached Jackson objects
 
@@ -50,3 +52,7 @@ TODO - explain process of testing cold starts against cached Jackson objects
 ## Conclusions
 
 TODO  - JSON is much faster on colds starts than XML, also average performance with warm starts is better.  Caching Jackson objects results in faster cold-starts, even when including full cache read time.
+
+## Acknowledgements
+
+A big thanks to Tatu Saloranta from [FasterXML, LLC](https://github.com/FasterXML) for his work working on various Jackson issues, as well as implementing the ability to (de)serialize Jackson objects, which made much of this work possible.  The research described in this paper was funded by the [National Center for Transit Research](http://www.nctr.usf.edu/).
