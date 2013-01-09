@@ -1,10 +1,12 @@
 This page contains the results of performance benchmarking for parsing JSON and XML on Android using Jackson.
 
-## Methodology
+## Normal Benchmarks
 
-### Normal benchmark
+The below sections discuss the normal performance of the SiriRestClient (using Jackson for response parsing) without any special optimizations.  This type of benchmark is used to test different configuration options such as JSON vs. XML response times, WiFi wireless link vs. cell network response times, or using the Jackson internal HTTP connection object vs. the Android HttpURLConnection object.  Benchmarks with special optimizations are discussed in the next section.
 
-This type of benchmark is used to test different configuration options such as JSON vs. XML response times, WiFi wireless link vs. cell network response times, or using the Jackson internal HTTP connection object vs. the Android HttpURLConnection object.
+### Methodology
+
+**IMPORTANT** - Before performing your own multiple benchmarks using different settings (e.g., JSON vs. XML responses), please see the results and discussion section below to ensure you're not biasing against the first set of requests due to the performance difference of warm vs. cold starts (explained below).  Step #9 below, which clears the existing process from memory to avoid back-to-back comparisons in the same app execution, is extremely important to ensure fair results across different configurations.
 
 1. Install the SiriRestClientUI from the APK (i.e., not installed via Eclipse deploy process).  No obfuscation is used in the current app version.
 2. Connect your device to computer with Android DDMS running so you can view Logcat output.
@@ -19,9 +21,28 @@ This type of benchmark is used to test different configuration options such as J
   * MaximumNumberOfCallsOnwards=1
 7. Check the LogCat output.  When the tests are complete, you should see a comma-delimited list of elapsed response times in the log.  Click on this, and copy and paste this into a new .CSV file that you create.  You'll need to remove the beginning timestamp and info from the log, as well as the trailing bracket.  For example, you'll paste the following text - `01-08 12:18:17.133: D/SiriRestClientUI(7957): [472.485884, 4981.10789, 5076.606135, 5520.280787, 5355.745459, 5243.094766, 5109.629177, 5228.170304, 6932.275292, 5249.198839, 4993.987486, 5397.466809, 5602.258507, 5281.977721, 7573.355714, 6665.862963, 6040.622616, 5530.230429, 5260.857622, 5797.375249]` - but you should change it so its just the comma-delimited times, such as `472.485884, 4981.10789, 5076.606135, 5520.280787, 5355.745459, 5243.094766, 5109.629177, 5228.170304, 6932.275292, 5249.198839, 4993.987486, 5397.466809, 5602.258507, 5281.977721, 7573.355714, 6665.862963, 6040.622616, 5530.230429, 5260.857622, 5797.375249`.  Save this .CSV file with a name such as `test1.csv`.
 8. Open the CSV file in Excel.  You should see the times each in their own column.  Copy these values, then open the main spreadsheet you're using to track elapsed response times and click on the top cell of the column you want to paste the values in.  Then, do `Paste->Paste Special` and check the `Transpose` option, and click Ok.  This will give you a column of the response times that you can use to create a graph or do other analysis.
+9.  Before switching to test another configuration (e.g., testing JSON instead of XML), please be sure to exit the app (i.e., press the "Back" button), and go to the main phone 'Settings->Application Manager' section.  Here, there are typically at least two lists of apps/processes: "Running", and "Cached".  To ensure fair performance comparisons due to cold vs. warm start differences (discussed in the following sections), you want to remove the app from both the "Running" and "Cached" lists.  If you properly exited the app using the "Back" button, the app should already be removed from the "Running" list.  To access the "Cached" list on the Samsung Galaxy S3, you need to click on the "Show cached processes" button in the header of the "Running" application list.  Then, tap on "SiriRestClientUI" in the list of cached processes, and then tap on "Stop" to remove it from the cached process list.  This ensures that the next application startup will be a cold start, which is a fair comparison against the initial startup of the app after installation, the state after a device reboot, and the state after the Android system automatically removes the app from the cached processes list (e.g., when memory is running low and you're using other applications).
 
-Note that many Android devices will keep the app as a cached background process after the first request is executed (i.e., a cold start), even if the user closes the app.  Therefore, since the first request triggers the caching of objects used to parse the request, the first request will typically take longer than subsequent requests executed after the cold start (i.e., warm starts).  Android may kill the cached process if it runs low on memory or if the device is rebooted.  At this time, the app will revert to the cold start status and the first request that is executed once the app is started will again take much longer than subsequent warm starts.
+### Results
 
-### Benchmarking cold starts vs. cached Jackson objects
+TODO - insert results and graphs here
+
+### Discussion
+
+Note the first execution of a request to the server (i.e., a cold start) typically takes much longer than subsequent requests.  This is because Jackson must process the response and build data structures to parse the response data on the first request, which takes a while.  After this cold start, Jackson will typically parse responses much more quickly on subsequent requests (i.e., warm starts).  The warm start status/performance can persistent even if the app is closed (i.e., press the "Back" button at the main screen) and re-opened.  Persistent warm starts are possible across application "startups" because many Android devices will actually keep the SiriRestClient app as a cached background process.  When the user "starts" the app, it is loaded from the cached process, which loads all the information needed to perform quick parsing on warm starts from the cached process.
+
+Therefore, when comparing different app configurations (e.g., XML parsing time vs. JSON), its important to note that the first execution of the app (i.e., when the app is truly starting up for the first time without being restored from a cached process) will also show significantly worse performance than subsequent warm starts.
+
+As a result, its **VERY** important to make sure when benchmarking is performed that you are comparing
+
+Android may kill the cached process if it runs low on memory or if the device is rebooted.  At this time, the app will revert to the cold start status and the first request that is executed once the app is started will again take much longer than subsequent warm starts.
+
+## Benchmarks - Optimization using cached Jackson objects
 
 TODO - explain process of testing cold starts against cached Jackson objects
+
+### Methodology
+
+### Results
+
+### Discussion
