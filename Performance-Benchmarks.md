@@ -43,9 +43,9 @@ Based on these results, warm starts have a significant performance advantage ove
 
 TODO - explain process of testing cold starts against cached Jackson objects
 
-**Cold start** - Android app process is not cached and no requests have been executed in this app execution (e.g., first start up of app)
+**Cold start** = Android app process is not cached and no requests have been executed in this app execution (e.g., first start up of app)
 
-**Warm start** - Android app process was cached from a previous execution, or app is already running and has made previous requests
+**Warm start** = Android app process was cached from a previous execution, or app is already running and has made previous requests
 
 **Pseudo-warm start** = An artificial imitation of a warm-start by the app, where the Jackson object is manually cached to persistent memory by the app and read during app startup (in what would otherwise be a natural cold start)
 
