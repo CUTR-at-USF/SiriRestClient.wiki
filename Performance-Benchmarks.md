@@ -41,13 +41,17 @@ Based on these results, warm starts have a significant performance advantage ove
 
 ## Benchmarks - Optimization using cached Jackson objects
 
-TODO - explain process of testing cold starts against cached Jackson objects
+To improve cold start performance of retrieving and parsing the SIRI responses using Jackson, we must gain further control over the caching process.  To recap, warm starts have substantially shorter elapsed response/parsing times than cold starts.  Our definition of cold and warm starts is again detailed below:
 
-**Cold start** = Android app process is not cached and no requests have been executed in this app execution (e.g., first start up of app)
+**Cold start** = Android app process is not cached and no requests have been executed during this app execution (e.g., first start up of app).
 
-**Warm start** = Android app process was cached from a previous execution, or app is already running and has made previous requests
+**Warm start** = The Android app already contains an initialized Jackson object from a previous request.  This state occurs when the app is already running and has made previous requests during this execution session, or when the Android app process was cached from a previous execution and restored from that cached state by the Android OS.
 
-**Pseudo-warm start** = An artificial imitation of a warm-start by the app, where the Jackson object is manually cached to persistent memory by the app and read during app startup (in what would otherwise be a natural cold start)
+One method to possibly improve cold start performance is to gain further control over the caching mechanism that makes warm starts performance substantially better than cold starts.  Since an Android app can't directly control when its own process is cached (or evicted from the process cache) by the Android OS, we must look at alternative caching mechanisms that can save and retrieve this application state even after the application process is completely terminated and evicted from the process cache by the Android OS.  We call this mechanism a "Pseudo-warm start," which we define as follows:
+
+**Pseudo-warm start** = An artificial imitation of a warm-start by the app, where the Jackson object is manually cached to persistent memory by the app and read during app startup (in what would otherwise be a natural cold start).
+
+
 
 ### Methodology
 An overview of the process of testing - A) A cold start response time is measured, B) We turn on caching in the app and make another request so the app caches the Jackson object used to make requests to persistent memory - we measure the cache write time as well as cached Jackson object size, C) We manually remove the Android cached process from memory via the Application Manager to reset to a cold start state, D) A pseudo-warm start response time is measured (=Time to read cached object + elapsed response time).  E) We turn off caching in the app, and we manually remove the Android cached process from memory via the Application Manager to reset to a cold start state, and then repeat again starting at Step #A.
