@@ -8,6 +8,8 @@ The below sections discuss the normal performance of the SiriRestClient (using J
 
 **IMPORTANT** - Before performing your own multiple benchmarks using different settings (e.g., JSON vs. XML responses), please see the "Results" and "Discussion" sections below to ensure you're not biasing against the first set of requests run after app startup due to the performance difference of warm vs. cold starts (explained below).  Step #9 below, which clears the existing process from memory to avoid back-to-back comparisons in the same app execution (i.e., warm starts), is extremely important to ensure fair test results across different configurations.
 
+**The detailed steps performed normal benchmarks are listed below:**
+
 1. Install the SiriRestClientUI from the APK (i.e., not installed via Eclipse deploy process).  No obfuscation is used in the current app version.
 2. Connect your device to computer with Android DDMS running so you can view Logcat output.
 3. Start the app
@@ -56,7 +58,7 @@ For pseudo-warm starts in Android, we implement [cache writing](https://github.c
 ### Methodology
 **An overview of the process of testing** - A) A cold start response time is measured, B) We turn on caching in the app and make another request so the app caches the Jackson object used to make requests to persistent memory - we measure the cache write time as well as cached Jackson object size, C) We manually remove the Android cached process from memory via the Application Manager to reset to a cold start state, D) A pseudo-warm start response time is measured (=Time to read cached object + elapsed response time).  E) We turn off caching in the app, and we manually remove the Android cached process from memory via the Application Manager to reset to a cold start state, and then repeat again starting at Step #A.
 
-The detailed steps performed during this process are listed below:
+**The detailed steps performed during this process are listed below:**
 
 1. Install the SiriRestClientUI from the APK (i.e., not installed via Eclipse deploy process).  No obfuscation is used in the current app version.
 2. Connect your device to computer with Android DDMS running so you can view Logcat output.
@@ -76,6 +78,7 @@ The detailed steps performed during this process are listed below:
 11. Repeat Steps #5 and #6 to make another request to the server, which will create a pseudo-warm start request using the cached Jackson object.  Then, check the LogCat output.  You should see this "Elapsed Time" result at the end of the test.  You can just copy/paste this into Excel file as the "Elapsed Response Time (Using Cached Object)".  
 12. After a few seconds delay, you should also see another cache write message, where the most recent Jackson object is being cached again.  Compare the size of bytes of this cache write with the size recorded in Step #8.  If the sizes are different, the contents of the SIRI response may have changed.  Record this observation and new byte size in the "Notes" field of the spreadsheet.
 13. The spreadsheet will automatically calculate the "Total Pseudo-Warm Start Time" (based on the "Time to read cache" + the "Elapsed Response Time (Using Cached Object)" values), as well as the difference between the "Total Pseudo-Warm Start Time" and the cold start time in both milliseconds and percent difference ((Cold-PseudoWarm)/Cold).
+14. To reset for the next round of tests, perform Step #4 (Turning off caching) and then Step #9 (clearing the cached process from memory).  Then, start the process over again by beginning at Step #3.
 
 ### Results
 
