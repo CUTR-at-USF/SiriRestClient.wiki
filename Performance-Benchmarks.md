@@ -59,15 +59,15 @@ For pseudo-warm starts in Android, we implement [cache writing](https://github.c
 
 **An overview of the process of testing** - 
 
-A) A cold start response time is measured, 
+*A)* A cold start response time is measured, 
 
-B) We turn on caching in the app and make another request so the app caches the Jackson object used to make requests to persistent memory - we measure the cache write time as well as cached Jackson object size, 
+*B)* We turn on caching in the app and make another request so the app caches the Jackson object used to make requests to persistent memory - we measure the cache write time as well as cached Jackson object size, 
 
-C) We manually remove the Android cached process from memory via the Application Manager to reset to a cold start state, 
+*C)* We manually remove the Android cached process from memory via the Application Manager to reset to a cold start state, 
 
-D) A pseudo-warm start response time is measured (=Time to read cached object + elapsed response time).  
+*D)* A pseudo-warm start response time is measured (=Time to read cached object + elapsed response time).  
 
-E) We turn off caching in the app, and we manually remove the Android cached process from memory via the Application Manager to reset to a cold start state, and then repeat again starting at Step A.
+*E)* We turn off caching in the app, and we manually remove the Android cached process from memory via the Application Manager to reset to a cold start state, and then repeat again starting at Step A.
 
 **The detailed steps performed during this process are listed below:**
 
