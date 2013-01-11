@@ -72,7 +72,10 @@ The detailed steps performed during this process are listed below:
 7. Check the LogCat output.  You should see this "Elapsed Time" result at the end of the test.  You can just copy/paste this into Excel file as the "Cold start time".
 8. Set "Settings->Cache Jackson Objects" is set to `true`, and press the "Submit" button again.  Check the LogCat output.  You should see a message `Wrote ObjectReader.cache to cache (226526 bytes) in 2,924.493 ms.`  Record the time value as the "Time to write cache", and the number of bytes as the "Size of Cache."
 9. Exit the app (i.e., press the "Back" button), and go to the main phone 'Settings->Application Manager' section.  Here, there are typically at least two lists of apps/processes: "Running", and "Cached".  For example, to access the "Cached" list on the Samsung Galaxy S3, you need to click on the "Show cached processes" button in the header of the "Running" application list.  Then, tap on "Siri Rest Client" in the list of cached processes, and then tap on "Stop" to remove it from the cached process list.  Hit the "Back" button and wait for the Siri Rest Client" to be removed from the "Cached Process List"
-10.  Start up the app again, and immediately look at the LogCat output.  
+10. Start up the app again, and immediately look at the LogCat output. The Siri Rest Client should immediately read the cached object on app startup, and you should see a message `Read ObjectReader.cache from cache (226526 bytes) in 3,505.692 ms.`  Record the time value as the "Time to read cache", and the number of bytes should match the previous cache write message.
+11. Repeat Steps #5 and #6 to make another request to the server, which will create a pseudo-warm start request using the cached Jackson object.  Then, check the LogCat output.  You should see this "Elapsed Time" result at the end of the test.  You can just copy/paste this into Excel file as the "Elapsed Response Time (Using Cached Object)".  
+12. After a few seconds delay, you should also see another cache write message, where the most recent Jackson object is being cached again.  Compare the size of bytes of this cache write with the size recorded in Step #8.  If the sizes are different, the contents of the SIRI response may have changed.  Record this observation and new byte size in the "Notes" field of the spreadsheet.
+13. The spreadsheet will automatically calculate the "Total Pseudo-Warm Start Time" (based on the "Time to read cache" + the "Elapsed Response Time (Using Cached Object)" values), as well as the difference between the "Total Pseudo-Warm Start Time" and the cold start time in both milliseconds and percent difference ((Cold-PseudoWarm)/Cold).
 
 ### Results
 
@@ -80,7 +83,7 @@ The detailed steps performed during this process are listed below:
 
 ## Conclusions
 
-TODO  - JSON is much faster on colds starts than XML, also average performance with warm starts is better.  Caching Jackson objects results in faster cold-starts, even when including full cache read time.
+TODO  - JSON is much faster on colds starts than XML, also average performance with warm starts is better.  Creating pseudo-warm starts by caching Jackson objects typically results in faster responses than cold starts, even when including full cache read time.  Even when pseudo-warm starts are slower than cold starts (when including both cache read time and elapsed response time), the user experience can be improved since often the cache read times can be hidden from the user via multithreading by performing the cache read on application startup in parallel with user interactions with the application.  Therefore, by the time the user requests information on arrival times, the cache read is complete and the user only experiences the pseudo-warm start elapsed response time, which is much faster than the cold-start response time.
 
 ## Acknowledgements
 
