@@ -99,19 +99,19 @@ Using Jackson for parsing JSON SIRI responses on Android is fairly straightforwa
 <dependency>
     <groupId>com.fasterxml.jackson.core</groupId>
     <artifactId>jackson-core</artifactId>
-    <version>2.0.6</version>
+    <version>2.1.2</version>
 </dependency>
      
 <dependency>
     <groupId>com.fasterxml.jackson.core</groupId>
     <artifactId>jackson-databind</artifactId>
-    <version>2.0.6</version>
+    <version>2.1.2</version>
 </dependency>
         
 <dependency>
     <groupId>com.fasterxml.jackson.core</groupId>
     <artifactId>jackson-annotations</artifactId>
-    <version>2.0.6</version>
+    <version>2.1.2</version>
 </dependency>	
 ~~~
 
@@ -137,42 +137,13 @@ try {
     mapper.configure(DeserializationFeature.READ_ENUMS_USING_TO_STRING, true);
 	           
     //Tell Jackson to expect the JSON in PascalCase, instead of camelCase
-    mapper.setPropertyNamingStrategy(new PascalCaseStrategy());
+    mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy());
                        
     //Make the HTTP request, and deserialize the JSON response into the Siri object
     siri = mapper.readValue(url, Siri.class);
 } catch(Exception e){
     Log.e(TAG, "Error fetching or parsing JSON: " + e);
 }
-~~~
-
-In Jackson v2.0.6, you need to add your own PascalCaseStrategy class:
-~~~
-public class PascalCaseStrategy extends PropertyNamingStrategyBase  {
-
-    /**
-     * Converts camelCase to PascalCase
-     * 
-     * For example, "responseTimestamp" would be converted to
-     * "ResponseTimestamp".
-     * 
-     * This allows Jackson to expect the PascalCase version of the class
-     * field and method names instead of the camelCase version.
-     * 
-     * @param input formatted as camelCase string
-     * @return input converted to PascalCase format
-     */
-    @Override
-    public String translate(String input) {
-        // Replace first lower-case letter with upper-case equivalent
-        return input.substring(0, 1).toUpperCase() + input.substring(1);
-    }    
-}
-~~~
-
-In Jackson v2.1, Jackson includes PascalCaseStrategy, so you won't need to include your own, and the line to set the PascalCaseStrategy can look like this:
-~~~
-mapper.setPropertyNamingStrategy(new PropertyNamingStrategy.PascalCaseStrategy());
 ~~~
 
 ## XML
