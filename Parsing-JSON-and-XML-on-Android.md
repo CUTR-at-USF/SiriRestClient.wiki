@@ -193,40 +193,29 @@ We need two main types of Jackson libraries to parse XML:
 1. Core Jackson libraries - Handle some of the core parsing activities (same libraries used in JSON parsing)
 2. Jackson XML extensions and XML parser implementation - Add XML parsing capabilities to Jackson, and depend on the core Jackson libraries
 
-However, since SIRI uses an "unwrapped" style for lists in the XML, you'll need Jackson v2.1 core libraries to support unwrapped lists, which are still in pre-release as of Sept. 2012 (For JSON parsing, you can just use the v2.0.6 release - no special support required).  Fortunately, we can access the Jackson v2.1 core libraries pre-release `2.1.0-SNAPSHOT` version from the Sonatype repository.  
+Since SIRI uses an "unwrapped" style for lists in the XML, you'll need Jackson v2.1 or higher core libraries to support unwrapped lists (For JSON parsing, you can just use v2.0.6 or higher - no special support required).  
 
-Include the Jackson core libraries `2.1.0-SNAPSHOT` in your project via Maven by adding the below info to your pom.xml:
+Include the Jackson core libraries `2.1.2` in your project via Maven by adding the below info to your pom.xml:
 ~~~
 <dependencies> 
-    <!-- SIRI XML uses unwrapped lists, so we need Jackson v2.1, which is pre-release and only available
-         from the Sonatype repo as of 9/19/2012 (see <repository> entry below).  After Jackson v2.1 is
-         released and is available from the central Maven repository, we should use that repo -->
     <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-core</artifactId>
-        <version>2.1.0-SNAPSHOT</version>
+        <version>2.1.2</version>
     </dependency>
      
     <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-databind</artifactId>
-        <version>2.1.0-SNAPSHOT</version>
+        <version>2.1.2</version>
     </dependency>
         
     <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-annotations</artifactId>
-        <version>2.1.0-SNAPSHOT</version>
+        <version>2.1.2</version>
     </dependency>
 </dependencies>
-
-<!-- For the Jackson SNAPSHOTS -->
-<repositories>
-    <repository>
-      <id>sonatype-nexus-snapshots</id>
-      <url>http://oss.sonatype.org/content/repositories/snapshots</url>
-    </repository>
-</repositories>
 ~~~
 
 The above instructions will give you "*Dependency #1 - Core Jackson Libraries"* in your project.  
@@ -271,8 +260,7 @@ try {
     /*
      * Tell Jackson that Lists are using "unwrapped" style (i.e., 
      * there is no wrapper element for list).  
-     * NOTE - This requires Jackson 2.1, which is still pre-release
-     * as of 9/12/2012
+     * NOTE - This requires Jackson 2.1 or higher
      */
     module.setDefaultUseWrapper(false);
 
@@ -292,8 +280,6 @@ try {
     Log.e(TAG, "Error fetching or parsing XML: " + e);
 }
 ~~~
-
-Note that since we need Jackson v2.1 for the `module.setDefaultUseWrapper(false)` method, we can go ahead and use the included `PascalCaseStrategy` as well, and don't need to include our own.
 
 ## Optimizations
 TODO - Cover Android HTTPURLConnection, ObjectMapper vs. ObjectReader, (maybe XML vs. JSON if we have data) etc.
