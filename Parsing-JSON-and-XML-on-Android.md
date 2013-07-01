@@ -236,6 +236,40 @@ Here's a full list of dependencies, in addition to the core Jackson libraries me
   * [*Aalto*](https://github.com/FasterXML/aalto-xml) - StAX 1 and 2 XML parser implementation
   * [*jackson-dataformat-xml*](https://github.com/FasterXML/jackson-dataformat-xml) - integrates the above XML parser APIs and implementations with the core Jackson project
 
+If you're using Maven, you can include the following XML libraries, including those that we modified for Android:
+~~~
+<dependencies> 
+    <dependency>
+        <groupId>edu.usf.cutr.android.xml</groupId>
+        <artifactId>jackson-dataformat-xml-android</artifactId>
+        <version>2.1.2</version>
+    </dependency>
+    <dependency>
+        <groupId>edu.usf.cutr.android.xml</groupId>
+        <artifactId>stax2-api-android</artifactId>
+        <version>3.1.1</version>
+    </dependency>
+    <dependency>
+        <groupId>edu.usf.cutr.android.xml</groupId>
+        <artifactId>stax-api-android</artifactId>
+        <version>1.0-2</version>
+    </dependency>
+    <dependency>
+        <groupId>edu.usf.cutr.android.xml</groupId>
+        <artifactId>aalto-xml-android</artifactId>
+        <version>0.9.8</version>
+    </dependency>        
+</dependencies>
+
+<repositories>     
+  <!-- CUTR Android XML libraries Releases -->
+  <repository>
+    <id>cutr-releases</id>
+    <url>https://github.com/CUTR-at-USF/cutr-mvn-repo/raw/master/releases</url>
+  </repository>      
+</repositories>
+~~~
+
 See the [Modifying XML Libraries for Android wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) for example files, scripts, and detailed instructions for generating Android-compatible XML libraries.
 
 ### Code to Parse XML using Jackson
