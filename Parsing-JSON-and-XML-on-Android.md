@@ -2,7 +2,7 @@ The [Android platform](http://www.android.com/) was developed specifically for m
 
 The following sections discuss how we parse JSON and XML [Service Interface for Real-time Information (SIRI) responses](http://siri.org.uk) on Android using Jackson in the SirRestClient mobile app (this Github project).  
 
-Why did we choose Jackson?  See these references that illustrate the performance advantages of Jackson over other JSON parsers [(1)](http://martinadamek.com/2011/02/04/json-parsers-performance-on-android-with-warmup-and-multiple-iterations/) [(2)](http://www.cowtowncoder.com/blog/archives/2009/12/entry_345.html).  Also, the existing [OneBusAway Android app](https://github.com/paulcwatts/onebusaway-android) uses Jackson.
+Why did we choose Jackson?  See these references that illustrate the performance advantages of Jackson over other JSON parsers [(1)](http://martinadamek.com/2011/02/04/json-parsers-performance-on-android-with-warmup-and-multiple-iterations/) [(2)](http://www.cowtowncoder.com/blog/archives/2009/12/entry_345.html).  Also, the existing [OneBusAway Android app](https://github.com/OneBusAway/onebusaway-android) uses Jackson.
 
 If you want to see a simple example of parsing SIRI [JSON](https://raw.github.com/CUTR-at-USF/SiriParserJacksonExample/master/vehicle-monitoring.json) or [XML](https://raw.github.com/CUTR-at-USF/SiriParserJacksonExample/master/vehicle-monitoring.xml) responses using Jackson and desktop Java, check out our open-source [SiriParserJacksonExample project](https://github.com/CUTR-at-USF/SiriParserJacksonExample).  
 
