@@ -1,20 +1,23 @@
-TODO - Cover Android HTTPURLConnection, ObjectMapper vs. ObjectReader, (maybe XML vs. JSON if we have data) etc.
+Performance (i.e., fast parsing of JSON or XML) is important to us, since it has a direct affect on the amount of time a user has to wait before they can see results fetched from the internet - in our case, real-time transit information from a SIRI REST API. Slower parsing also typically results in longer CPU, screen, and radio usage, which all negatively affect battery life.
+
+We can optimize our SIRI client in many different ways.  In this article, we'll look at the following items related to [Jackson](http://wiki.fasterxml.com/JacksonHome), since that's what we're using as the JSON and XML parser in our [SIRIRestClient library](https://github.com/CUTR-at-USF/SiriRestClient/wiki):
+
+1.  HTTP connection - should we use an Android-specific HTTP connection object, or the default internal Jackson HTTP object (carried over from J2SE)?
+2.  Should we use the Jackson ObjectMapper or the ObjectReader for JSON parsing?
+3.  Should we choose XML or JSON as the response data format?
 
 * Android HttpURLConnection object - http://developer.android.com/reference/java/net/HttpURLConnection.html
 * Comparison of Android's HTTP clients - http://android-developers.blogspot.com/2011/09/androids-http-clients.html
-* or use Jackson's internal HTTP connection
 
 TODO - Android - cover disableConnectionReuseIfNecessary()
 
-TODO - include test results here
-
 This page contains the results of performance benchmarking for parsing REST-ful SIRI responses encoded in JSON and XML on Android using Jackson.
 
-## Normal Benchmarks
+### Normal Benchmarks
 
 The below sections discuss the normal performance of the SiriRestClient (using Jackson for response parsing) without any special optimizations.  This type of benchmark is used to test different configuration options such as JSON vs. XML response times, WiFi wireless link vs. cell network response times, or using the Jackson internal HTTP connection object vs. the Android HttpURLConnection object.  Benchmarks with special optimizations are discussed in the next section.
 
-### Methodology
+#### Methodology
 
 **IMPORTANT** - Before performing your own multiple benchmarks using different settings (e.g., JSON vs. XML responses), please see the "Results" and "Discussion" sections below to ensure you're not biasing against the first set of requests run after app startup due to the performance difference of warm vs. cold starts (explained below).  Step #9 below, which clears the existing process from memory to avoid back-to-back comparisons in the same app execution (i.e., warm starts), is extremely important to ensure fair test results across different configurations.
 
@@ -35,11 +38,11 @@ The below sections discuss the normal performance of the SiriRestClient (using J
 8. Open the CSV file in Excel.  You should see the times each in their own row.  Copy these values, then open the main spreadsheet you're using to track elapsed response times and click on the top cell of the column you want to paste the values in.  Then, do `Paste->Paste Special` and check the `Transpose` option, and click Ok.  This will give you a column of the response times that you can use to create a graph or do other analysis, next to columns from other tests you will run.
 9.  Before switching to test another configuration (e.g., testing JSON instead of XML) and repeating Steps #3-8, please be sure to exit the app (i.e., press the "Back" button), and go to the main phone 'Settings->Application Manager' section.  Here, there are typically at least two lists of apps/processes: "Running", and "Cached".  To ensure fair performance comparisons due to cold vs. warm start differences (discussed in the following sections), you want to remove the app from both the "Running" and "Cached" lists.  If you properly exited the app using the "Back" button, the app should already be removed from the "Running" list.  For example, to access the "Cached" list on the Samsung Galaxy S3, you need to click on the "Show cached processes" button in the header of the "Running" application list.  Then, tap on "Siri Rest Client" in the list of cached processes, and then tap on "Stop" to remove it from the cached process list.  This ensures that the next application startup will be a cold start, which is a fair comparison against the initial startup of the app after installation, the state after a device reboot, and the state after the Android system automatically removes the app from the cached processes list (e.g., when memory is running low and you're using other applications).
 
-### Results
+#### Results
 
 TODO - insert results and graphs here
 
-### Discussion
+#### Discussion
 
 Note the first execution of a request to the server (i.e., a cold start) typically takes much longer than subsequent requests.  This is because Jackson must process the response and build data structures to parse the response data on the first request, which takes a while.  After this cold start, Jackson will typically parse responses much more quickly on subsequent requests (i.e., warm starts).  The warm start status/performance can persistent even if the app is closed (i.e., press the "Back" button at the main screen) and re-opened.  Persistent warm starts are possible across application "startups" because many Android devices (Android 2.3 and higher) will actually keep the SiriRestClient app as a cached background process.  When the user "starts" the app, it is loaded from the cached process, which loads all the information needed to perform quick parsing on warm starts from the cached process.
 
@@ -51,7 +54,7 @@ Note that Android may remove the cached process from memory if the operating sys
 
 Based on these results, warm starts have a significant performance advantage over cold starts.  However, the application does not have full control over when these warm starts occur.  These observations lead us to pursue a caching mechanism of Android, lead us to pursue other optimizations to reduce cold start penalties based on caching that is under our control.  The follow section discusses experiments of these Jackson object caching optimizations.
 
-## Benchmarks - Optimization using cached Jackson objects
+### Optimization using cached Jackson objects
 
 To improve cold start performance of retrieving and parsing the SIRI responses using Jackson, we must gain further control over the caching process.  To recap, warm starts have substantially shorter elapsed response/parsing times than cold starts.  Our definition of cold and warm starts is again detailed below:
 
@@ -65,7 +68,7 @@ One method to possibly improve cold start performance is to gain further control
 
 For pseudo-warm starts in Android, we implement [cache writing](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/client/config/SiriJacksonConfig.java#L509) by serializing the Jackson objects that contain the state necessary to re-create a warm start to a private file in the application's package via the [`Context.openFileOutput()` method](http://developer.android.com/reference/android/content/Context.html) and an [`ObjectOutputStream`](http://developer.android.com/reference/java/io/ObjectOutputStream.html).  We implement [cache reading](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/client/config/SiriJacksonConfig.java#L584) by reading the file from the cache and deserialize the Jackson objects on a cold-start via the  [`Context.openFileInput()` method](http://developer.android.com/reference/android/content/Context.html) and the [`ObjectInputStream`](http://developer.android.com/reference/java/io/ObjectInputStream.html). For JSON formatting, either the Jackson [`ObjectMapper`](https://github.com/FasterXML/jackson-databind/blob/master/src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java) or [`ObjectReader`](https://github.com/FasterXML/jackson-databind/blob/master/src/main/java/com/fasterxml/jackson/databind/ObjectReader.java) is serialized and deserialized, depending on the configuration of the SIRI Rest Client via the "Settings" menu.  For XML formatting, the Jackson [`XMLMapper`](https://github.com/FasterXML/jackson-dataformat-xml/blob/master/src/main/java/com/fasterxml/jackson/dataformat/xml/XmlMapper.java) is serialized and deserialized.
 
-### Methodology
+#### Methodology
 
 **An overview of the process of testing** - 
 
@@ -101,11 +104,11 @@ For pseudo-warm starts in Android, we implement [cache writing](https://github.c
 13. The spreadsheet will automatically calculate the "Total Pseudo-Warm Start Time" (based on the "Time to read cache" + the "Elapsed Response Time (Using Cached Object)" values), as well as the difference between the "Total Pseudo-Warm Start Time" and the cold start time in both milliseconds and percent difference ((Cold-PseudoWarm)/Cold).
 14. To reset for the next round of tests, perform Step #4 (Turning off caching) and then Step #9 (clearing the cached process from memory).  Then, start the process over again by beginning at Step #3.
 
-### Results
+#### Results
 
 TODO
 
-### Discussion
+#### Discussion
 
 TODO
 
