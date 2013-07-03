@@ -1,3 +1,13 @@
+TODO - Cover Android HTTPURLConnection, ObjectMapper vs. ObjectReader, (maybe XML vs. JSON if we have data) etc.
+
+* Android HttpURLConnection object - http://developer.android.com/reference/java/net/HttpURLConnection.html
+* Comparison of Android's HTTP clients - http://android-developers.blogspot.com/2011/09/androids-http-clients.html
+* or use Jackson's internal HTTP connection
+
+TODO - Android - cover disableConnectionReuseIfNecessary()
+
+TODO - include test results here
+
 This page contains the results of performance benchmarking for parsing REST-ful SIRI responses encoded in JSON and XML on Android using Jackson.
 
 ## Normal Benchmarks
