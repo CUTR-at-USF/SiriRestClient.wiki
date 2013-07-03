@@ -328,3 +328,4 @@ We've outlined a few steps you can take to enhance the performance of parsing JS
 
 * Check out our sample [SiriRestClient Android app](https://github.com/CUTR-at-USF/SiriRestClient/wiki) (this Github project) to see an implementation of Jackson JSON and XML parsing on Android.
 * [Modifying XML libraries for Android Tutorial](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Modifying-XML-libraries-for-Android) - Discusses the challenges of using XML parsing libraries on Android and how to overcome them
+* [Optimizations and Performance Benchmarks](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Performance-Benchmarks) - We've outlined a few steps you can take to enhance the performance of parsing JSON or XML, including test results demonstrating the benefits on real devices!  These optimizations are also built into the [SiriRestClient library](https://github.com/CUTR-at-USF/SiriRestClient/wiki) so you can start using them in your own app!
