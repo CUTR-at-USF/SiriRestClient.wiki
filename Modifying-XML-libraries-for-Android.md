@@ -202,3 +202,4 @@ Put the following in your pom.xml to use them:
 
 * Check out our sample [SiriRestClient Android app](https://github.com/CUTR-at-USF/SiriRestClient/wiki) (this Github project) to see an implementation of Jackson JSON and XML parsing on Android.
 * Check out the ["Parsing JSON and XML on Android Tutorial" wiki page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Parsing-JSON-and-XML-on-Android) for precise instructions on parsing JSON and XML using Jackson on Android, including sample code and full dependency descriptions.
+* [Optimizations and Performance Benchmarks](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Performance-Benchmarks) - We've outlined a few steps you can take to enhance the performance of parsing JSON or XML, including test results demonstrating the benefits on real devices!  These optimizations are also built into the [SiriRestClient library](https://github.com/CUTR-at-USF/SiriRestClient/wiki) so you can start using them in your own app!
