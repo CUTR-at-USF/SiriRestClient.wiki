@@ -319,7 +319,7 @@ try {
 
 Performance (i.e., fast parsing of JSON or XML) is important to us, since it has a direct affect on the amount of time a user has to wait before they can see results fetched from the internet - in our case, real-time transit information.  Slower parsing also typically results in longer CPU, screen, and radio usage, which all negatively affect battery life.
 
-We've outlined a few steps you can take to enhance the performance of parsing JSON or XML on the [Performance Benchmarks page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Performance-Benchmarks), which includes test results on real devices!  These optimizations are also built into the SiriRestClient library so you can start using them in your own app!
+We've outlined a few steps you can take to enhance the performance of parsing JSON or XML on the [Performance Benchmarks page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Performance-Benchmarks), which includes test results on real devices!  These optimizations are also built into the [SiriRestClient library](https://github.com/CUTR-at-USF/SiriRestClient/wiki) so you can start using them in your own app!
 
 ## Other references
 * JAXB problems on Android - http://www.docx4java.org/blog/2012/05/jaxb-can-be-made-to-run-on-android/
