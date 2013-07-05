@@ -108,7 +108,7 @@ XML tends to be more verbose, and looks like this:
 </Siri>
 ~~~
 
-The extra characters contained in the XML response, plus the additional complexity that XML parsers must negotiate to bind an XML document to a Java object, results in substantial negative impacts on mobile device performance, including slower responses and less battery life.
+The extra characters contained in the XML response, plus the additional complexity that XML parsers must negotiate to bind an XML document to a Java object, result in substantial negative impacts on mobile device performance, including slower responses and less battery life.
 
 Our goal with the following experiments is to demonstrate the benefits of using JSON over XML, and also discuss some optimizations that can further improve the user experience of apps that fetch real-time transit data from web services such as a [SIRI REST API](http://bustime.mta.info/wiki/Developers/SIRIIntro).
 
