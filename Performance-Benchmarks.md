@@ -20,7 +20,8 @@ For more discussion of Android's HTTP clients, please see http://android-develop
 We hope to add future benchmarking results to this section evaluating which connection type is more efficient using the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki).
 
 You can perform your own benchmarks using the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki), as the settings menu allows you to pick between the two HTTP connection types:
-![HTTP Connection Type option in SiriRestClientUI app - Android vs. Jackson default](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/HTTPConnectionTypeOption.png)
+
+<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/HTTPConnectionTypeOption.png" width="313" height="167" align=center/>
 
 The code for both HTTP connection types is implemented in the [SiriRestClient library](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/client/SiriRestClient.java#L359).
 
