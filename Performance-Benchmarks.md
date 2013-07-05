@@ -141,7 +141,13 @@ The below sections discuss the performance of the SiriRestClient (using Jackson 
 
 #### Results
 
-TODO - insert results and graphs here
+TODO - Explain graphs
+
+**XML vs. JSON**
+
+![XMLvsJSON-AllRequests](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XMLvsJSON-AllRequests.png)
+
+![XMLvsJSON-Summary.png](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XMLvsJSON-Summary.png)
 
 #### Discussion
 
@@ -208,13 +214,6 @@ For pseudo-warm starts in Android, we implement [cache writing](https://github.c
 #### Results
 
 TODO - Explain graphs
-
-
-**XML vs. JSON**
-
-![XMLvsJSON-AllRequests](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XMLvsJSON-AllRequests.png)
-
-![XMLvsJSON-Summary.png](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XMLvsJSON-Summary.png)
 
 **JSON Cold vs. Pseudo-warm starts**
 
