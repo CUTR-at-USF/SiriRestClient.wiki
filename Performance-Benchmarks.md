@@ -44,7 +44,7 @@ You can perform your own benchmarks using the [SiriRestClientUI app](https://git
 
 <img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/ObjectReadervsObjectMapperOption.png" width="313" height="167" align=center/>
 
-Check out the class [`SiriJacksonConfig`](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/client/config/SiriJacksonConfig.java) included in this project to see the instantiation and configuration of the `ObjectMapper` and `ObjectReader`, and the [`SiriRestClient.makeRequest()` method](http://goo.gl/7cRGh) for how the ObjectMapper and ObjectReader and then used to actually parse the JSON response.
+Check out the class [`SiriJacksonConfig`](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/client/config/SiriJacksonConfig.java) included in this project to see the instantiation and configuration of the `ObjectMapper` and `ObjectReader`, and the [`SiriRestClient.makeRequest()` method](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/client/SiriRestClient.java#L359) for how the ObjectMapper and ObjectReader and then used to actually parse the JSON response.
 
 *Note:  For parsing XML, there is only one option: `XmlMapper`.*
 
