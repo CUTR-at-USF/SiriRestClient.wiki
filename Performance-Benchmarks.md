@@ -1,6 +1,6 @@
 <img src="https://github.com/CUTR-at-USF/SiriRestClient/wiki/SIRI_App_-_Veh_request_device.png" width="382" height="664" align=right title="SirRestClient Screenshot"/>
 
-Performance (i.e., fast parsing of JSON or XML) is important to us, since it has a direct affect on the amount of time a user has to wait before they can see results fetched from the internet - in our case, real-time transit information from a SIRI REST API. Slower parsing also typically results in longer CPU, screen, and radio usage, which all negatively affect battery life.
+Performance (i.e., fast parsing of JSON or XML) is important to us, since it has a direct affect on the amount of time a user has to wait before they can see results fetched from the internet - in our case, real-time transit information from a [SIRI REST API](http://bustime.mta.info/wiki/Developers/SIRIIntro). Slower parsing also typically results in longer CPU, screen, and radio usage, which all negatively affect battery life.
 
 We can optimize our SIRI client in many different ways.  In this article, we'll look at the following items related to [Jackson](http://wiki.fasterxml.com/JacksonHome), since that's what we're using as the JSON and XML parser in our [SIRIRestClient library](https://github.com/CUTR-at-USF/SiriRestClient/wiki):
 
@@ -50,11 +50,73 @@ Check out the class [`SiriJacksonConfig`](https://github.com/CUTR-at-USF/SiriRes
 
 ## JSON vs. XML response formats
 
+Many web services include the option of sending a response in either JSON or XML formatting.  If you're not familiar with the differences between the two formats, see a detailed discussion on the [Parsing JSON and XML on Android page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Parsing-JSON-and-XML-on-Android).
+
+In short, JSON response tend to include far fewer characters than XML response, and look like this:
+
+~~~
+{
+Siri: {
+   ServiceDelivery: {
+      ResponseTimestamp: "2012-08-21T12:06:21.485-04:00",
+      VehicleMonitoringDelivery: [
+         {
+            VehicleActivity: [
+               {
+                  MonitoredVehicleJourney: {
+                     LineRef: "MTA NYCT_S40",
+                     DirectionRef: "0",
+                     FramedVehicleJourneyRef: {
+                        DataFrameRef: "2012-08-21",
+                        DatedVehicleJourneyRef: "MTA NYCT_20120701CC_072000_S40_0031_S4090_302"
+                     },
+                     JourneyPatternRef: "MTA NYCT_S400031",
+                     PublishedLineName: "S40",
+                     OperatorRef: "MTA NYCT",
+                     OriginRef: "MTA NYCT_200001"
+                  }
+               }
+            ]
+         }
+      ]
+   }
+}
+~~~
+
+XML tends to be more verbose, and looks like this:
+~~~
+<Siri xmlns:ns2="http://www.ifopt.org.uk/acsb" xmlns:ns4="http://datex2.eu/schema/1_0/1_0" xmlns:ns3="http://www.ifopt.org.uk/ifopt" xmlns="http://www.siri.org.uk/siri">
+   <ServiceDelivery>
+      <ResponseTimestamp>2012-09-12T09:28:17.213-04:00</ResponseTimestamp>
+      <VehicleMonitoringDelivery>
+         <VehicleActivity>
+            <MonitoredVehicleJourney>
+               <LineRef>MTA NYCT_S40</LineRef>
+               <DirectionRef>0</DirectionRef>
+               <FramedVehicleJourneyRef>
+                  <DataFrameRef>2012-09-12</DataFrameRef>
+                     <DatedVehicleJourneyRef>MTA NYCT_20120902EE_054000_S40_0031_MISC_437</DatedVehicleJourneyRef>
+               </FramedVehicleJourneyRef>
+               <JourneyPatternRef>MTA NYCT_S400031</JourneyPatternRef>    
+               <PublishedLineName>S40</PublishedLineName>
+               <OperatorRef>MTA NYCT</OperatorRef>
+               <OriginRef>MTA NYCT_200001</OriginRef>
+            </MonitoredVehicleJourney>
+         </VehicleActivity>
+      </VehicleMonitoringDelivery>
+   <ServiceDelivery>
+</Siri>
+~~~
+
+The extra characters contained in the XML response, plus the additional complexity that XML parsers must negotiate to bind an XML document to a Java object, results in substantial negative impacts on mobile device performance, including slower responses and less battery life.
+
+Our goal with the following experiments is to demonstrate the benefits of using JSON over XML, and also discuss some optimizations that can further improve the user experience of apps that fetch real-time transit data from web services such as a [SIRI REST API](http://bustime.mta.info/wiki/Developers/SIRIIntro).
+
 This section contains the results of performance benchmarking for parsing REST-ful SIRI responses encoded in JSON and XML on Android using Jackson.
 
-### Normal Benchmarks
+### Performance Benchmarks
 
-The below sections discuss the normal performance of the SiriRestClient (using Jackson for response parsing) without any special optimizations.  This type of benchmark is used to test different configuration options such as JSON vs. XML response times, WiFi wireless link vs. cell network response times, or using the Jackson internal HTTP connection object vs. the Android HttpURLConnection object.  Benchmarks with special optimizations are discussed in the next section.
+The below sections discuss the performance of the SiriRestClient (using Jackson for response parsing) for JSON and XML.  Benchmarks with special optimizations to further improve the user experience are discussed in the next section.
 
 #### Methodology
 
