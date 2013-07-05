@@ -29,9 +29,18 @@ You can perform your own benchmarks using the [SiriRestClientUI app](https://git
 
 The code for both HTTP connection types is implemented in the [SiriRestClient library](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/client/SiriRestClient.java#L359).
 
-## Jackson ObjectReader vs. ObjectMapper for JSON parsing
+## Jackson `ObjectReader` vs. `ObjectMapper` for JSON parsing
 
-More info here
+There are two options for Jackson objects that can be used when parsing a JSON-formatted response:
+
+1. Use the `ObjectMapper` directly - the core class that must be instantiated before parsing JSON content in Jackson.
+2. Use the `ObjectReader` - this object is retrieved from the `ObjectMapper` after the `ObjectMapper` is instantiated, and can be used to parse JSON instead of using the `ObjectMapper` directly.
+
+According to [Jackson Best Practices](http://goo.gl/7cRGh), using the `ObjectReader` should be more efficient than the ObjectMapper, especially for Jackson versions 2.1 and later. Therefore, The ObjectMapper configuration is included only for benchmarking purposes.
+
+Check out the class [`SiriJacksonConfig`](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/client/config/SiriJacksonConfig.java) included in this project to see the instantiation and configuration of the `ObjectMapper` and `ObjectReader`, and the [`SiriRestClient.makeRequest()` method](http://goo.gl/7cRGh) for how the ObjectMapper and ObjectReader and then used to actually parse the JSON response.
+
+Note:  For parsing XML, there is only one option: `XmlMapper`.
 
 ## JSON vs. XML response formats
 
