@@ -112,7 +112,9 @@ The extra characters contained in the XML response, plus the additional complexi
 
 Our goal with the following experiments is to demonstrate the benefits of using JSON over XML, and also discuss some optimizations that can further improve the user experience of apps that fetch real-time transit data from web services such as a [SIRI REST API](http://bustime.mta.info/wiki/Developers/SIRIIntro).
 
-This section contains the results of performance benchmarking for parsing REST-ful SIRI responses encoded in JSON and XML on Android using Jackson.
+*Note:  You can perform your own benchmarks using the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki), as the settings menu allows you to pick between the `ObjectMapper` or `ObjectReader` classes:*
+
+<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/JSONvsXMLOption.png" width="313" height="167" align=center/>
 
 ### Performance Benchmarks
 
