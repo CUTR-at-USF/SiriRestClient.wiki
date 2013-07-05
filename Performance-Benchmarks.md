@@ -1,3 +1,5 @@
+<img src="https://github.com/CUTR-at-USF/SiriRestClient/wiki/SIRI_App_-_Veh_request_device.png" width="382" height="664" align=right title="SirRestClient Screenshot"/>
+
 Performance (i.e., fast parsing of JSON or XML) is important to us, since it has a direct affect on the amount of time a user has to wait before they can see results fetched from the internet - in our case, real-time transit information from a SIRI REST API. Slower parsing also typically results in longer CPU, screen, and radio usage, which all negatively affect battery life.
 
 We can optimize our SIRI client in many different ways.  In this article, we'll look at the following items related to [Jackson](http://wiki.fasterxml.com/JacksonHome), since that's what we're using as the JSON and XML parser in our [SIRIRestClient library](https://github.com/CUTR-at-USF/SiriRestClient/wiki):
@@ -5,6 +7,8 @@ We can optimize our SIRI client in many different ways.  In this article, we'll 
 1.  HTTP connection - should we use an Android-specific HTTP connection object, or the default internal Jackson HTTP object (carried over from J2SE)?
 2.  Should we use the Jackson ObjectMapper or the ObjectReader for JSON parsing?
 3.  Should we choose XML or JSON as the response data format?
+
+Note: You can perform your own benchmarks using the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki)!
 
 ## HTTP Connection Type
 
