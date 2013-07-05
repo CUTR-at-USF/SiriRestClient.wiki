@@ -6,12 +6,24 @@ We can optimize our SIRI client in many different ways.  In this article, we'll 
 2.  Should we use the Jackson ObjectMapper or the ObjectReader for JSON parsing?
 3.  Should we choose XML or JSON as the response data format?
 
-* Android HttpURLConnection object - http://developer.android.com/reference/java/net/HttpURLConnection.html
-* Comparison of Android's HTTP clients - http://android-developers.blogspot.com/2011/09/androids-http-clients.html
+## HTTP Connection Type
 
-TODO - Android - cover disableConnectionReuseIfNecessary()
+We have two basic options for HTTP connections when using Jackson:
 
-This page contains the results of performance benchmarking for parsing REST-ful SIRI responses encoded in JSON and XML on Android using Jackson.
+1. Android [HttpURLConnection](http://developer.android.com/reference/java/net/HttpURLConnection.html) - Instantiate our own HTTP connection via Android's HttpURLConnection, and pass the InputStream from that connection into the Jackson object.
+2. Use embedded Jackson HTTP connection - Simply pass the URL into the Jackson object (e.g., ObjectMapper, ObjectReader, or XmlMapper) and Jackson handles establishing an HTTP connection and retrieving the data.
+
+[An article on the Android Developer Blog article](http://android-developers.blogspot.com/2011/09/androids-http-clients.html) states that [HttpURLConnection](http://developer.android.com/reference/java/net/HttpURLConnection.html) should be the most efficient  connection type on Android.  According to [Jackson Best Practices](http://goo.gl/7cRGh), we should just pass in the URL and let Jackson handle the connection.  As of v2.1, Jackson seems to just use the [default FileInputStream connection](http://goo.gl/zm7Hs) from the normal Java platform, so it would seem that the Android HttpURLConnection would be more efficient.  
+
+For more discussion of Android's HTTP clients, please see http://android-developers.blogspot.com/2011/09/androids-http-clients.html
+
+## Jackson ObjectReader vs. ObjectMapper for JSON parsing
+
+More info here
+
+## JSON vs. XML response formats
+
+This section contains the results of performance benchmarking for parsing REST-ful SIRI responses encoded in JSON and XML on Android using Jackson.
 
 ### Normal Benchmarks
 
