@@ -13,9 +13,11 @@ We have two basic options for HTTP connections when using Jackson:
 1. Android [HttpURLConnection](http://developer.android.com/reference/java/net/HttpURLConnection.html) - Instantiate our own HTTP connection via Android's HttpURLConnection, and pass the InputStream from that connection into the Jackson object.
 2. Use embedded Jackson HTTP connection - Simply pass the URL into the Jackson object (e.g., ObjectMapper, ObjectReader, or XmlMapper) and Jackson handles establishing an HTTP connection and retrieving the data.
 
-[An article on the Android Developer Blog article](http://android-developers.blogspot.com/2011/09/androids-http-clients.html) states that [HttpURLConnection](http://developer.android.com/reference/java/net/HttpURLConnection.html) should be the most efficient  connection type on Android.  According to [Jackson Best Practices](http://goo.gl/7cRGh), we should just pass in the URL and let Jackson handle the connection.  As of v2.1, Jackson seems to just use the [default FileInputStream connection](http://goo.gl/zm7Hs) from the normal Java platform, so it would seem that the Android HttpURLConnection would be more efficient.  
+[An article on the Android Developer Blog article](http://android-developers.blogspot.com/2011/09/androids-http-clients.html) states that [HttpURLConnection](http://developer.android.com/reference/java/net/HttpURLConnection.html) should be the most efficient  connection type on Android.  According to [Jackson Best Practices](http://goo.gl/7cRGh), we should just pass in the URL and let Jackson handle the connection.  But, we should keep in mind that these are suggestions targeted at desktop and server developers, and not mobile developers.  As of v2.1, Jackson seems to just use the [default FileInputStream connection](http://goo.gl/zm7Hs) from the normal Java platform.  Given that Android is a specialized platform, it seems that the Android HttpURLConnection would be more efficient and would override any existing Jackson best practices that aren't targeted directly at the mobile platform.
 
 For more discussion of Android's HTTP clients, please see http://android-developers.blogspot.com/2011/09/androids-http-clients.html
+
+We hope to add future benchmarking results to this section evaluating which connection type is more efficient using the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki).
 
 ## Jackson ObjectReader vs. ObjectMapper for JSON parsing
 
