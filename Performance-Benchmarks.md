@@ -143,8 +143,6 @@ The below sections discuss the performance of the SiriRestClient (using Jackson 
 
 #### Results
 
-TODO - Explain graphs
-
 **XML vs. JSON**
 
 ![XMLvsJSON-AllRequests](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XMLvsJSON-AllRequests.png)
@@ -214,8 +212,6 @@ For pseudo-warm starts in Android, we implement [cache writing](https://github.c
 14. To reset for the next round of tests, perform Step #4 (Turning off caching) and then Step #9 (clearing the cached process from memory).  Then, start the process over again by beginning at Step #3.
 
 #### Results
-
-TODO - Explain graphs
 
 **JSON Cold vs. Pseudo-warm starts**
 
