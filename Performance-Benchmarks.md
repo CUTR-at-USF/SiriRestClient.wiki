@@ -147,16 +147,23 @@ We used the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClient
 
 **XML vs. JSON**
 
-The elapsed time from request to parsed response for 50 sequential requests is shown in **Figure 1**.  There is a substantial difference between the "cold start" times for both JSON and XML (i.e., the first request) due to the initialization and data binding process internal to Jackson.  The time for the XML cold start response is almost 18 seconds, over 4 times as long as the time for the JSON cold start response (a little over 4 seconds).
+The elapsed time from request to parsed response for 50 sequential requests is shown in **Figure 1**.  
 
 <img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XMLvsJSON-AllRequests.png" width="976" height="434" align=center title="XML vs. JSON - Summary of All Requests"/>
 **Figure 1 - XML vs. JSON Parsing - Elapsed Time from Request to Parsed Response for 50 Requests**
 
+There is a substantial difference between the "cold start" times for both JSON and XML (i.e., the first request).  The time for the XML cold start response is almost 18 seconds, over 4 times as long as the time for the JSON cold start response (a little over 4 seconds).  After the cold start, the differences between the response times for JSON and XML are much smaller.  **Figure 2** shows the summary statistics for XML and JSON parsing time for this test.
+
 ![XMLvsJSON-Summary.png](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XMLvsJSON-Summary.png)
+**Figure 2 - XML vs. JSON Parsing - Summary Statistics for the Elapsed Time of 50 Requests**
+
+The cold start (i.e., the "Max" column) is the most obvious difference in **Figure 2**.  JSON edges out XML in average response time of 401ms, vs. the XML average response time of 6.25ms.  95th percentile of elapsed times is closer, with JSON having a 95th percentile of 501ms and XML having a 95th percentile of 626ms.  The bump in standard deviation for XML response time reflects the initial large cold start value that is substantially larger than the following warm starts.
 
 #### Discussion
 
-Note the first execution of a request to the server (i.e., a cold start) typically takes much longer than subsequent requests.  This is because Jackson must process the response and build data structures to parse the response data on the first request, which takes a while.  After this cold start, Jackson will typically parse responses much more quickly on subsequent requests (i.e., warm starts).  The warm start status/performance can persistent even if the app is closed (i.e., press the "Back" button at the main screen) and re-opened.  Persistent warm starts are possible across application "startups" because modern Android devices will actually keep the SiriRestClient app as a cached background process.  When the user "starts" the app, it is loaded from the cached process, which loads all the information needed to perform quick parsing on warm starts from the cached process.
+As mentioned above, the first execution of a request to the server (i.e., a cold start) typically takes much longer than subsequent requests (i.e., warm starts).  Here, JSON sees a clear benefit over XML.  This is because Jackson must process the response and build data structures to parse the response data on the first request, and this process is more complex for XML than for JSON.  After this cold start, Jackson will typically parse responses much more quickly on subsequent requests (i.e., warm starts) as these data structures for both JSON and XML don't need to be rebuilt.  
+
+The warm start status/performance can persistent even if the app is closed (i.e., the "Back" button is pressed) and re-opened.  Persistent warm starts are possible across application "startups" because Android devices will typically keep apps as a cached background process to enhance future startup performance until the system is pressured for additional memory.  In this case, when the user "starts" the app, it is loaded from the cached process, which loads all the Jackson data structures needed to perform quick parsing on warm starts from the cached process.
 
 Therefore, when comparing different app configurations (e.g., XML parsing time vs. JSON), its important to note that the first execution of the app (i.e., when the app is truly starting up for the first time without being restored from a cached process) will also show significantly worse performance than subsequent warm starts.
 
@@ -164,7 +171,7 @@ As a result, its **VERY** important to make sure when response time benchmarking
 
 Note that Android may remove the cached process from memory if the operating system/framework is running low on memory or if the device is rebooted.  At this time, the app will revert to the cold start status and the first request that is executed once the app is started will again take much longer than subsequent warm starts.  As a result, when an app first starts up and the user requests the first set of transit data, there may be a significant delay in retrieving transit data.
 
-Based on these results, warm starts have a significant performance advantage over cold starts.  However, the application does not have full control over when these warm starts occur.  These observations lead us to pursue a caching mechanism of Android, lead us to pursue other optimizations to reduce cold start penalties based on caching that is under our control.  The follow section discusses experiments of these Jackson object caching optimizations.
+In summary, warm starts have a significant performance advantage over cold starts.  However, the application does not have full control over when these warm starts occur.  These observations lead us to pursue a caching mechanism for Jackson objects on Android in an attempt to reduce the cold start penalty for response times.  The follow section discusses experiments of these Jackson object caching optimizations.
 
 ### Optimization using cached Jackson objects
 
