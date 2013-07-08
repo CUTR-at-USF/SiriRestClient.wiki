@@ -118,13 +118,15 @@ Our goal with the following experiments is to demonstrate the benefits of using 
 
 ### Performance Benchmarks
 
-The below sections discuss the performance of the SiriRestClient (using Jackson for response parsing) for JSON and XML.  Special optimizations to further improve the user experience are discussed in the next section.
+The below section discuss the performance of the SiriRestClient (using [Jackson](http://jackson.codehaus.org/) for response parsing) for JSON and XML.  Special optimizations to further improve the user experience are discussed in the next section.
 
 #### Methodology
 
-**IMPORTANT** - Before performing your own multiple benchmarks using different settings (e.g., JSON vs. XML responses), please see the "Results" and "Discussion" sections below to ensure you're not biasing against the first set of requests run after app startup due to the performance difference of warm vs. cold starts (explained below).  Step #9 below, which clears the existing process from memory to avoid back-to-back comparisons in the same app execution (i.e., warm starts), is extremely important to ensure fair test results across different configurations.
+We used the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki) to perform benchmarks of JSON vs. XML parsing using the SiriRestClient library on a Samsung Galaxy S3 32GB USA Sprint CDMA with Android 4.1.1, 1.5 GHz dual core processor, 2GB RAM (Power saving mode off).  [Jackson](http://jackson.codehaus.org/) 2.1.2 with Aalto 0.9.8 was used.  The Jackson Internal HTTP connection was used, as well as the `ObjectReader` for JSON parsing.  These tests were performed on the [USF](http://www.usf.edu/) WiFi network, which is very fast - results from [SpeedTest.NET Android app](https://play.google.com/store/apps/details?id=org.zwanoo.android.speedtest) at time of test were 51353 kbps down, 49554 kbps up, and ping of 16 ms.  The 50 requests were performed back-to-back, without any time between requests.  We added a time measurement feature to the SiriRestClientUI app and SiriRestClient library, which automatically captures how long a request took, from when the request was issued to when a `Siri` object became available from Jackson.
 
-**The detailed steps performed normal benchmarks are listed below:**
+**The detailed steps we used to perform the benchmarks are listed below:**
+
+**IMPORTANT** - Note that Step #9 below, which clears the existing process from memory to avoid back-to-back comparisons in the same app execution (i.e., warm starts), is extremely important to ensure fair test results across different configurations.
 
 1. Install the SiriRestClientUI from the APK (i.e., not installed via Eclipse deploy process).  No obfuscation is used in the current app version.
 2. Connect your device to computer with Android DDMS running so you can view Logcat output.
@@ -145,7 +147,10 @@ The below sections discuss the performance of the SiriRestClient (using Jackson 
 
 **XML vs. JSON**
 
+The elapsed time from request to parsed response for 50 sequential requests is shown in **Figure 1**.  There is a substantial difference between the "cold start" times for both JSON and XML (i.e., the first request) due to the initialization and data binding process internal to Jackson.  The time for the XML cold start response is almost 18 seconds, over 4 times as long as the time for the JSON cold start response (a little over 4 seconds).
+
 <img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XMLvsJSON-AllRequests.png" width="976" height="434" align=center title="XML vs. JSON - Summary of All Requests"/>
+**Figure 1 - XML vs. JSON Parsing - Elapsed Time from Request to Parsed Response for 50 Requests**
 
 ![XMLvsJSON-Summary.png](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XMLvsJSON-Summary.png)
 
