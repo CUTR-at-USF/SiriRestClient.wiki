@@ -8,7 +8,7 @@ We can optimize our SIRI client in many different ways.  In this article, we'll 
 2.  Should we use the Jackson ObjectMapper or the ObjectReader for JSON parsing?
 3.  Should we choose XML or JSON as the response data format?
 
-**Note: You can perform your own benchmarks using the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki)!**
+*Note: You can perform your own benchmarks using the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki)!*
 
 ## HTTP Connection Type
 
