@@ -112,13 +112,13 @@ The extra characters contained in the XML response, plus the additional complexi
 
 Our goal with the following experiments is to demonstrate the benefits of using JSON over XML, and also discuss some optimizations that can further improve the user experience of apps that fetch real-time transit data from web services such as a [SIRI REST API](http://bustime.mta.info/wiki/Developers/SIRIIntro).
 
-*Note:  You can perform your own benchmarks using the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki), as the settings menu allows you to pick between the `ObjectMapper` or `ObjectReader` classes:*
+*Note:  You can perform your own benchmarks using the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki), as the settings menu allows you to pick between JSON or XML responses:*
 
 <img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/JSONvsXMLOption.png" width="313" height="167" align=center/>
 
 ### Performance Benchmarks
 
-The below sections discuss the performance of the SiriRestClient (using Jackson for response parsing) for JSON and XML.  Benchmarks with special optimizations to further improve the user experience are discussed in the next section.
+The below sections discuss the performance of the SiriRestClient (using Jackson for response parsing) for JSON and XML.  Special optimizations to further improve the user experience are discussed in the next section.
 
 #### Methodology
 
@@ -145,7 +145,7 @@ The below sections discuss the performance of the SiriRestClient (using Jackson 
 
 **XML vs. JSON**
 
-![XMLvsJSON-AllRequests](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XMLvsJSON-AllRequests.png)
+<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XMLvsJSON-AllRequests.png" width="976" height="434" align=center title="XML vs. JSON - Summary of All Requests"/>
 
 ![XMLvsJSON-Summary.png](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XMLvsJSON-Summary.png)
 
