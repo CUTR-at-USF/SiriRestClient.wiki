@@ -169,7 +169,7 @@ As mentioned above, the first execution of a request to the server (i.e., a cold
 
 On Android, the warm start state can persistent even if the app is closed by the user (i.e., the "Back" button is pressed) and re-opened.  Android devices will typically keep recently closed apps in memory as a cached background process to enhance future startup performance.  In this case, when the user "starts" the app, it is actually loading the application from the cached process in memory, which loads all the Jackson data structures needed to perform quick parsing on warm starts without needing to re-initialize them from a cold start state.  As a result, when comparing different app configurations (e.g., XML parsing time vs. JSON), its important to note that the first execution of the app (i.e., when the app is truly starting up for the first time without being restored from a cached process) will typically show significantly worse performance than subsequent warm starts.
 
-While the warm start state provides a significant advantage in response time performance, it unfortunately cannot be reliable upon for consistent performance increases after an app is started on the device.  Android may remove a cached process from memory if the operating system/framework is running low on memory.  Given the multitasking that typically occurs on most cell phones, especially in a scenario where the user is waiting for a bus to arrive, performing tasks such as checking email, internet browsing, or using social networking apps may result in the real-time transit app being removed from the app cache.  At this point, the app will revert to the cold start state and the there may be a significant delay in retrieving transit data.
+While the warm start state provides a significant advantage in response time performance, it unfortunately cannot be reliable upon for consistent performance increases after an app is started on the device.  Android may remove a cached process from memory if the operating system/framework is running low on memory.  Given the multitasking that typically occurs on most cell phones, especially in a scenario where the user is waiting for a bus to arrive, performing tasks such as checking email, internet browsing, or using social networking apps may result in the real-time transit app being removed from the app cache.  At this point, the app will revert to the cold start state and the there may be a significant delay in retrieving transit data.  The size of the SiriRestClientUI cached process was observed to typically be between 24-31MB, which is large for a frequently used app.  For comparison, on a Samsung Galaxy S3 following apps had the following cached sizes - Calendar app = 7.2MB, Clock = 16MB, Google+ = 17MB, Maps = 13MB.  Since the largest non-system processes are typically the first targets for process cache eviction, it is likely that this app would frequently be restored to a cold start state.
 
 The above observations lead us to pursue a manual caching strategy for Jackson objects on Android in an attempt to consistently reduce the cold start penalty for response times.  The follow section discusses the results of these Jackson object manual caching optimizations.
 
@@ -188,6 +188,7 @@ One method to possibly improve cold start performance is to gain further control
 **Figure 3** shows the stages of application execution for A) Cold Starts, B) warm starts, and C) Pseudo-Warm Starts.
 
 ![JacksonObjectCachingDiagram](https://docs.google.com/drawings/d/1hH03XFEAiSXiGL8seNov7ydmq6toLegfiZ3D6mZxhu0/pub?w=960&h=720)
+
 **Figure 3 - The Stages of Cold, Warm, and Pseudo-warm Starts**
 
 The red-shaded blocks (i.e., the first block in A) and C)) indicate the overhead required to initialize Jackson (note that warm starts do not have this overhead).  In C), we replace the normal Jackson initialization process with reading the cached Jackson objects that were initialized in a previous application execution and then written to a persistent cache - this is the Pseudo-Warm Start.
@@ -198,9 +199,9 @@ A final note on **Figure 3** - With C) Pseudo-Warm Starts, we can actually start
 
 **Android cache implementation details** - We implement [cache writing](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/client/config/SiriJacksonConfig.java#L509) in Android by serializing the Jackson objects that contain the state necessary to re-create a warm start to a private file in the application's package via the [`Context.openFileOutput()` method](http://developer.android.com/reference/android/content/Context.html) and an [`ObjectOutputStream`](http://developer.android.com/reference/java/io/ObjectOutputStream.html).  We implement [cache reading](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/client/config/SiriJacksonConfig.java#L584) by reading the file from the cache and deserialize the Jackson objects on a cold-start via the  [`Context.openFileInput()` method](http://developer.android.com/reference/android/content/Context.html) and the [`ObjectInputStream`](http://developer.android.com/reference/java/io/ObjectInputStream.html). For JSON formatting, either the Jackson [`ObjectMapper`](https://github.com/FasterXML/jackson-databind/blob/master/src/main/java/com/fasterxml/jackson/databind/ObjectMapper.java) or [`ObjectReader`](https://github.com/FasterXML/jackson-databind/blob/master/src/main/java/com/fasterxml/jackson/databind/ObjectReader.java) is serialized and deserialized, depending on the configuration of the SIRI Rest Client via the "Settings" menu.  For XML formatting, the Jackson [`XMLMapper`](https://github.com/FasterXML/jackson-dataformat-xml/blob/master/src/main/java/com/fasterxml/jackson/dataformat/xml/XmlMapper.java) is serialized and deserialized.
 
-
-
 #### Methodology
+
+We again used the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki) to perform benchmarks of JSON vs. XML parsing using the SiriRestClient library on a Samsung Galaxy S3 (32GB USA Sprint CDMA) with Android 4.1.1, 1.5 GHz dual core processor, 2GB RAM (Power saving mode off).  [Jackson](http://jackson.codehaus.org/) 2.1.2 with Aalto 0.9.8 was used.  The Jackson Internal HTTP connection was used, as well as the `ObjectReader` for JSON parsing.  These tests were performed on the [USF](http://www.usf.edu/) WiFi network.  Results from [SpeedTest.NET Android app](https://play.google.com/store/apps/details?id=org.zwanoo.android.speedtest) at time of test were 52176 kbps down, 78721 kbps up, and ping of 15 ms.  30 requests were performed back-to-back, without any time between requests.
 
 **An overview of the process of testing** - 
 
@@ -238,9 +239,13 @@ A final note on **Figure 3** - With C) Pseudo-Warm Starts, we can actually start
 
 #### Results
 
-**JSON Cold vs. Pseudo-warm starts**
+**JSON - Cold vs. Pseudo-warm starts**
+
+We will first look at the performance of cold vs. pseudo-warm starts when using JSON to format the server response.  **
 
 ![JSON-ColdvsPseudoWarm-AllRequests](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-AllRequests.png)
+
+**Figure 4 - Cold vs. Pseudo-Warm Start performance for JSON responses for 30 requests**
 
 ![JSON-ColdvsPseudoWarm-Summary](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-Summary.png)
 
@@ -248,7 +253,7 @@ A final note on **Figure 3** - With C) Pseudo-Warm Starts, we can actually start
 
 ![JSON-ColdvsPseudoWarm-PerformanceDiff](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-PerformanceDiff.png)
 
-**XML Cold vs. Pseudo-warm starts**
+**XML - Cold vs. Pseudo-warm starts**
 
 ![XML-ColdvsPseudoWarm-AllRequests](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-AllRequests.png)
 
