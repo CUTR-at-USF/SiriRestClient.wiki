@@ -251,7 +251,7 @@ First, we will look at the performance of cold vs. pseudo-warm starts when using
 
 ***Figure 5 - Cold vs. Pseudo-Warm Start performance for XML responses - Summary ***
 
-Because of the large cold start penalties, we are able to substantially improve the performance of XML parsing via pseudo-warm starts and caching.  Cold starts had an average elapsed time of 17.7 seconds, and warm starts had an average of only 9.7 seconds, an **8 second** improvement.  Overall, pseudo-warm starts thereby yield an average of a 44% performance increase over cold starts, a dramatic improvement.  This improvement indicates that the time required to read a cached Jackson object from mobile device persistent memory is far less than the time required to newly instantiate that same object.
+Because of the large cold start penalties, we are able to substantially improve the performance of XML parsing via pseudo-warm starts and caching.  Cold starts had an average elapsed time of 17.7 seconds, and warm starts had an average of only 9.7 seconds, an **8 second** improvement.  Overall, pseudo-warm starts thereby yield an average of a 44% performance increase over cold starts, a dramatic improvement.
 
 **JSON - Cold vs. Pseudo-warm starts**
 
@@ -265,13 +265,19 @@ Next, we will look at the performance of cold vs. pseudo-warm starts when using 
 
 ***Figure 8 - Cold vs. Pseudo-Warm Start performance for JSON responses - Summary Results***
 
-Pseudo-warm starts perform slightly better than cold starts, with an average elapsed time of 3785ms vs. the cold start average of 3963ms - a difference of 178ms on average, which may still be noticeable to the user.
+Pseudo-warm starts perform slightly better than cold starts, with an average elapsed time of 3,785ms vs. the cold start average of 3,963ms - a difference of 178ms on average, which may still be noticeable to the user, but is not nearly as dramatic as the improvement of the XML pseudo-warm start.  
 
-![JSON-ColdvsPseudoWarm-PerformanceDiff](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-PerformanceDiff.png)
+Overall, for JSON the pseudo-warm start amounted to an average 3.96% performance increase over the cold start.
 
 #### Discussion
 
-TODO
+The dramatic improvement in XML parsing performance using pseudo-warm starts indicates that the time required to read a cached Jackson object from mobile device persistent memory is far less than the time required to newly instantiate that same object.  Therefore, a huge 44% performance increase on average can be produced by using pseudo-warm starts.
+
+JSON pseudo-warm start performance improvements (3.96% on average), however, are not nearly as impressive as their XML counterparts.  This difference is partially due to the fact that XML cold starts are significantly larger than JSON cold starts to begin with (by a factor of 4), which gives the XML pseudo-warm start a much greater margin of potential improvement.
+
+After reviewing these results, one may think that a pseudo-warm start implementation for JSON parsing isn't worth the effort.  However, we haven't yet discussed a significant advantage of pseudo-warm starts over cold starts - the potential to hide part of the delay from the user by beginning the cache read when the app is first started.
+
+![JacksonObjectCachingDiagram-WithUserInteractions](https://docs.google.com/drawings/d/1zabySmn7ThE2XWAE-UIH7Wk8GTJ9W2RY-MQei4DXCms/pub?w=470&h=325)
 
 ![JSON-ColdvsPseudoWarm-NoCacheRead-Summary](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-NoCacheRead-Summary.png)
 
@@ -280,7 +286,9 @@ TODO
 
 ## Conclusions
 
-TODO FINISH  - JSON is much faster on colds starts than XML, also average performance with warm starts is better.  Creating pseudo-warm starts by caching Jackson objects typically results in faster responses than cold starts, even when including full cache read time.  Even when pseudo-warm starts are slower than cold starts (when including both cache read time and elapsed response time), the user experience can be improved since often the cache read times can be hidden from the user via multithreading by performing the cache read on application startup in parallel with user interactions with the application.  Therefore, by the time the user requests information on arrival times, the cache read is complete and the user only experiences the pseudo-warm start elapsed response time delay, which is much faster than the cold-start response time delay.
+TODO - polish this up
+
+In general, JSON is a preferred data transfer format over XML on mobile devices.  Average performance with warm starts is better.  Creating pseudo-warm starts by caching Jackson objects typically results in faster responses than cold starts, even when including full cache read time.  Even when pseudo-warm starts are slower than cold starts (when including both cache read time and elapsed response time), the user experience can be improved since often the cache read times can be hidden from the user via multithreading by performing the cache read on application startup in parallel with user interactions with the application.  Therefore, by the time the user requests information on arrival times, the cache read is complete and the user only experiences the pseudo-warm start elapsed response time delay, which is much faster than the cold-start response time delay.
 
 ## Acknowledgements
 
