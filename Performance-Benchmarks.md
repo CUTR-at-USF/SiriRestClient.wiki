@@ -245,15 +245,17 @@ First, we will look at the performance of cold vs. pseudo-warm starts when using
 
 <img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-AllRequests.png" width="913" height="589" align=center title="Cold vs. Pseudo-Warm Start performance for XML responses from 30 requests"/>
 
-***Figure 4 - Cold vs. Pseudo-Warm Start performance for JSON responses from 30 requests***
+***Figure 4 - Cold vs. Pseudo-Warm Start performance for XML responses from 30 requests***
 
-![XML-ColdvsPseudoWarm-Summary](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-Summary.png)
+<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-Summary.png" width="913" height="589" align=center title="Cold vs. Pseudo-Warm Start performance for XML - Summary"/>
 
-![XML-ColdvsPseudoWarm-PerformanceDiff](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-PerformanceDiff.png)
+***Figure 5 - Cold vs. Pseudo-Warm Start performance for XML responses - Summary ***
+
+Because of the large cold start penalties, we are able to substantially improve the performance of XML parsing via pseudo-warm starts and caching.  Cold starts had an average elapsed time of 17.7 seconds, and warm starts had an average of only 9.7 seconds, an **8 second** improvement.  Overall, pseudo-warm starts thereby yield an average of a 44% performance increase over cold starts, a dramatic improvement.  This improvement indicates that the time required to read a cached Jackson object from mobile device persistent memory is far less than the time required to newly instantiate that same object.
 
 **JSON - Cold vs. Pseudo-warm starts**
 
-Now we will look at the performance of cold vs. pseudo-warm starts when using JSON to format the server response.  **Figure 7** shows the elapsed time of 30 cold and pseudo-warm start tests, and **Figure 8** shows the summary of the results from these tests.
+Next, we will look at the performance of cold vs. pseudo-warm starts when using JSON to format the server response.  **Figure 7** shows the elapsed time of 30 cold and pseudo-warm start tests, and **Figure 8** shows the summary of the results from these tests.
 
 <img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-AllRequests.png" width="779" height="562" align=center title="Cold vs. Pseudo-Warm Start performance for JSON responses from 30 requests"/>
 
