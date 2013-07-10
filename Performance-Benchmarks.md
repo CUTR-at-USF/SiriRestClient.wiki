@@ -201,7 +201,7 @@ A final note on **Figure 3** - With C) Pseudo-Warm Starts, we can actually start
 
 #### Methodology
 
-We again used the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki) to perform benchmarks of JSON vs. XML parsing using the SiriRestClient library on a Samsung Galaxy S3 (32GB USA Sprint CDMA) with Android 4.1.1, 1.5 GHz dual core processor, 2GB RAM (Power saving mode off).  [Jackson](http://jackson.codehaus.org/) 2.1.2 with Aalto 0.9.8 was used.  The Jackson Internal HTTP connection was used, as well as the `ObjectReader` for JSON parsing.  These tests were performed on the [USF](http://www.usf.edu/) WiFi network.  Results from [SpeedTest.NET Android app](https://play.google.com/store/apps/details?id=org.zwanoo.android.speedtest) at time of test were 52176 kbps down, 78721 kbps up, and ping of 15 ms.  30 requests were performed back-to-back, without any time between requests.
+We again used the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki) to perform benchmarks of JSON vs. XML parsing using the SiriRestClient library on a Samsung Galaxy S3 (32GB USA Sprint CDMA) with Android 4.1.1, 1.5 GHz dual core processor, 2GB RAM (Power saving mode off).  [Jackson](http://jackson.codehaus.org/) 2.1.2 with Aalto 0.9.8 was used.  The Jackson Internal HTTP connection was used, as well as the `ObjectReader` for JSON parsing.  These tests were performed on the [USF](http://www.usf.edu/) WiFi network.  Results from [SpeedTest.NET Android app](https://play.google.com/store/apps/details?id=org.zwanoo.android.speedtest) at time of test were 52176 kbps down, 78721 kbps up, and ping of 15 ms.  30 requests were performed, taking steps outlined in the methodology below to reset to a cold start state between each cold start test, and to the pseudo-warm start state for the pseudo warm start tests..
 
 **An overview of the process of testing** - 
 
@@ -241,13 +241,13 @@ We again used the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRest
 
 **JSON - Cold vs. Pseudo-warm starts**
 
-We will first look at the performance of cold vs. pseudo-warm starts when using JSON to format the server response.
+We will first look at the performance of cold vs. pseudo-warm starts when using JSON to format the server response.  **Figure 4** shows the elapsed time of 30 cold and pseudo-warm start tests.
 
 ![JSON-ColdvsPseudoWarm-AllRequests](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-AllRequests.png)
 
 ***Figure 4 - Cold vs. Pseudo-Warm Start performance for JSON responses from 30 requests***
 
-![JSON-ColdvsPseudoWarm-Summary](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-Summary.png)
+<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-Summary.png)" width="813" height="443" align=center title="Cold vs. Pseudo-Warm Start performance for JSON responses from 30 requests"/>
 
 ![JSON-ColdvsPseudoWarm-NoCacheRead-Summary](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-NoCacheRead-Summary.png)
 
