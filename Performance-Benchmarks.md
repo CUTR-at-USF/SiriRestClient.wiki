@@ -247,7 +247,7 @@ We will first look at the performance of cold vs. pseudo-warm starts when using 
 
 ***Figure 4 - Cold vs. Pseudo-Warm Start performance for JSON responses from 30 requests***
 
-<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-Summary.png)" width="813" height="443" align=center title="Cold vs. Pseudo-Warm Start performance for JSON responses from 30 requests"/>
+![JSON-ColdvsPseudoWarm-Summary](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-Summary.png)
 
 ![JSON-ColdvsPseudoWarm-NoCacheRead-Summary](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-NoCacheRead-Summary.png)
 
