@@ -243,11 +243,11 @@ We again used the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRest
 
 First, we will look at the performance of cold vs. pseudo-warm starts when using XML to format the server response.  **Figure 4** shows the elapsed time of 30 cold and pseudo-warm start tests, and **Figure 5** shows the summary of the results from these tests.
 
-<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-AllRequests.png" width="913" height="589" align=center title="Cold vs. Pseudo-Warm Start performance for XML responses from 30 requests"/>
+<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-AllRequests.png" width="761" height="491" align=center title="Cold vs. Pseudo-Warm Start performance for XML responses from 30 requests"/>
 
 ***Figure 4 - Cold vs. Pseudo-Warm Start performance for XML responses from 30 requests***
 
-<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-Summary.png" width="913" height="589" align=center title="Cold vs. Pseudo-Warm Start performance for XML - Summary"/>
+<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-Summary.png" width="661" height="550" align=center title="Cold vs. Pseudo-Warm Start performance for XML - Summary"/>
 
 ***Figure 5 - Cold vs. Pseudo-Warm Start performance for XML responses - Summary ***
 
