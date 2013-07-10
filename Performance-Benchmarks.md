@@ -189,7 +189,7 @@ One method to possibly improve cold start performance is to gain further control
 
 ![JacksonObjectCachingDiagram](https://docs.google.com/drawings/d/1hH03XFEAiSXiGL8seNov7ydmq6toLegfiZ3D6mZxhu0/pub?w=960&h=720)
 
-***Figure 3 - The Stages of Cold, Warm, and Pseudo-warm Starts***
+***Figure 3 - The Stages of App Execution for Cold, Warm, and Pseudo-warm Starts***
 
 The red-shaded blocks (i.e., the first block in A) and C)) indicate the overhead required to initialize Jackson (note that warm starts do not have this overhead).  In C), we replace the normal Jackson initialization process with reading the cached Jackson objects that were initialized in a previous application execution and then written to a persistent cache - this is the Pseudo-Warm Start.
 
