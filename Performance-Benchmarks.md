@@ -151,7 +151,7 @@ The elapsed time from request to parsed response for 50 sequential requests is s
 
 <img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XMLvsJSON-AllRequests.png" width="976" height="434" align=center title="XML vs. JSON - All Requests"/>
 
-**Figure 1 - XML vs. JSON Parsing - Elapsed Time from Request to Parsed Response for 50 Requests**
+***Figure 1 - XML vs. JSON Parsing - Elapsed Time from Request to Parsed Response for 50 Requests***
 
 There is a substantial difference between the "cold start" times for both JSON and XML (i.e., the first request).  The time for the XML cold start response is almost 18 seconds, over 4 times as long as the time for the JSON cold start response (a little over 4 seconds).  After the cold start, the differences between the response times for JSON and XML are much smaller.  
 
@@ -159,7 +159,7 @@ There is a substantial difference between the "cold start" times for both JSON a
 
 <img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XMLvsJSON-Summary.png" width="813" height="443" align=center title="XML vs. JSON - Summary of Requests"/>
 
-**Figure 2 - XML vs. JSON Parsing - Summary Statistics for the Elapsed Time of 50 Requests**
+***Figure 2 - XML vs. JSON Parsing - Summary Statistics for the Elapsed Time of 50 Requests***
 
 JSON edges out XML in average response time of 401ms, vs. the XML average response time of 625ms.  95th percentile of elapsed times is closer, with JSON having a 95th percentile of 501ms and XML having a 95th percentile of 626ms.  The increase in standard deviation for XML response time reflects the initial large cold start value that is substantially larger than the following warm starts.
 
@@ -189,7 +189,7 @@ One method to possibly improve cold start performance is to gain further control
 
 ![JacksonObjectCachingDiagram](https://docs.google.com/drawings/d/1hH03XFEAiSXiGL8seNov7ydmq6toLegfiZ3D6mZxhu0/pub?w=960&h=720)
 
-**Figure 3 - The Stages of Cold, Warm, and Pseudo-warm Starts**
+***Figure 3 - The Stages of Cold, Warm, and Pseudo-warm Starts***
 
 The red-shaded blocks (i.e., the first block in A) and C)) indicate the overhead required to initialize Jackson (note that warm starts do not have this overhead).  In C), we replace the normal Jackson initialization process with reading the cached Jackson objects that were initialized in a previous application execution and then written to a persistent cache - this is the Pseudo-Warm Start.
 
@@ -241,11 +241,11 @@ We again used the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRest
 
 **JSON - Cold vs. Pseudo-warm starts**
 
-We will first look at the performance of cold vs. pseudo-warm starts when using JSON to format the server response.  **
+We will first look at the performance of cold vs. pseudo-warm starts when using JSON to format the server response.
 
 ![JSON-ColdvsPseudoWarm-AllRequests](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-AllRequests.png)
 
-**Figure 4 - Cold vs. Pseudo-Warm Start performance for JSON responses for 30 requests**
+***Figure 4 - Cold vs. Pseudo-Warm Start performance for JSON responses from 30 requests***
 
 ![JSON-ColdvsPseudoWarm-Summary](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-Summary.png)
 
