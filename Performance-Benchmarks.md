@@ -239,33 +239,42 @@ We again used the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRest
 
 #### Results
 
-**JSON - Cold vs. Pseudo-warm starts**
+**XML - Cold vs. Pseudo-warm starts**
 
-We will first look at the performance of cold vs. pseudo-warm starts when using JSON to format the server response.  **Figure 4** shows the elapsed time of 30 cold and pseudo-warm start tests.
+First, we will look at the performance of cold vs. pseudo-warm starts when using XML to format the server response.  **Figure 4** shows the elapsed time of 30 cold and pseudo-warm start tests, and **Figure 5** shows the summary of the results from these tests.
 
-![JSON-ColdvsPseudoWarm-AllRequests](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-AllRequests.png)
+<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-AllRequests.png" width="913" height="589" align=center title="Cold vs. Pseudo-Warm Start performance for XML responses from 30 requests"/>
 
 ***Figure 4 - Cold vs. Pseudo-Warm Start performance for JSON responses from 30 requests***
 
-![JSON-ColdvsPseudoWarm-Summary](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-Summary.png)
-
-![JSON-ColdvsPseudoWarm-NoCacheRead-Summary](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-NoCacheRead-Summary.png)
-
-![JSON-ColdvsPseudoWarm-PerformanceDiff](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-PerformanceDiff.png)
-
-**XML - Cold vs. Pseudo-warm starts**
-
-![XML-ColdvsPseudoWarm-AllRequests](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-AllRequests.png)
-
 ![XML-ColdvsPseudoWarm-Summary](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-Summary.png)
 
-![XML-ColdvsPseudoWarm-NoCacheRead-Summary](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-NoCacheRead-Summary.png)
-
 ![XML-ColdvsPseudoWarm-PerformanceDiff](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-PerformanceDiff.png)
+
+**JSON - Cold vs. Pseudo-warm starts**
+
+Now we will look at the performance of cold vs. pseudo-warm starts when using JSON to format the server response.  **Figure 7** shows the elapsed time of 30 cold and pseudo-warm start tests, and **Figure 8** shows the summary of the results from these tests.
+
+<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-AllRequests.png" width="779" height="562" align=center title="Cold vs. Pseudo-Warm Start performance for JSON responses from 30 requests"/>
+
+***Figure 7 - Cold vs. Pseudo-Warm Start performance for JSON responses from 30 requests***
+
+<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-Summary.png" width="654" height="475" align=center title="Cold vs. Pseudo-Warm Start performance for JSON-Summary"/>
+
+***Figure 8 - Cold vs. Pseudo-Warm Start performance for JSON responses - Summary Results***
+
+Pseudo-warm starts perform slightly better than cold starts, with an average elapsed time of 3785ms vs. the cold start average of 3963ms - a difference of 178ms on average, which may still be noticeable to the user.
+
+![JSON-ColdvsPseudoWarm-PerformanceDiff](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-PerformanceDiff.png)
 
 #### Discussion
 
 TODO
+
+![JSON-ColdvsPseudoWarm-NoCacheRead-Summary](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-NoCacheRead-Summary.png)
+
+![XML-ColdvsPseudoWarm-NoCacheRead-Summary](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-NoCacheRead-Summary.png)
+
 
 ## Conclusions
 
