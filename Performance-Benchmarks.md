@@ -249,7 +249,7 @@ First, we will look at the performance of cold vs. pseudo-warm starts when using
 
 <img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-Summary.png" width="661" height="550" align=center title="Cold vs. Pseudo-Warm Start performance for XML - Summary"/>
 
-***Figure 5 - Cold vs. Pseudo-Warm Start performance for XML responses - Summary ***
+***Figure 5 - Cold vs. Pseudo-Warm Start performance for XML responses - Summary***
 
 Because of the large cold start penalties, we are able to substantially improve the performance of XML parsing via pseudo-warm starts and caching.  Cold starts had an average elapsed time of 17.7 seconds, and warm starts had an average of only 9.7 seconds, an **8 second** improvement.  Overall, pseudo-warm starts thereby yield an average of a 44% performance increase over cold starts, a dramatic improvement.
 
