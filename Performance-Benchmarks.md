@@ -157,6 +157,7 @@ There is a substantial difference between the "cold start" times for both JSON a
 **Figure 2** shows the summary statistics for XML and JSON parsing time for this test.
 
 <img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XMLvsJSON-Summary.png" width="813" height="443" align=center title="XML vs. JSON - Summary of Requests"/>
+
 **Figure 2 - XML vs. JSON Parsing - Summary Statistics for the Elapsed Time of 50 Requests**
 
 JSON edges out XML in average response time of 401ms, vs. the XML average response time of 625ms.  95th percentile of elapsed times is closer, with JSON having a 95th percentile of 501ms and XML having a 95th percentile of 626ms.  The increase in standard deviation for XML response time reflects the initial large cold start value that is substantially larger than the following warm starts.
