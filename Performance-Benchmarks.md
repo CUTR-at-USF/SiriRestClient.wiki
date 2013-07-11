@@ -277,7 +277,11 @@ JSON pseudo-warm start performance improvements (3.96% on average), however, are
 
 After reviewing these results, one may think that a pseudo-warm start implementation for JSON parsing isn't worth the effort.  However, we haven't yet discussed a significant advantage of pseudo-warm starts over cold starts - the potential to hide part of the delay from the user by beginning the cache read when the app is first started.
 
+**Figure 9** shows A) cold starts again compared with B) pseudo-warm starts, but this time includes the user interaction component with the app.
+
 ![JacksonObjectCachingDiagram-WithUserInteractions](https://docs.google.com/drawings/d/1zabySmn7ThE2XWAE-UIH7Wk8GTJ9W2RY-MQei4DXCms/pub?w=939&h=651)
+
+***Figure 9 - With A) cold starts, the user always observes the fully overhead delay, but with B) pseudo-warm starts the overhead delay can be hidden from the user***
 
 ![JSON-ColdvsPseudoWarm-NoCacheRead-Summary](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-NoCacheRead-Summary.png)
 
