@@ -277,11 +277,13 @@ JSON pseudo-warm start performance improvements (3.96% on average), however, are
 
 After reviewing these results, one may think that a pseudo-warm start implementation for JSON parsing isn't worth the effort.  However, we haven't yet discussed a significant advantage of pseudo-warm starts over cold starts - the potential to hide part of the delay from the user by beginning the cache read when the app is first started.
 
-**Figure 9** shows A) cold starts compared with B) pseudo-warm starts in the context of user interactions with the app.
+**Figure 9** shows how user interactions occur in context of A) cold starts compared with B) pseudo-warm starts.
 
 ![JacksonObjectCachingDiagram-WithUserInteractions](https://docs.google.com/drawings/d/1zabySmn7ThE2XWAE-UIH7Wk8GTJ9W2RY-MQei4DXCms/pub?w=939&h=651)
 
 ***Figure 9 - With A) cold starts, the user always observes the fully overhead delay, but with B) pseudo-warm starts the overhead delay can be hidden from the user***
+
+As mentioned earlier, the cache read used in pseudo-warm starts can be initiated immediately upon application start up and can execute in the background while the user is browsing within the application.  Therefore, using pseudo-warm starts, a considerable amount of the overhead time may pass before the user actually triggers a request to the server (e.g., for real-time arrival data).  In the best-case scenario, shown in **Figure 9B i**, the entire cache read finishes prior to the user initiating a request, and the user does not observe any delay.  In this case, pseudo-warm starts are equivalent to warm starts in performance.  Cold starts, on the other hand, cannot hide any of this overhead wait time from the user - Jackson initialization must always start when the user initiates a server request (**Figure 9A**).  An alternate pseudo-warm start scenario is shown in **Figure 9B ii**.  Here, the user performs a few UI actions while the cache read starts, but initiates the request to the server before the cache read can complete.  In this situation, the user would observe a partial delay, depending on how much time has elapsed and how long the cache read will take to complete.
 
 ![JSON-ColdvsPseudoWarm-NoCacheRead-Summary](https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-NoCacheRead-Summary.png)
 
