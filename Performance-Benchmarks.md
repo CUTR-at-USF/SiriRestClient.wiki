@@ -283,14 +283,22 @@ After reviewing these results, one may think that a pseudo-warm start implementa
 
 ***Figure 9 - With A) cold starts, the user always observes the fully overhead delay, but with B) pseudo-warm starts the overhead delay can be hidden from the user***
 
-As mentioned earlier, the cache read used in pseudo-warm starts can be initiated immediately upon application start up and can execute in the background while the user is browsing within the application.  Therefore, using pseudo-warm starts, a considerable amount of the overhead time may pass before the user actually triggers a request to the server (e.g., for real-time arrival data).  In the best-case scenario, shown in **Figure 9B i**, the entire cache read finishes prior to the user initiating a request, and the user does not observe any delay.  In this case, pseudo-warm starts are equivalent to warm starts in performance.  An alternate pseudo-warm start scenario is shown in **Figure 9B ii**.  Here, the user performs a few UI actions while the cache read starts, but initiates the request to the server before the cache read can complete.  In this situation, the user would observe a partial delay, depending on how much time has elapsed and how long the cache read will take to complete.  Cold starts, on the other hand, cannot hide any of this overhead wait time from the user - Jackson initialization must always start when the user initiates a server request - **Figure 9A**.  
+As mentioned earlier, the cache read used in pseudo-warm starts can be initiated immediately upon application start up and can execute in the background while the user is browsing within the application.  Therefore, using pseudo-warm starts, a considerable amount of the overhead time may pass before the user actually triggers a request to the server (e.g., for real-time arrival data).  In the best-case scenario, shown in **Figure 9B i**, the entire cache read finishes prior to the user initiating a request, and the user does not observe any delay.  In this case, pseudo-warm starts are equivalent to warm starts in performance.  
+
+An alternate pseudo-warm start scenario is shown in **Figure 9B ii**.  Here, the user performs a few UI actions while the cache read starts, but initiates the request to the server before the cache read can complete.  In this situation, the user would observe a partial delay, depending on how much time has elapsed and how long the cache read will take to complete.  
+
+Cold starts, on the other hand, cannot hide any of this overhead wait time from the user - Jackson initialization must always start when the user initiates a server request, as shown in **Figure 9A**.  
+
+When hiding the cache read time from the user, the seemingly small improvements in JSON pseudo-warm start performance suddenly become quite large.  **Figure 10** shows the differences between pseudo-warm starts and cold starts if the user spends the entire cache read time browsing through the app.
 
 <img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/JSON-ColdvsPseudoWarm-NoCacheRead-Summary.png" width="629" height="451" align=center title="JSON - Cold vs. Pseudo-Warm Start - No Cache Read"/>
 
 ***Figure 10 - If user interactions with the app hide the cache read latency, JSON pseudo-warm starts perform significantly better than cold starts***
 
+Assuming that this cache read time is hidden from the user, the average JSON pseudo-warm parsing start elapsed time is 469ms, compared to nearly 4 seconds of cold start time.  The average cache read time in this test was 3.3 seconds, meaning the user would need to spend 3.3 seconds in the the app before requesting real-time transit information for the cache read to remain completely hidden.  Given the initial app start-up process and other activity of the user before they may retrieve real-time transit information, the expectation that at least some of the cache read will remain hidden seems reasonable.
 
 <img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/TestResults/XML-ColdvsPseudoWarm-NoCacheRead-Summary.png" width="629" height="451" align=center title="XML- Cold vs. Pseudo-Warm Start - No Cache Read"/>
+
 ***Figure 11 - XML pseudo-warm start performance increases are even more significant if the cache read time can be hidden from the user***
 
 ## Conclusions
