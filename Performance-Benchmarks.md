@@ -25,7 +25,7 @@ We hope to add future benchmarking results to this section evaluating which conn
 
 You can perform your own benchmarks using the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki), as the settings menu allows you to pick between the two HTTP connection types:
 
-<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/HTTPConnectionTypeOption.png" width="313" height="167" align=center/>
+<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/HTTPConnectionTypeOption.png" width="156" height="83" align=center/>
 
 The code for both HTTP connection types is implemented in the [SiriRestClient library](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/client/SiriRestClient.java#L359).
 
@@ -42,7 +42,7 @@ We hope to add future benchmarking results to this section evaluating which conn
 
 You can perform your own benchmarks using the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki), as the settings menu allows you to pick between the `ObjectMapper` or `ObjectReader` classes:
 
-<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/ObjectReadervsObjectMapperOption.png" width="313" height="167" align=center/>
+<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/ObjectReadervsObjectMapperOption.png" width="156" height="83" align=center/>
 
 Check out the class [`SiriJacksonConfig`](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/client/config/SiriJacksonConfig.java) included in this project to see the instantiation and configuration of the `ObjectMapper` and `ObjectReader`, and the [`SiriRestClient.makeRequest()` method](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/client/SiriRestClient.java#L359) for how the ObjectMapper and ObjectReader and then used to actually parse the JSON response.
 
@@ -114,7 +114,7 @@ Our goal with the following experiments is to demonstrate the benefits of using 
 
 *Note:  You can perform your own benchmarks using the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki), as the settings menu allows you to pick between JSON or XML responses:*
 
-<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/JSONvsXMLOption.png" width="313" height="167" align=center/>
+<img src="https://dl.dropboxusercontent.com/u/46443835/SIRIRestClientUI/JSONvsXMLOption.png" width="156" height="83" align=center/>
 
 ### Performance Benchmarks
 
