@@ -10,7 +10,7 @@ We can optimize our SIRI client in many different ways.  In this article, we'll 
 
 *Note: You can perform your own benchmarks using the [SiriRestClientUI app](https://github.com/CUTR-at-USF/SiriRestClientUI/wiki), just like we did for this article!*
 
-## HTTP Connection Type
+## 1. HTTP Connection Type
 
 We have two basic options for HTTP connections when using Jackson:
 
@@ -29,7 +29,7 @@ You can perform your own benchmarks using the [SiriRestClientUI app](https://git
 
 The code for both HTTP connection types is implemented in the [SiriRestClient library](https://github.com/CUTR-at-USF/SiriRestClient/blob/master/src/edu/usf/cutr/siri/android/client/SiriRestClient.java#L359).
 
-## Jackson `ObjectReader` vs. `ObjectMapper` for JSON parsing
+## 2. Jackson `ObjectReader` vs. `ObjectMapper` for JSON parsing
 
 There are two options for Jackson objects that can be used when parsing a JSON-formatted response:
 
@@ -48,7 +48,7 @@ Check out the class [`SiriJacksonConfig`](https://github.com/CUTR-at-USF/SiriRes
 
 *Note:  For parsing XML, there is only one option: `XmlMapper`.*
 
-## JSON vs. XML response formats
+## 3. JSON vs. XML response formats
 
 Many web services include the option of sending a response in either JSON or XML formatting.  If you're not familiar with the differences between the two formats, see a detailed discussion on the [Parsing JSON and XML on Android page](https://github.com/CUTR-at-USF/SiriRestClient/wiki/Parsing-JSON-and-XML-on-Android).
 
