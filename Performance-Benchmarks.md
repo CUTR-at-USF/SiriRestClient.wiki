@@ -1,6 +1,6 @@
 <img src="https://github.com/CUTR-at-USF/SiriRestClient/wiki/SIRI_App_-_Veh_request_device.png" width="382" height="664" align=right title="SirRestClient Screenshot"/>
 
-Performance (i.e., fast parsing of JSON or XML) is important to us, since it has a direct affect on the amount of time a user has to wait before they can see results fetched from the internet - in our case, real-time transit information from a [SIRI REST API](http://bustime.mta.info/wiki/Developers/SIRIIntro). Slower parsing also typically results in longer CPU, screen, and radio usage, which all negatively affect battery life.
+Performance (i.e., fast parsing of JSON or XML) is important to us, since it has a direct effect on the amount of time a user has to wait before they can see results fetched from the internet - in our case, real-time transit information from a [SIRI REST API](http://bustime.mta.info/wiki/Developers/SIRIIntro). Slower parsing also typically results in longer CPU, screen, and radio usage, which all negatively effect battery life.
 
 We can optimize our SIRI client in many different ways.  In this article, we'll look at the following items related to [Jackson](http://wiki.fasterxml.com/JacksonHome), since that's what we're using as the JSON and XML parser in our [SIRIRestClient library](https://github.com/CUTR-at-USF/SiriRestClient/wiki):
 
