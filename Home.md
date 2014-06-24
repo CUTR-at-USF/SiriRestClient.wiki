@@ -45,6 +45,59 @@ To add this library to your project using Maven, add the following to your pom.x
 </repositories>
 ~~~
 
+If you're using Gradle and Android Studio, here's what your `build.gradle` should look like:
+
+~~~
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:0.11.+'
+    }
+}
+apply plugin: 'android'
+
+repositories {
+    mavenCentral()
+    maven {
+        // CUTR SNAPSHOTs
+        url "https://github.com/CUTR-at-USF/cutr-mvn-repo/raw/master/snapshots"
+    }
+    maven {
+        // CUTR Releases
+        url "https://github.com/CUTR-at-USF/cutr-mvn-repo/raw/master/releases"
+    }
+}
+
+android {
+    compileSdkVersion 19
+    buildToolsVersion "19.1.0"
+
+    defaultConfig {
+        minSdkVersion 9
+        targetSdkVersion 13
+    }
+
+    // http://stackoverflow.com/questions/20673625/gradle-0-7-0-duplicate-files-during-packaging-of-apk
+    packagingOptions {
+        exclude 'META-INF/LICENSE'
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/services/com.fasterxml.jackson.core.JsonFactory'
+        exclude 'META-INF/services/com.fasterxml.jackson.core.ObjectCodec'
+    }
+...
+
+dependencies {
+    compile 'com.android.support:support-v4:19.1.+'
+    compile 'com.actionbarsherlock:actionbarsherlock:4.4.0@aar'
+    // POJOs used for full data-binding via Jackson
+    compile 'edu.usf.cutr.siri:onebusaway-siri-api-v13-pojos:1.0.0'
+	// SIRI REST Client library
+	compile 'edu.usf.cutr.siri:sirirestclient:1.0.0-SNAPSHOT'
+}
+~~~
+
 ### Sample code
 
 The SIRI REST API has two primary interfaces that are currently supported in this library:
