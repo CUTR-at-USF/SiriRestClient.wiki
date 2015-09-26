@@ -44,7 +44,7 @@ This issue effectively prevents you from using an XML parser such as Jackson JSO
 
 We use the open-source project [Jar Jar Links](http://code.google.com/p/jarjar/), or JarJar for short, to modify our XML libraries that will be bundled with our app so that they will run on Android.  
 
-We can tell JarJar to find the namespaces in the XML library JAR files that we provide that conflict with Android (i.e., `javax.xml.stream.*`), and have JarJar rename them to something that doesn't conflict (i.e., `edu.usf.cutr.javax.xml.stream.*`).  Android will then accept the libraries that doesn't conflict.
+We can tell JarJar to find the namespaces in the XML library JAR files that we provide that conflict with Android (e.g., `javax.xml.stream.*`), and have JarJar rename them to something that doesn't conflict (e.g., `edu.usf.cutr.javax.xml.stream.*`).  Android will then accept the libraries that don't conflict.
 
 Here's a [zip file](https://docs.google.com/open?id=0B8oU647elPShamJYTUt3UjdMMFk) that includes everything you'll need to convert the included XML library JAR files to their Android-compatible versions, including:
 * *JarJar 1.3 JAR file* - main executable for JarJar that does the renaming magic.
