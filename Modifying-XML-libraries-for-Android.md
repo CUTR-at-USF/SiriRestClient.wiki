@@ -50,7 +50,7 @@ Here's a [zip file](https://docs.google.com/open?id=0B8oU647elPShamJYTUt3UjdMMFk
 * *JarJar 1.3 JAR file* - main executable for JarJar that does the renaming magic.
 * *rules.txt* - file that includes our renaming rules (see below)
 * XML parsing libraries required by Jackson:
-   * [*StAX API*] (http://jcp.org/en/jsr/detail?id=173) - JSR 173 API interface definitions.  Also see [Wikipedia StAX entry](http://en.wikipedia.org/wiki/StAX) for more info.
+   * [*StAX API*](http://jcp.org/en/jsr/detail?id=173) - JSR 173 API interface definitions.  Also see [Wikipedia StAX entry](http://en.wikipedia.org/wiki/StAX) for more info.
   * [*StAX2 API*](http://wiki.fasterxml.com/WoodstoxStax2) - Experimental expansion of the original StAX API used by Aalto
   * [*Aalto*](https://github.com/FasterXML/aalto-xml) - StAX 1 and 2 XML parser implementation
   * [*jackson-dataformat-xml*](https://github.com/FasterXML/jackson-dataformat-xml) - integrates the above XML parser APIs and implementations with the core Jackson project
